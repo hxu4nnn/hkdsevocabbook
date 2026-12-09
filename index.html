@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE English Vocab &amp; Quote Book</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Hide scrollbar on horizontal pill strips while keeping swipeable */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (Portrait & Landscape Friendly) -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 sm:py-0 sm:h-16 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <!-- Brand -->
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="book-open" class="w-5 h-5"></i>
+          </div>
+          <div class="truncate">
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate">HKDSE Vocab Book</h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 truncate">Words, idioms, collocations, synonyms &amp; quotes</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="storage-status-badge" class="hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200" title="Auto-save status">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>Auto-saved</span>
+          </span>
+          <button id="export-backup-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Download full backup (.json) for Google Sites / other devices">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Backup</span>
+          </button>
+          <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer transition" title="Restore from .json backup">
+            <i data-lucide="folder-up" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Restore</span>
+            <input id="restore-backup-input" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Mode Tabs (Scrollable / Compact in Portrait) -->
+      <nav class="flex items-center bg-slate-100 p-1 rounded-xl overflow-x-auto no-scrollbar shrink-0" aria-label="App Modes">
+        <button id="tab-book" type="button" class="nav-tab flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-indigo-600 shadow-sm whitespace-nowrap">
+          <i data-lucide="library" class="w-4 h-4 shrink-0"></i>
+          <span>Vocab Book</span>
+        </button>
+        <button id="tab-flashcards" type="button" class="nav-tab flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
+          <span>Flashcards</span>
+        </button>
+        <button id="tab-quotes" type="button" class="nav-tab flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          <i data-lucide="quote" class="w-4 h-4 shrink-0"></i>
+          <span>Quotes</span>
+        </button>
+        <button id="tab-import" type="button" class="nav-tab flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
+          <span>Import</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ==================== VIEW 1: VOCAB BOOK ==================== -->
+    <section id="view-book" class="space-y-4 sm:space-y-5">
+      <!-- Toolbar: Search, Category & Quick Actions -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="search-input" type="text" placeholder="Search words, idioms, synonyms, definitions..." class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+            <button id="clear-search-btn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1" aria-label="Clear search">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <select id="book-category-select" aria-label="Filter by category" class="flex-1 sm:flex-none px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">All Topics</option>
+            </select>
+            <button id="quick-add-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-xl shadow-sm transition shrink-0">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Word</span>
+            </button>
+            <button id="export-csv-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium rounded-xl transition shrink-0" title="Export as CSV">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Export</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Type Filter Pills & Stats -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 max-w-full" id="book-filter-group">
+            <button type="button" data-filter="all" class="book-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap transition">All</button>
+            <button type="button" data-filter="word" class="book-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition">Words</button>
+            <button type="button" data-filter="phrase" class="book-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition">Phrases</button>
+            <button type="button" data-filter="idiom" class="book-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition">Idioms</button>
+            <button type="button" data-filter="collocation" class="book-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition">Collocations</button>
+            <button type="button" data-filter="starred" class="book-filter-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition">
+              <i data-lucide="star" class="w-3 h-3 text-amber-500"></i>
+              <span>Starred</span>
+            </button>
+          </div>
+          <span id="book-count-label" class="text-xs font-medium text-slate-500 shrink-0">0 entries</span>
+        </div>
+      </div>
+
+      <!-- Vocab Entries List -->
+      <div id="vocab-list" class="space-y-3"></div>
+
+      <!-- Empty State -->
+      <div id="book-empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-8 sm:p-10 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+          <i data-lucide="book-x" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-semibold text-slate-800">No matching vocabulary found</h3>
+          <p class="text-sm text-slate-500 mt-1">Try adjusting your search, topic, or filter, or import new entries.</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <button id="empty-clear-filter-btn" type="button" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Reset Filters</button>
+          <button id="empty-go-import-btn" type="button" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">Import Words</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="hidden space-y-4 sm:space-y-5">
+      <!-- Flashcard Controls Header -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="fc-filter-group">
+            <button type="button" data-fc-filter="all" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap transition">All Cards</button>
+            <button type="button" data-fc-filter="starred" class="fc-filter-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition">
+              <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i>
+              <span>Starred Only</span>
+            </button>
+            <button type="button" data-fc-filter="word" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition">Words</button>
+            <button type="button" data-fc-filter="phrase" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition">Phrases</button>
+            <button type="button" data-fc-filter="idiom" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition">Idioms</button>
+            <button type="button" data-fc-filter="collocation" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition">Collocations</button>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-2">
+            <select id="fc-category-select" aria-label="Filter flashcards by topic" class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">All Topics</option>
+            </select>
+            <span id="fc-progress-text" class="text-xs font-semibold text-slate-500 px-1.5 whitespace-nowrap">0 / 0</span>
+            <button id="fc-shuffle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition shrink-0">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+              <span>Shuffle</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+        <div id="fc-progress-bar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Flashcard Stage -->
+      <div id="fc-stage" class="max-w-2xl mx-auto space-y-4 sm:space-y-5">
+        <div class="perspective-1000 w-full h-[25rem] sm:h-96 cursor-pointer select-none" id="fc-card-container">
+          <div id="fc-card-inner" class="flip-card-inner">
+            <!-- FRONT: Word / Phrase Only -->
+            <div class="flip-card-face bg-white rounded-3xl border border-slate-200 shadow-md p-5 sm:p-9 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-front-badge" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-indigo-50 text-indigo-700 uppercase tracking-wide truncate">Word</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button id="fc-speak-front-btn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Pronounce" aria-label="Pronounce word">
+                    <i data-lucide="volume-2" class="w-5 h-5"></i>
+                  </button>
+                  <button id="fc-star-front-btn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-amber-500 hover:bg-amber-50 transition" title="Star for review" aria-label="Star card">
+                    <i data-lucide="star" class="w-5 h-5"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="text-center my-auto px-2">
+                <p id="fc-front-word" class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight break-words">ubiquitous</p>
+                <p id="fc-front-category" class="text-xs font-medium text-slate-400 mt-2"></p>
+              </div>
+
+              <div class="text-center">
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                  <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                  Tap card or press <kbd class="hidden sm:inline px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-[11px] font-mono text-slate-600">Space</kbd> to flip
+                </span>
+              </div>
+            </div>
+
+            <!-- BACK: Definition, Example Sentences & Synonyms -->
+            <div class="flip-card-face flip-card-back bg-gradient-to-br from-indigo-50/70 via-white to-slate-50 rounded-3xl border border-indigo-200 shadow-md p-5 sm:p-7 flex flex-col justify-between overflow-y-auto">
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80 shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span id="fc-back-word" class="text-base font-bold text-indigo-700 truncate">ubiquitous</span>
+                  <span id="fc-back-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-100 text-indigo-700 shrink-0">adj.</span>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button id="fc-speak-back-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Pronounce" aria-label="Pronounce word">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                  <button id="fc-star-back-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-500 hover:bg-amber-50 transition" title="Star for review" aria-label="Star card">
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="my-auto py-3 space-y-3">
+                <div>
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-0.5">Definition</div>
+                  <p id="fc-back-def" class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed"></p>
+                </div>
+
+                <div>
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Example Sentences</div>
+                  <ul id="fc-back-examples" class="space-y-1 text-xs sm:text-sm text-slate-600 leading-relaxed"></ul>
+                </div>
+
+                <div id="fc-back-synonyms-wrap" class="hidden pt-1">
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Synonym Levels</div>
+                  <div id="fc-back-synonyms" class="space-y-1 text-xs"></div>
+                </div>
+              </div>
+
+              <div class="text-center pt-1 shrink-0">
+                <span class="text-[11px] text-slate-400">Tap card to flip back</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Navigation & Study Buttons (Portrait Friendly) -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          <div class="grid grid-cols-3 sm:flex items-center gap-2">
+            <button id="fc-prev-btn" type="button" class="inline-flex items-center justify-center gap-1 px-3 sm:px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 shadow-sm transition">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span>Previous</span>
+            </button>
+            <button id="fc-flip-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl text-xs sm:text-sm font-medium text-indigo-700 transition">
+              <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+              <span>Flip</span>
+            </button>
+            <button id="fc-next-btn" type="button" class="inline-flex items-center justify-center gap-1 px-3 sm:px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 shadow-sm transition">
+              <span>Next</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:flex items-center gap-2">
+            <button id="fc-review-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 rounded-xl text-xs sm:text-sm font-medium transition">
+              <i data-lucide="bookmark" class="w-4 h-4"></i>
+              <span>Still Learning</span>
+            </button>
+            <button id="fc-got-it-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs sm:text-sm font-medium shadow-sm transition">
+              <i data-lucide="check" class="w-4 h-4"></i>
+              <span>Got It</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Empty State -->
+      <div id="fc-empty-state" class="hidden max-w-xl mx-auto bg-white rounded-2xl border border-dashed border-slate-300 p-8 sm:p-10 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+          <i data-lucide="layers" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-semibold text-slate-800">No flashcards in this deck</h3>
+          <p class="text-sm text-slate-500 mt-1">Switch to "All" or add new vocabulary to start reviewing.</p>
+        </div>
+        <button id="fc-reset-filter-btn" type="button" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">Show All Cards</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: QUOTE BOOK ==================== -->
+    <section id="view-quotes" class="hidden space-y-4 sm:space-y-5">
+      <!-- Quote Toolbar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="quote-search-input" type="text" placeholder="Search quotes, authors, or HKDSE essay topics..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <select id="quote-topic-filter" aria-label="Filter quotes by topic" class="flex-1 sm:flex-none px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">All Quote Topics</option>
+            </select>
+            <button id="open-add-quote-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-xl shadow-sm transition shrink-0">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Quote</span>
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span>HKDSE Paper 2 (Writing) &amp; Paper 4 (Speaking) Quote Bank</span>
+          <span id="quote-count-label" class="font-medium">0 quotes</span>
+        </div>
+      </div>
+
+      <!-- Quote Cards Grid -->
+      <div id="quote-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Quote Empty State -->
+      <div id="quote-empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-3">
+        <p class="text-sm font-medium text-slate-700">No quotes match your search or topic.</p>
+        <button id="quote-reset-btn" type="button" class="px-4 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition">Show All Quotes</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: EASY IMPORT & ADD ==================== -->
+    <section id="view-import" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Left: Smart Bulk Paste -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600"></i>
+                <span>Smart Bulk Import</span>
+              </h2>
+              <p class="text-xs text-slate-500 mt-1">Paste <strong>just words</strong> (one per line) to auto-generate definitions, examples &amp; synonyms—or use <code class="bg-slate-100 px-1 rounded">|</code>, <code class="bg-slate-100 px-1 rounded">-</code>, <code class="bg-slate-100 px-1 rounded">:</code>, or tabs.</p>
+            </div>
+            <button id="load-sample-paste-btn" type="button" class="text-xs font-medium text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg shrink-0 transition">
+              Insert Example
+            </button>
+          </div>
+
+          <div>
+            <label for="bulk-category-select" class="block text-xs font-semibold text-slate-700 mb-1">Default Topic / Category for Imported Items</label>
+            <select id="bulk-category-select" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+
+          <textarea id="bulk-paste-input" rows="6" placeholder="Just paste words (one per line) OR full lines:&#10;alleviate&#10;perseverance&#10;curb the problem of&#10;mitigate | to make something less severe | Trees help mitigate urban heat." class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"></textarea>
+
+          <!-- Live Parse Preview -->
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-600">Live Preview</span>
+              <span id="bulk-preview-count" class="text-xs font-medium text-indigo-600">0 entries detected</span>
+            </div>
+            <div id="bulk-preview-list" class="max-h-36 overflow-y-auto space-y-1.5 text-xs text-slate-600">
+              <p class="text-slate-400 italic">Paste lines above to preview before importing...</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <label class="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-xl cursor-pointer transition">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Upload .CSV / .TXT</span>
+              <input id="file-upload-input" type="file" accept=".csv,.txt,.tsv" class="hidden" />
+            </label>
+            <div class="flex items-center gap-2">
+              <button id="bulk-autofill-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-indigo-50 hover:bg-indigo-100 disabled:opacity-40 disabled:cursor-not-allowed text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-medium rounded-xl transition" disabled>
+                <i data-lucide="wand-2" class="w-4 h-4"></i>
+                <span>Auto-Fill Words</span>
+              </button>
+              <button id="bulk-import-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-medium rounded-xl shadow-sm transition" disabled>
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Import All</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Single Word / Phrase / Idiom / Collocation Form + Synonym Suggester -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="pen-line" class="w-4 h-4 text-indigo-600"></i>
+              <span>Add Single Entry &amp; Synonyms</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">Add a word, phrase, idiom, or collocation with tiered synonyms.</p>
+          </div>
+
+          <form id="single-add-form" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label for="add-word" class="block text-xs font-semibold text-slate-700 mb-1">Word / Phrase / Idiom <span class="text-rose-500">*</span></label>
+                <div class="flex gap-1.5">
+                  <input id="add-word" type="text" required placeholder="e.g., mitigate, perseverance" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+                  <button id="autofill-single-btn" type="button" class="px-2.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shrink-0 transition" title="Auto-fill definition, example &amp; synonyms">
+                    Auto-Fill
+                  </button>
+                  <button id="suggest-syn-add-btn" type="button" class="px-2.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-semibold shrink-0 transition" title="Suggest Strongest, Moderate &amp; Weaker synonyms">
+                    Synonyms
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label for="add-type" class="block text-xs font-semibold text-slate-700 mb-1">Type</label>
+                <select id="add-type" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                  <option value="word">Word</option>
+                  <option value="phrase">Phrase</option>
+                  <option value="idiom">Idiom</option>
+                  <option value="collocation">Collocation</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="add-category" class="block text-xs font-semibold text-slate-700 mb-1">Topic / Category</label>
+                <select id="add-category" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"></select>
+              </div>
+              <div>
+                <label for="add-custom-category" class="block text-xs font-semibold text-slate-700 mb-1">Or New Topic <span class="text-slate-400 font-normal">(optional)</span></label>
+                <input id="add-custom-category" type="text" placeholder="e.g., Media, Law" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="add-pos" class="block text-xs font-semibold text-slate-700 mb-1">Part of Speech</label>
+                <input id="add-pos" type="text" placeholder="e.g., v., adj., v+n" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="add-def" class="block text-xs font-semibold text-slate-700 mb-1">Definition <span class="text-rose-500">*</span></label>
+                <input id="add-def" type="text" required placeholder="Clear meaning in English..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="add-examples" class="block text-xs font-semibold text-slate-700 mb-1">Example Sentence(s) <span class="text-slate-400 font-normal">(one per line)</span></label>
+              <textarea id="add-examples" rows="2" placeholder="Write a sentence you can use in HKDSE Paper 2..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"></textarea>
+            </div>
+
+            <!-- Tiered Synonyms -->
+            <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-700">Synonym Levels (comma-separated)</span>
+                <span class="text-[11px] text-slate-400">Click "Synonyms" above to auto-fill</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div>
+                  <label for="add-syn-strong" class="block text-[11px] font-semibold text-emerald-700 mb-0.5">Strongest (5**)</label>
+                  <input id="add-syn-strong" type="text" placeholder="e.g., alleviate" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div>
+                  <label for="add-syn-mod" class="block text-[11px] font-semibold text-indigo-700 mb-0.5">Moderate</label>
+                  <input id="add-syn-mod" type="text" placeholder="e.g., ease, lessen" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="add-syn-weak" class="block text-[11px] font-semibold text-slate-600 mb-0.5">Weaker / Basic</label>
+                  <input id="add-syn-weak" type="text" placeholder="e.g., reduce" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-slate-400" />
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center justify-end">
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl shadow-sm transition">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Save to Vocab Book</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Edit Vocab Modal -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Edit Entry</h3>
+        <button id="close-edit-modal-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="edit-form" class="space-y-3">
+        <input type="hidden" id="edit-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="edit-word" class="block text-xs font-semibold text-slate-700 mb-1">Word / Phrase / Idiom</label>
+            <div class="flex gap-1.5">
+              <input id="edit-word" type="text" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+              <button id="suggest-syn-edit-btn" type="button" class="px-2.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-semibold shrink-0 transition">
+                Synonyms
+              </button>
+            </div>
+          </div>
+          <div>
+            <label for="edit-type" class="block text-xs font-semibold text-slate-700 mb-1">Type</label>
+            <select id="edit-type" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+              <option value="word">Word</option>
+              <option value="phrase">Phrase</option>
+              <option value="idiom">Idiom</option>
+              <option value="collocation">Collocation</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="edit-category" class="block text-xs font-semibold text-slate-700 mb-1">Topic / Category</label>
+            <select id="edit-category" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"></select>
+          </div>
+          <div>
+            <label for="edit-pos" class="block text-xs font-semibold text-slate-700 mb-1">Part of Speech</label>
+            <input id="edit-pos" type="text" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+          </div>
+        </div>
+        <div>
+          <label for="edit-def" class="block text-xs font-semibold text-slate-700 mb-1">Definition</label>
+          <textarea id="edit-def" rows="2" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"></textarea>
+        </div>
+        <div>
+          <label for="edit-examples" class="block text-xs font-semibold text-slate-700 mb-1">Example Sentence(s) (one per line)</label>
+          <textarea id="edit-examples" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"></textarea>
+        </div>
+        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-2">
+          <div class="text-xs font-semibold text-slate-700">Synonym Levels (comma-separated)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label for="edit-syn-strong" class="block text-[11px] font-semibold text-emerald-700 mb-0.5">Strongest (5**)</label>
+              <input id="edit-syn-strong" type="text" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs" />
+            </div>
+            <div>
+              <label for="edit-syn-mod" class="block text-[11px] font-semibold text-indigo-700 mb-0.5">Moderate</label>
+              <input id="edit-syn-mod" type="text" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs" />
+            </div>
+            <div>
+              <label for="edit-syn-weak" class="block text-[11px] font-semibold text-slate-600 mb-0.5">Weaker / Basic</label>
+              <input id="edit-syn-weak" type="text" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs" />
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancel-edit-btn" type="button" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Cancel</button>
+          <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Quote Modal -->
+  <div id="quote-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Add Quote to Quote Book</h3>
+        <button id="close-quote-modal-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="add-quote-form" class="space-y-3">
+        <div>
+          <label for="q-text" class="block text-xs font-semibold text-slate-700 mb-1">Quote Text <span class="text-rose-500">*</span></label>
+          <textarea id="q-text" rows="3" required placeholder="e.g., Education is the most powerful weapon which you can use to change the world." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"></textarea>
+        </div>
+        <div>
+          <label for="q-author" class="block text-xs font-semibold text-slate-700 mb-1">Author / Speaker <span class="text-rose-500">*</span></label>
+          <input id="q-author" type="text" required placeholder="e.g., Nelson Mandela" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="q-topics" class="block text-xs font-semibold text-slate-700">HKDSE Topics (comma-separated)</label>
+            <button id="suggest-quote-topics-btn" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-lg transition">
+              Suggest Topics
+            </button>
+          </div>
+          <input id="q-topics" type="text" placeholder="e.g., Education, Youth & Growth, Social Change" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+        </div>
+        <div>
+          <label for="q-tip" class="block text-xs font-semibold text-slate-700 mb-1">How to Use in HKDSE Writing / Speaking</label>
+          <input id="q-tip" type="text" placeholder="e.g., Great for essay conclusions arguing for school funding." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancel-quote-btn" type="button" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Cancel</button>
+          <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition">Save Quote</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'hkdse_vocab_book_v2';
+      const QUOTE_STORAGE_KEY = 'hkdse_quote_book_v1';
+
+      const DEFAULT_CATEGORIES = [
+        'Technology & AI',
+        'Environment',
+        'Education',
+        'Society & Culture',
+        'Health & Well-being',
+        'Economy & Work',
+        'General Writing'
+      ];
+
+      // Curated HKDSE Tiered Synonym Thesaurus (Strongest / Moderate / Weaker)
+      const SYNONYM_THESAURUS = {
+        'ubiquitous': { strongest: ['omnipresent', 'pervasive'], moderate: ['prevalent', 'widespread'], weaker: ['common', 'everywhere'] },
+        'mitigate': { strongest: ['alleviate', 'ameliorate'], moderate: ['lessen', 'temper'], weaker: ['reduce', 'ease'] },
+        'exacerbate': { strongest: ['aggravate', 'intensify'], moderate: ['worsen', 'compound'], weaker: ['make worse', 'hurt'] },
+        'pragmatic': { strongest: ['utilitarian', 'level-headed'], moderate: ['practical', 'realistic'], weaker: ['sensible', 'useful'] },
+        'feasible': { strongest: ['viable', 'attainable'], moderate: ['workable', 'practicable'], weaker: ['possible', 'doable'] },
+        'repercussion': { strongest: ['ramification', 'aftermath'], moderate: ['consequence', 'fallout'], weaker: ['result', 'effect'] },
+        'compelling': { strongest: ['irrefutable', 'captivating'], moderate: ['persuasive', 'convincing'], weaker: ['strong', 'interesting'] },
+        'resilient': { strongest: ['indomitable', 'unyielding'], moderate: ['adaptable', 'tough'], weaker: ['strong', 'flexible'] },
+        'important': { strongest: ['paramount', 'indispensable'], moderate: ['vital', 'crucial'], weaker: ['key', 'main'] },
+        'good': { strongest: ['exemplary', 'commendable'], moderate: ['beneficial', 'favourable'], weaker: ['nice', 'helpful'] },
+        'bad': { strongest: ['detrimental', 'deleterious'], moderate: ['adverse', 'harmful'], weaker: ['poor', 'negative'] },
+        'big': { strongest: ['monumental', 'substantial'], moderate: ['considerable', 'significant'], weaker: ['large', 'major'] },
+        'small': { strongest: ['negligible', 'infinitesimal'], moderate: ['minimal', 'modest'], weaker: ['minor', 'little'] },
+        'increase': { strongest: ['skyrocket', 'proliferate'], moderate: ['escalate', 'surge'], weaker: ['grow', 'rise'] },
+        'decrease': { strongest: ['plummet', 'diminish'], moderate: ['dwindle', 'decline'], weaker: ['drop', 'fall'] },
+        'solve': { strongest: ['eradicate', 'rectify'], moderate: ['resolve', 'remedy'], weaker: ['fix', 'handle'] },
+        'problem': { strongest: ['predicament', 'quandary'], moderate: ['dilemma', 'issue'], weaker: ['trouble', 'difficulty'] },
+        'help': { strongest: ['bolster', 'facilitate'], moderate: ['assist', 'foster'], weaker: ['aid', 'support'] },
+        'cause': { strongest: ['precipitate', 'engender'], moderate: ['trigger', 'provoke'], weaker: ['lead to', 'create'] },
+        'show': { strongest: ['epitomize', 'substantiate'], moderate: ['demonstrate', 'illustrate'], weaker: ['prove', 'reveal'] },
+        'change': { strongest: ['revolutionize', 'overhaul'], moderate: ['transform', 'reshape'], weaker: ['alter', 'shift'] },
+        'double-edged sword': { strongest: ['paradoxical blessing', 'mixed blessing'], moderate: ['two-sided issue', 'pros and cons'], weaker: ['good and bad sides'] },
+        'shed light on': { strongest: ['elucidate', 'illuminate'], moderate: ['clarify', 'uncover'], weaker: ['explain', 'show'] },
+        'bridge the gap': { strongest: ['reconcile disparities', 'harmonize'], moderate: ['narrow the divide', 'connect'], weaker: ['close the gap', 'link'] },
+        'pose a threat to': { strongest: ['jeopardize', 'imperil'], moderate: ['endanger', 'undermine'], weaker: ['threaten', 'harm'] },
+        'curb the problem': { strongest: ['stem the tide of', 'arrest'], moderate: ['restrain', 'contain'], weaker: ['control', 'limit'] }
+      };
+
+      const STARTER_VOCAB = [
+        {
+          id: 'v1',
+          word: 'ubiquitous',
+          type: 'word',
+          category: 'Technology & AI',
+          pos: 'adj.',
+          definition: 'Present, appearing, or found everywhere.',
+          examples: [
+            'Smartphones have become ubiquitous in modern classrooms.',
+            'Single-use plastics were once ubiquitous across Hong Kong.'
+          ],
+          synonyms: { strongest: ['omnipresent', 'pervasive'], moderate: ['prevalent', 'widespread'], weaker: ['common', 'everywhere'] },
+          starred: false
+        },
+        {
+          id: 'v2',
+          word: 'double-edged sword',
+          type: 'idiom',
+          category: 'Technology & AI',
+          pos: 'idiom',
+          definition: 'Something that has both favourable and unfavourable consequences.',
+          examples: [
+            'Generative AI is a double-edged sword for students: it speeds up research but can weaken critical thinking.'
+          ],
+          synonyms: { strongest: ['mixed blessing'], moderate: ['two-sided issue'], weaker: ['good and bad sides'] },
+          starred: true
+        },
+        {
+          id: 'v3',
+          word: 'mitigate',
+          type: 'word',
+          category: 'Environment',
+          pos: 'v.',
+          definition: 'To make something less severe, harmful, or painful.',
+          examples: [
+            'Expanding green spaces can mitigate the urban heat island effect.',
+            'Early intervention helps mitigate exam anxiety.'
+          ],
+          synonyms: { strongest: ['alleviate', 'ameliorate'], moderate: ['lessen', 'temper'], weaker: ['reduce', 'ease'] },
+          starred: false
+        },
+        {
+          id: 'v4',
+          word: 'pose a threat to',
+          type: 'collocation',
+          category: 'Environment',
+          pos: 'v+n collocation',
+          definition: 'To create a risk or danger to someone or something.',
+          examples: [
+            'Rising sea levels pose a serious threat to coastal communities.'
+          ],
+          synonyms: { strongest: ['jeopardize', 'imperil'], moderate: ['endanger', 'undermine'], weaker: ['threaten', 'harm'] },
+          starred: true
+        },
+        {
+          id: 'v5',
+          word: 'exacerbate',
+          type: 'word',
+          category: 'Society & Culture',
+          pos: 'v.',
+          definition: 'To make a problem, bad situation, or negative feeling worse.',
+          examples: [
+            'Rising housing costs continue to exacerbate wealth inequality.'
+          ],
+          synonyms: { strongest: ['aggravate', 'intensify'], moderate: ['worsen', 'compound'], weaker: ['make worse', 'hurt'] },
+          starred: true
+        },
+        {
+          id: 'v6',
+          word: 'shed light on',
+          type: 'idiom',
+          category: 'Health & Well-being',
+          pos: 'idiom',
+          definition: 'To help clarify or explain a situation by providing new information.',
+          examples: [
+            'The survey sheds light on why teenagers are sleeping fewer hours.'
+          ],
+          synonyms: { strongest: ['elucidate', 'illuminate'], moderate: ['clarify', 'uncover'], weaker: ['explain', 'show'] },
+          starred: false
+        },
+        {
+          id: 'v7',
+          word: 'strike a balance between',
+          type: 'collocation',
+          category: 'Education',
+          pos: 'v+n collocation',
+          definition: 'To find a fair and sensible compromise between two opposing needs.',
+          examples: [
+            'Students must strike a balance between academic revision and adequate rest.'
+          ],
+          synonyms: { strongest: ['reconcile', 'harmonize'], moderate: ['balance', 'weigh'], weaker: ['mix', 'combine'] },
+          starred: false
+        },
+        {
+          id: 'v8',
+          word: 'take into account',
+          type: 'phrase',
+          category: 'Education',
+          pos: 'phrase',
+          definition: 'To consider or remember something when judging a situation or making a decision.',
+          examples: [
+            'Schools should take students’ mental well-being into account when scheduling tests.'
+          ],
+          synonyms: { strongest: ['factor in', 'heed'], moderate: ['consider', 'acknowledge'], weaker: ['think about', 'remember'] },
+          starred: false
+        },
+        {
+          id: 'v9',
+          word: 'pragmatic',
+          type: 'word',
+          category: 'Economy & Work',
+          pos: 'adj.',
+          definition: 'Dealing with things sensibly and realistically in a practical way rather than theoretically.',
+          examples: [
+            'The committee adopted a pragmatic approach to balancing the budget.'
+          ],
+          synonyms: { strongest: ['utilitarian', 'level-headed'], moderate: ['practical', 'realistic'], weaker: ['sensible', 'useful'] },
+          starred: false
+        },
+        {
+          id: 'v10',
+          word: 'bridge the gap',
+          type: 'idiom',
+          category: 'Society & Culture',
+          pos: 'idiom',
+          definition: 'To reduce or eliminate the difference between two groups, ideas, or situations.',
+          examples: [
+            'Community workshops help bridge the digital gap between generations.'
+          ],
+          synonyms: { strongest: ['reconcile disparities'], moderate: ['narrow the divide'], weaker: ['close the gap'] },
+          starred: true
+        },
+        {
+          id: 'v11',
+          word: 'reap the benefits of',
+          type: 'collocation',
+          category: 'Economy & Work',
+          pos: 'v+n collocation',
+          definition: 'To enjoy the positive results or rewards of an effort or policy.',
+          examples: [
+            'Cities that invest in public transport will reap the benefits of cleaner air.'
+          ],
+          synonyms: { strongest: ['capitalize on', 'harvest'], moderate: ['gain from', 'profit from'], weaker: ['benefit from', 'get'] },
+          starred: false
+        }
+      ];
+
+      const STARTER_QUOTES = [
+        {
+          id: 'q1',
+          text: 'Education is the most powerful weapon which you can use to change the world.',
+          author: 'Nelson Mandela',
+          topics: ['Education', 'Youth & Growth', 'Social Change'],
+          tip: 'Ideal for HKDSE Paper 2 argumentative essays on school funding, equal opportunity, or lifelong learning.',
+          starred: true
+        },
+        {
+          id: 'q2',
+          text: 'The Earth does not belong to us: we belong to the Earth.',
+          author: 'Marlee Matlin (often attributed as a proverb)',
+          topics: ['Environment', 'Sustainability'],
+          tip: 'Strong opening or concluding hook for essays on climate action, plastic waste, or urban conservation.',
+          starred: false
+        },
+        {
+          id: 'q3',
+          text: 'Technology is a useful servant but a dangerous master.',
+          author: 'Christian Lous Lange',
+          topics: ['Technology & AI', 'Social Media'],
+          tip: 'Pairs naturally with "double-edged sword" when discussing AI, smartphones, or screen addiction.',
+          starred: true
+        },
+        {
+          id: 'q4',
+          text: 'Success is not final, failure is not fatal: it is the courage to continue that counts.',
+          author: 'Winston Churchill',
+          topics: ['Perseverance', 'Youth & Growth', 'Mental Health'],
+          tip: 'Useful in Paper 4 Speaking or personal/reflective writing about overcoming exam stress or setbacks.',
+          starred: false
+        },
+        {
+          id: 'q5',
+          text: 'It is health that is real wealth and not pieces of gold and silver.',
+          author: 'Mahatma Gandhi',
+          topics: ['Health & Well-being', 'Work-Life Balance'],
+          tip: 'Effective for essays comparing economic growth against mental and physical well-being.',
+          starred: false
+        },
+        {
+          id: 'q6',
+          text: 'Alone we can do so little; together we can do so much.',
+          author: 'Helen Keller',
+          topics: ['Community', 'Teamwork', 'Society & Culture'],
+          tip: 'Great for HKDSE Speaking group interactions when building consensus or emphasizing civic cooperation.',
+          starred: false
+        }
+      ];
+
+      // State
+      let vocabList = loadData(STORAGE_KEY, STARTER_VOCAB);
+      let quoteList = loadData(QUOTE_STORAGE_KEY, STARTER_QUOTES);
+      let activeTab = 'book';
+      let bookFilter = 'all';
+      let bookCategory = 'all';
+      let searchQuery = '';
+      let fcFilter = 'all';
+      let fcCategory = 'all';
+      let fcDeck = [];
+      let fcIndex = 0;
+      let fcFlipped = false;
+      let quoteSearch = '';
+      let quoteTopicFilter = 'all';
+      let parsedBulkEntries = [];
+
+      // DOM Elements
+      const tabBook = document.getElementById('tab-book');
+      const tabFlashcards = document.getElementById('tab-flashcards');
+      const tabQuotes = document.getElementById('tab-quotes');
+      const tabImport = document.getElementById('tab-import');
+
+      const viewBook = document.getElementById('view-book');
+      const viewFlashcards = document.getElementById('view-flashcards');
+      const viewQuotes = document.getElementById('view-quotes');
+      const viewImport = document.getElementById('view-import');
+
+      const searchInput = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const bookCategorySelect = document.getElementById('book-category-select');
+      const quickAddBtn = document.getElementById('quick-add-btn');
+      const exportCsvBtn = document.getElementById('export-csv-btn');
+      const vocabListEl = document.getElementById('vocab-list');
+      const bookCountLabel = document.getElementById('book-count-label');
+      const bookEmptyState = document.getElementById('book-empty-state');
+      const emptyClearFilterBtn = document.getElementById('empty-clear-filter-btn');
+      const emptyGoImportBtn = document.getElementById('empty-go-import-btn');
+
+      // Flashcard Elements
+      const fcStage = document.getElementById('fc-stage');
+      const fcEmptyState = document.getElementById('fc-empty-state');
+      const fcCategorySelect = document.getElementById('fc-category-select');
+      const fcCardContainer = document.getElementById('fc-card-container');
+      const fcCardInner = document.getElementById('fc-card-inner');
+      const fcProgressText = document.getElementById('fc-progress-text');
+      const fcProgressBar = document.getElementById('fc-progress-bar');
+      const fcFrontBadge = document.getElementById('fc-front-badge');
+      const fcFrontWord = document.getElementById('fc-front-word');
+      const fcFrontCategory = document.getElementById('fc-front-category');
+      const fcBackWord = document.getElementById('fc-back-word');
+      const fcBackBadge = document.getElementById('fc-back-badge');
+      const fcBackDef = document.getElementById('fc-back-def');
+      const fcBackExamples = document.getElementById('fc-back-examples');
+      const fcBackSynonymsWrap = document.getElementById('fc-back-synonyms-wrap');
+      const fcBackSynonyms = document.getElementById('fc-back-synonyms');
+      const fcStarFrontBtn = document.getElementById('fc-star-front-btn');
+      const fcStarBackBtn = document.getElementById('fc-star-back-btn');
+      const fcSpeakFrontBtn = document.getElementById('fc-speak-front-btn');
+      const fcSpeakBackBtn = document.getElementById('fc-speak-back-btn');
+      const fcShuffleBtn = document.getElementById('fc-shuffle-btn');
+      const fcPrevBtn = document.getElementById('fc-prev-btn');
+      const fcFlipBtn = document.getElementById('fc-flip-btn');
+      const fcNextBtn = document.getElementById('fc-next-btn');
+      const fcReviewBtn = document.getElementById('fc-review-btn');
+      const fcGotItBtn = document.getElementById('fc-got-it-btn');
+      const fcResetFilterBtn = document.getElementById('fc-reset-filter-btn');
+
+      // Quote Elements
+      const quoteSearchInput = document.getElementById('quote-search-input');
+      const quoteTopicFilterSelect = document.getElementById('quote-topic-filter');
+      const quoteCountLabel = document.getElementById('quote-count-label');
+      const quoteListEl = document.getElementById('quote-list');
+      const quoteEmptyState = document.getElementById('quote-empty-state');
+      const quoteResetBtn = document.getElementById('quote-reset-btn');
+      const openAddQuoteBtn = document.getElementById('open-add-quote-btn');
+      const quoteModal = document.getElementById('quote-modal');
+      const closeQuoteModalBtn = document.getElementById('close-quote-modal-btn');
+      const cancelQuoteBtn = document.getElementById('cancel-quote-btn');
+      const addQuoteForm = document.getElementById('add-quote-form');
+      const suggestQuoteTopicsBtn = document.getElementById('suggest-quote-topics-btn');
+
+      // Import Elements
+      const bulkCategorySelect = document.getElementById('bulk-category-select');
+      const bulkPasteInput = document.getElementById('bulk-paste-input');
+      const bulkPreviewCount = document.getElementById('bulk-preview-count');
+      const bulkPreviewList = document.getElementById('bulk-preview-list');
+      const bulkAutofillBtn = document.getElementById('bulk-autofill-btn');
+      const bulkImportBtn = document.getElementById('bulk-import-btn');
+      const autofillSingleBtn = document.getElementById('autofill-single-btn');
+      const exportBackupBtn = document.getElementById('export-backup-btn');
+      const restoreBackupInput = document.getElementById('restore-backup-input');
+      const storageStatusBadge = document.getElementById('storage-status-badge');
+      const loadSamplePasteBtn = document.getElementById('load-sample-paste-btn');
+      const fileUploadInput = document.getElementById('file-upload-input');
+      const singleAddForm = document.getElementById('single-add-form');
+      const suggestSynAddBtn = document.getElementById('suggest-syn-add-btn');
+
+      // Edit Modal Elements
+      const editModal = document.getElementById('edit-modal');
+      const editForm = document.getElementById('edit-form');
+      const closeEditModalBtn = document.getElementById('close-edit-modal-btn');
+      const cancelEditBtn = document.getElementById('cancel-edit-btn');
+      const suggestSynEditBtn = document.getElementById('suggest-syn-edit-btn');
+
+      // Storage Helpers
+      function loadData(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {
+          // Ignore storage errors
+        }
+        return JSON.parse(JSON.stringify(fallback));
+      }
+
+      function saveVocab() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(vocabList));
+        } catch (e) {
+          // Ignore
+        }
+      }
+
+      function saveQuotes() {
+        try {
+          localStorage.setItem(QUOTE_STORAGE_KEY, JSON.stringify(quoteList));
+        } catch (e) {
+          // Ignore
+        }
+      }
+
+      function checkStorageAvailability() {
+        try {
+          const testKey = '__hkdse_test__';
+          localStorage.setItem(testKey, '1');
+          localStorage.removeItem(testKey);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      if (!checkStorageAvailability() && storageStatusBadge) {
+        storageStatusBadge.className = 'hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200';
+        storageStatusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Use Backup</span>';
+      }
+
+      exportBackupBtn.addEventListener('click', () => {
+        const payload = {
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          vocabList,
+          quoteList
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'hkdse_vocab_backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Full backup (.json) downloaded!');
+      });
+
+      restoreBackupInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (Array.isArray(data.vocabList)) {
+              vocabList = data.vocabList;
+              saveVocab();
+            }
+            if (Array.isArray(data.quoteList)) {
+              quoteList = data.quoteList;
+              saveQuotes();
+            }
+            refreshCategoryDropdowns();
+            renderBook();
+            renderQuotes();
+            buildFlashcardDeck(false);
+            showToast(`Restored ${vocabList.length} words & ${quoteList.length} quotes!`);
+          } catch (err) {
+            showToast('Invalid backup file.', 'error');
+          }
+        };
+        reader.readAsText(file);
+        restoreBackupInput.value = '';
+      });
+
+      function generateId(prefix = 'v_') {
+        return prefix + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function parseCommaList(str) {
+        return String(str || '')
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+
+      // Toast Notification
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const bgClass = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-slate-800' : 'bg-emerald-600';
+        toast.className = `${bgClass} text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(6px)';
+          setTimeout(() => toast.remove(), 300);
+        }, 2600);
+      }
+
+      // Copy to clipboard with fallback
+      function copyText(text, label = 'Copied to clipboard!') {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(label);
+        } catch (e) {
+          showToast('Unable to copy automatically.', 'error');
+        }
+        ta.remove();
+      }
+
+      // Text-to-Speech
+      function speakText(text) {
+        if (!('speechSynthesis' in window) || !text) {
+          showToast('Speech is not supported in this browser.', 'info');
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'en-GB';
+          utter.rate = 0.95;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          // Ignore
+        }
+      }
+
+      // ==================== CATEGORY POPULATION ====================
+      function getAllCategories() {
+        const set = new Set(DEFAULT_CATEGORIES);
+        vocabList.forEach((v) => {
+          if (v.category) set.add(v.category);
+        });
+        return Array.from(set);
+      }
+
+      function refreshCategoryDropdowns() {
+        const cats = getAllCategories();
+        const catOptions = cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+
+        bookCategorySelect.innerHTML = `<option value="all">All Topics</option>${catOptions}`;
+        bookCategorySelect.value = cats.includes(bookCategory) ? bookCategory : 'all';
+
+        fcCategorySelect.innerHTML = `<option value="all">All Topics</option>${catOptions}`;
+        fcCategorySelect.value = cats.includes(fcCategory) ? fcCategory : 'all';
+
+        document.getElementById('add-category').innerHTML = catOptions;
+        document.getElementById('edit-category').innerHTML = catOptions;
+        bulkCategorySelect.innerHTML = catOptions;
+      }
+
+      // ==================== SYNONYM SUGGESTER (3 LEVELS) ====================
+      async function suggestSynonymsForWord(rawWord, targetPrefix) {
+        const word = rawWord.trim().toLowerCase();
+        if (!word) {
+          showToast('Enter a word or phrase first.', 'info');
+          return;
+        }
+
+        // 1. Check built-in HKDSE thesaurus (direct or reverse match)
+        let match = SYNONYM_THESAURUS[word];
+        if (!match) {
+          for (const [key, tiers] of Object.entries(SYNONYM_THESAURUS)) {
+            const allWords = [...tiers.strongest, ...tiers.moderate, ...tiers.weaker].map((w) => w.toLowerCase());
+            if (allWords.includes(word)) {
+              match = {
+                strongest: [key, ...tiers.strongest.filter((w) => w.toLowerCase() !== word)].slice(0, 3),
+                moderate: tiers.moderate.filter((w) => w.toLowerCase() !== word).slice(0, 3),
+                weaker: tiers.weaker.filter((w) => w.toLowerCase() !== word).slice(0, 3)
+              };
+              break;
+            }
+          }
+        }
+
+        if (match) {
+          document.getElementById(`${targetPrefix}-syn-strong`).value = (match.strongest || []).join(', ');
+          document.getElementById(`${targetPrefix}-syn-mod`).value = (match.moderate || []).join(', ');
+          document.getElementById(`${targetPrefix}-syn-weak`).value = (match.weaker || []).join(', ');
+          showToast(`Loaded tiered synonyms for "${rawWord.trim()}"!`);
+          return;
+        }
+
+        // 2. Fallback to public Datamuse API (CORS-enabled) for any other word
+        try {
+          showToast('Looking up synonyms...', 'info');
+          const res = await fetch(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(word)}&max=9`);
+          if (!res.ok) throw new Error('Network error');
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            // Sort by length/complexity as a simple proxy for Strongest vs Basic
+            const words = data.map((d) => d.word);
+            const sorted = [...words].sort((a, b) => b.length - a.length);
+            const third = Math.max(1, Math.ceil(sorted.length / 3));
+            document.getElementById(`${targetPrefix}-syn-strong`).value = sorted.slice(0, third).join(', ');
+            document.getElementById(`${targetPrefix}-syn-mod`).value = sorted.slice(third, third * 2).join(', ');
+            document.getElementById(`${targetPrefix}-syn-weak`).value = sorted.slice(third * 2).join(', ');
+            showToast(`Found ${words.length} synonyms for "${rawWord.trim()}"!`);
+            return;
+          }
+        } catch (e) {
+          // Offline or API unavailable
+        }
+
+        showToast('No automatic synonyms found—you can type your own below.', 'info');
+      }
+
+      suggestSynAddBtn.addEventListener('click', () => {
+        suggestSynonymsForWord(document.getElementById('add-word').value, 'add');
+      });
+
+      suggestSynEditBtn.addEventListener('click', () => {
+        suggestSynonymsForWord(document.getElementById('edit-word').value, 'edit');
+      });
+
+      // ==================== TAB SWITCHING ====================
+      function switchTab(tab) {
+        activeTab = tab;
+        const tabs = { book: tabBook, flashcards: tabFlashcards, quotes: tabQuotes, import: tabImport };
+        const views = { book: viewBook, flashcards: viewFlashcards, quotes: viewQuotes, import: viewImport };
+
+        Object.keys(tabs).forEach((key) => {
+          const btn = tabs[key];
+          const view = views[key];
+          if (key === tab) {
+            btn.className = 'nav-tab flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-indigo-600 shadow-sm whitespace-nowrap';
+            view.classList.remove('hidden');
+          } else {
+            btn.className = 'nav-tab flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap';
+            view.classList.add('hidden');
+          }
+        });
+
+        refreshCategoryDropdowns();
+        if (tab === 'book') {
+          renderBook();
+        } else if (tab === 'flashcards') {
+          buildFlashcardDeck(false);
+        } else if (tab === 'quotes') {
+          renderQuotes();
+        }
+        lucide.createIcons();
+      }
+
+      // ==================== VOCAB BOOK RENDERING ====================
+      function getTypeBadge(type) {
+        if (type === 'idiom') {
+          return '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Idiom</span>';
+        }
+        if (type === 'collocation') {
+          return '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Collocation</span>';
+        }
+        if (type === 'phrase') {
+          return '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-violet-50 text-violet-700 border border-violet-200">Phrase</span>';
+        }
+        return '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Word</span>';
+      }
+
+      function renderSynonymTiersHtml(synonyms) {
+        if (!synonyms) return '';
+        const s = synonyms.strongest || [];
+        const m = synonyms.moderate || [];
+        const w = synonyms.weaker || [];
+        if (s.length === 0 && m.length === 0 && w.length === 0) return '';
+
+        const row = (label, list, badgeClass) => {
+          if (!list.length) return '';
+          return `
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${badgeClass}">${label}</span>
+              ${list.map((syn) => `<span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(syn)}</span>`).join('')}
+            </div>
+          `;
+        };
+
+        return `
+          <div class="mt-2.5 pt-2.5 border-t border-slate-100 space-y-1.5">
+            ${row('Strongest 5**', s, 'bg-emerald-100 text-emerald-800')}
+            ${row('Moderate', m, 'bg-indigo-100 text-indigo-800')}
+            ${row('Weaker', w, 'bg-slate-200 text-slate-700')}
+          </div>
+        `;
+      }
+
+      function getFilteredBook() {
+        const q = searchQuery.trim().toLowerCase();
+        return vocabList.filter((item) => {
+          if (bookFilter === 'starred' && !item.starred) return false;
+          if (['word', 'phrase', 'idiom', 'collocation'].includes(bookFilter) && item.type !== bookFilter) return false;
+          if (bookCategory !== 'all' && (item.category || 'General Writing') !== bookCategory) return false;
+          if (!q) return true;
+          const inWord = item.word.toLowerCase().includes(q);
+          const inDef = item.definition.toLowerCase().includes(q);
+          const inExamples = (item.examples || []).some((ex) => ex.toLowerCase().includes(q));
+          const inPos = (item.pos || '').toLowerCase().includes(q);
+          const inCat = (item.category || '').toLowerCase().includes(q);
+          const synAll = item.synonyms ? [...(item.synonyms.strongest || []), ...(item.synonyms.moderate || []), ...(item.synonyms.weaker || [])] : [];
+          const inSyn = synAll.some((s) => s.toLowerCase().includes(q));
+          return inWord || inDef || inExamples || inPos || inCat || inSyn;
+        });
+      }
+
+      function renderBook() {
+        const items = getFilteredBook();
+        bookCountLabel.textContent = `${items.length} ${items.length === 1 ? 'entry' : 'entries'}`;
+
+        if (items.length === 0) {
+          vocabListEl.innerHTML = '';
+          bookEmptyState.classList.remove('hidden');
+          return;
+        }
+
+        bookEmptyState.classList.add('hidden');
+        vocabListEl.innerHTML = items.map((item) => {
+          const typeBadge = getTypeBadge(item.type);
+          const posBadge = item.pos
+            ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600">${escapeHtml(item.pos)}</span>`
+            : '';
+          const catBadge = item.category
+            ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-200">${escapeHtml(item.category)}</span>`
+            : '';
+
+          const examplesHtml = (item.examples && item.examples.length > 0)
+            ? `<div class="mt-2.5 pt-2.5 border-t border-slate-100 space-y-1">
+                ${item.examples.map((ex) => `
+                  <p class="text-sm text-slate-600 flex items-start gap-2">
+                    <span class="text-indigo-400 font-bold select-none">&bull;</span>
+                    <span>${escapeHtml(ex)}</span>
+                  </p>
+                `).join('')}
+              </div>`
+            : '';
+
+          const synHtml = renderSynonymTiersHtml(item.synonyms);
+          const starClass = item.starred ? 'text-amber-500 fill-amber-400' : 'text-slate-300 hover:text-amber-500';
+
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs hover:border-indigo-200 transition" data-id="${escapeHtml(item.id)}">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+                <div class="space-y-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 break-words mr-1">${escapeHtml(item.word)}</h3>
+                    ${typeBadge}
+                    ${posBadge}
+                    ${catBadge}
+                  </div>
+                  <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${escapeHtml(item.definition)}</p>
+                </div>
+
+                <div class="flex items-center gap-1 shrink-0 self-end sm:self-start">
+                  <button type="button" class="book-speak-btn p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Pronounce" aria-label="Pronounce">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" class="book-star-btn p-2 rounded-xl hover:bg-amber-50 transition" title="Star for review" aria-label="Star entry">
+                    <i data-lucide="star" class="w-4 h-4 ${starClass}"></i>
+                  </button>
+                  <button type="button" class="book-edit-btn p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" title="Edit" aria-label="Edit entry">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" class="book-delete-btn p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete" aria-label="Delete entry">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+              ${examplesHtml}
+              ${synHtml}
+            </article>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+      }
+
+      // Event Delegation for Vocab Book List
+      vocabListEl.addEventListener('click', (e) => {
+        const card = e.target.closest('article[data-id]');
+        if (!card) return;
+        const id = card.getAttribute('data-id');
+        const item = vocabList.find((v) => v.id === id);
+        if (!item) return;
+
+        if (e.target.closest('.book-speak-btn')) {
+          speakText(item.word);
+        } else if (e.target.closest('.book-star-btn')) {
+          item.starred = !item.starred;
+          saveVocab();
+          renderBook();
+        } else if (e.target.closest('.book-edit-btn')) {
+          openEditModal(item);
+        } else if (e.target.closest('.book-delete-btn')) {
+          vocabList = vocabList.filter((v) => v.id !== id);
+          saveVocab();
+          refreshCategoryDropdowns();
+          renderBook();
+          showToast(`Removed "${item.word}"`, 'info');
+        }
+      });
+
+      // Book Filter Buttons
+      document.getElementById('book-filter-group').addEventListener('click', (e) => {
+        const btn = e.target.closest('.book-filter-btn');
+        if (!btn) return;
+        bookFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.book-filter-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'book-filter-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap transition'
+            : 'book-filter-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition';
+        });
+        renderBook();
+      });
+
+      bookCategorySelect.addEventListener('change', (e) => {
+        bookCategory = e.target.value;
+        renderBook();
+      });
+
+      // Search Input
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        renderBook();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderBook();
+      });
+
+      emptyClearFilterBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        bookFilter = 'all';
+        bookCategory = 'all';
+        bookCategorySelect.value = 'all';
+        document.querySelectorAll('.book-filter-btn').forEach((b) => {
+          const isAll = b.getAttribute('data-filter') === 'all';
+          b.className = isAll
+            ? 'book-filter-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap transition'
+            : 'book-filter-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition';
+        });
+        renderBook();
+      });
+
+      emptyGoImportBtn.addEventListener('click', () => switchTab('import'));
+      quickAddBtn.addEventListener('click', () => switchTab('import'));
+
+      // Export CSV
+      exportCsvBtn.addEventListener('click', () => {
+        if (vocabList.length === 0) {
+          showToast('Your vocab book is empty.', 'info');
+          return;
+        }
+        const csvCell = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+        const rows = [['Word/Phrase', 'Type', 'Topic', 'Part of Speech', 'Definition', 'Example Sentences', 'Strongest Synonyms', 'Moderate Synonyms', 'Weaker Synonyms', 'Starred']];
+        vocabList.forEach((v) => {
+          const s = v.synonyms || {};
+          rows.push([
+            csvCell(v.word),
+            csvCell(v.type),
+            csvCell(v.category || 'General Writing'),
+            csvCell(v.pos),
+            csvCell(v.definition),
+            csvCell((v.examples || []).join(' ; ')),
+            csvCell((s.strongest || []).join(', ')),
+            csvCell((s.moderate || []).join(', ')),
+            csvCell((s.weaker || []).join(', ')),
+            csvCell(v.starred ? 'Yes' : 'No')
+          ]);
+        });
+        const csvContent = rows.map((r) => r.join(',')).join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'hkdse_vocab_book.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported vocab book as CSV!');
+      });
+
+      // ==================== FLASHCARD MODE ====================
+      function buildFlashcardDeck(shuffle = false) {
+        fcDeck = vocabList.filter((item) => {
+          if (fcFilter === 'starred' && !item.starred) return false;
+          if (['word', 'phrase', 'idiom', 'collocation'].includes(fcFilter) && item.type !== fcFilter) return false;
+          if (fcCategory !== 'all' && (item.category || 'General Writing') !== fcCategory) return false;
+          return true;
+        });
+
+        if (shuffle && fcDeck.length > 1) {
+          for (let i = fcDeck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+          }
+        }
+
+        if (fcIndex >= fcDeck.length) fcIndex = 0;
+        fcFlipped = false;
+        renderFlashcard();
+      }
+
+      function renderFlashcard() {
+        if (fcDeck.length === 0) {
+          fcStage.classList.add('hidden');
+          fcEmptyState.classList.remove('hidden');
+          fcProgressText.textContent = '0 / 0';
+          fcProgressBar.style.width = '0%';
+          return;
+        }
+
+        fcStage.classList.remove('hidden');
+        fcEmptyState.classList.add('hidden');
+
+        const card = fcDeck[fcIndex];
+        fcProgressText.textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+        fcProgressBar.style.width = `${((fcIndex + 1) / fcDeck.length) * 100}%`;
+
+        fcCardInner.classList.toggle('is-flipped', fcFlipped);
+
+        const typeLabel = card.type ? card.type.charAt(0).toUpperCase() + card.type.slice(1) : 'Word';
+        fcFrontBadge.textContent = card.pos ? `${typeLabel} • ${card.pos}` : typeLabel;
+        fcFrontWord.textContent = card.word;
+        fcFrontCategory.textContent = card.category ? `Topic: ${card.category}` : '';
+
+        fcBackWord.textContent = card.word;
+        fcBackBadge.textContent = card.pos || typeLabel;
+        fcBackDef.textContent = card.definition;
+
+        const examples = card.examples && card.examples.length > 0 ? card.examples : ['No example sentence added yet.'];
+        fcBackExamples.innerHTML = examples
+          .map((ex) => `<li class="flex items-start gap-2"><span class="text-indigo-500 font-bold">&bull;</span><span>${escapeHtml(ex)}</span></li>`)
+          .join('');
+
+        // Synonyms on Back of Flashcard
+        const syn = card.synonyms || {};
+        const hasSyn = (syn.strongest && syn.strongest.length) || (syn.moderate && syn.moderate.length) || (syn.weaker && syn.weaker.length);
+        if (hasSyn) {
+          fcBackSynonymsWrap.classList.remove('hidden');
+          const parts = [];
+          if (syn.strongest && syn.strongest.length) {
+            parts.push(`<div><span class="font-semibold text-emerald-700">Strongest:</span> ${escapeHtml(syn.strongest.join(', '))}</div>`);
+          }
+          if (syn.moderate && syn.moderate.length) {
+            parts.push(`<div><span class="font-semibold text-indigo-700">Moderate:</span> ${escapeHtml(syn.moderate.join(', '))}</div>`);
+          }
+          if (syn.weaker && syn.weaker.length) {
+            parts.push(`<div><span class="font-semibold text-slate-600">Weaker:</span> ${escapeHtml(syn.weaker.join(', '))}</div>`);
+          }
+          fcBackSynonyms.innerHTML = parts.join('');
+        } else {
+          fcBackSynonymsWrap.classList.add('hidden');
+        }
+
+        [fcStarFrontBtn, fcStarBackBtn].forEach((btn) => {
+          const icon = btn.querySelector('svg, i');
+          if (icon) {
+            if (card.starred) {
+              icon.classList.add('text-amber-500', 'fill-amber-400');
+              icon.classList.remove('text-slate-400');
+            } else {
+              icon.classList.remove('text-amber-500', 'fill-amber-400');
+              icon.classList.add('text-slate-400');
+            }
+          }
+        });
+      }
+
+      function toggleFlip() {
+        if (fcDeck.length === 0) return;
+        fcFlipped = !fcFlipped;
+        fcCardInner.classList.toggle('is-flipped', fcFlipped);
+      }
+
+      function nextCard() {
+        if (fcDeck.length === 0) return;
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcard();
+      }
+
+      function prevCard() {
+        if (fcDeck.length === 0) return;
+        fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcard();
+      }
+
+      fcCardContainer.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        toggleFlip();
+      });
+
+      fcFlipBtn.addEventListener('click', toggleFlip);
+      fcNextBtn.addEventListener('click', nextCard);
+      fcPrevBtn.addEventListener('click', prevCard);
+
+      fcShuffleBtn.addEventListener('click', () => {
+        fcIndex = 0;
+        buildFlashcardDeck(true);
+        showToast('Deck shuffled!', 'info');
+      });
+
+      [fcSpeakFrontBtn, fcSpeakBackBtn].forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (fcDeck[fcIndex]) speakText(fcDeck[fcIndex].word);
+        });
+      });
+
+      function toggleCurrentCardStar() {
+        const card = fcDeck[fcIndex];
+        if (!card) return;
+        card.starred = !card.starred;
+        saveVocab();
+        renderFlashcard();
+      }
+
+      [fcStarFrontBtn, fcStarBackBtn].forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleCurrentCardStar();
+        });
+      });
+
+      fcReviewBtn.addEventListener('click', () => {
+        const card = fcDeck[fcIndex];
+        if (!card) return;
+        card.starred = true;
+        saveVocab();
+        showToast(`Starred "${card.word}" for review`, 'info');
+        nextCard();
+      });
+
+      fcGotItBtn.addEventListener('click', () => {
+        const card = fcDeck[fcIndex];
+        if (!card) return;
+        card.starred = false;
+        saveVocab();
+        if (fcFilter === 'starred') {
+          buildFlashcardDeck(false);
+        } else {
+          nextCard();
+        }
+      });
+
+      document.getElementById('fc-filter-group').addEventListener('click', (e) => {
+        const btn = e.target.closest('.fc-filter-btn');
+        if (!btn) return;
+        fcFilter = btn.getAttribute('data-fc-filter');
+        document.querySelectorAll('.fc-filter-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'fc-filter-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap transition'
+            : 'fc-filter-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition';
+        });
+        fcIndex = 0;
+        buildFlashcardDeck(false);
+      });
+
+      fcCategorySelect.addEventListener('change', (e) => {
+        fcCategory = e.target.value;
+        fcIndex = 0;
+        buildFlashcardDeck(false);
+      });
+
+      fcResetFilterBtn.addEventListener('click', () => {
+        fcFilter = 'all';
+        fcCategory = 'all';
+        fcCategorySelect.value = 'all';
+        document.querySelectorAll('.fc-filter-btn').forEach((b) => {
+          const isAll = b.getAttribute('data-fc-filter') === 'all';
+          b.className = isAll
+            ? 'fc-filter-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap transition'
+            : 'fc-filter-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition';
+        });
+        buildFlashcardDeck(false);
+      });
+
+      // Keyboard Shortcuts in Flashcard Mode
+      document.addEventListener('keydown', (e) => {
+        if (activeTab !== 'flashcards' || !editModal.classList.contains('hidden') || !quoteModal.classList.contains('hidden')) return;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+        if (e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          toggleFlip();
+        } else if (e.code === 'ArrowRight') {
+          e.preventDefault();
+          nextCard();
+        } else if (e.code === 'ArrowLeft') {
+          e.preventDefault();
+          prevCard();
+        } else if (e.key === 's' || e.key === 'S') {
+          e.preventDefault();
+          toggleCurrentCardStar();
+        }
+      });
+
+      // ==================== QUOTE BOOK ====================
+      function getAllQuoteTopics() {
+        const set = new Set();
+        quoteList.forEach((q) => (q.topics || []).forEach((t) => set.add(t)));
+        return Array.from(set).sort();
+      }
+
+      function suggestTopicsForQuote(text) {
+        const lower = text.toLowerCase();
+        const topicKeywords = {
+          'Education': ['learn', 'school', 'teach', 'student', 'knowledge', 'education', 'study', 'wisdom', 'book'],
+          'Technology & AI': ['tech', 'machine', 'ai', 'digital', 'computer', 'internet', 'future', 'science', 'invention'],
+          'Environment': ['earth', 'nature', 'planet', 'green', 'climate', 'tree', 'water', 'animal', 'world'],
+          'Perseverance': ['fail', 'success', 'courage', 'continue', 'try', 'hard', 'struggle', 'never give up', 'dream'],
+          'Health & Well-being': ['health', 'wealth', 'mind', 'body', 'peace', 'happy', 'happiness', 'rest', 'sleep'],
+          'Society & Culture': ['society', 'people', 'together', 'community', 'equal', 'justice', 'kind', 'change'],
+          'Youth & Growth': ['young', 'youth', 'grow', 'future', 'life', 'time', 'potential']
+        };
+        const matched = [];
+        for (const [topic, kws] of Object.entries(topicKeywords)) {
+          if (kws.some((kw) => lower.includes(kw))) matched.push(topic);
+        }
+        return matched.length > 0 ? matched : ['General Writing', 'Youth & Growth'];
+      }
+
+      function renderQuotes() {
+        const topics = getAllQuoteTopics();
+        quoteTopicFilterSelect.innerHTML = `<option value="all">All Quote Topics</option>` +
+          topics.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        quoteTopicFilterSelect.value = topics.includes(quoteTopicFilter) ? quoteTopicFilter : 'all';
+
+        const q = quoteSearch.trim().toLowerCase();
+        const filtered = quoteList.filter((item) => {
+          if (quoteTopicFilter !== 'all' && !(item.topics || []).includes(quoteTopicFilter)) return false;
+          if (!q) return true;
+          return (
+            item.text.toLowerCase().includes(q) ||
+            item.author.toLowerCase().includes(q) ||
+            (item.tip || '').toLowerCase().includes(q) ||
+            (item.topics || []).some((t) => t.toLowerCase().includes(q))
+          );
+        });
+
+        quoteCountLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'quote' : 'quotes'}`;
+
+        if (filtered.length === 0) {
+          quoteListEl.innerHTML = '';
+          quoteEmptyState.classList.remove('hidden');
+          return;
+        }
+
+        quoteEmptyState.classList.add('hidden');
+        quoteListEl.innerHTML = filtered.map((item) => {
+          const starClass = item.starred ? 'text-amber-500 fill-amber-400' : 'text-slate-300 hover:text-amber-500';
+          const topicChips = (item.topics || []).map((t) =>
+            `<button type="button" class="quote-topic-chip px-2 py-0.5 rounded-full text-[11px] font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition" data-topic="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+          ).join('');
+
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3" data-qid="${escapeHtml(item.id)}">
+              <div class="space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <i data-lucide="quote" class="w-5 h-5 text-indigo-300 shrink-0"></i>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" class="quote-copy-btn p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Copy quote" aria-label="Copy quote">
+                      <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" class="quote-star-btn p-1.5 rounded-lg hover:bg-amber-50 transition" title="Star quote" aria-label="Star quote">
+                      <i data-lucide="star" class="w-4 h-4 ${starClass}"></i>
+                    </button>
+                    <button type="button" class="quote-delete-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete quote" aria-label="Delete quote">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+                <blockquote class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">&ldquo;${escapeHtml(item.text)}&rdquo;</blockquote>
+                <p class="text-xs font-semibold text-slate-500">&mdash; ${escapeHtml(item.author)}</p>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-slate-100">
+                ${item.tip ? `<p class="text-xs text-slate-600"><span class="font-semibold text-indigo-700">HKDSE Tip:</span> ${escapeHtml(item.tip)}</p>` : ''}
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-medium text-slate-400">Use for:</span>
+                  ${topicChips}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+      }
+
+      quoteListEl.addEventListener('click', (e) => {
+        const chip = e.target.closest('.quote-topic-chip');
+        if (chip) {
+          quoteTopicFilter = chip.getAttribute('data-topic');
+          renderQuotes();
+          return;
+        }
+        const card = e.target.closest('article[data-qid]');
+        if (!card) return;
+        const id = card.getAttribute('data-qid');
+        const item = quoteList.find((q) => q.id === id);
+        if (!item) return;
+
+        if (e.target.closest('.quote-copy-btn')) {
+          copyText(`"${item.text}" — ${item.author}`, 'Quote copied!');
+        } else if (e.target.closest('.quote-star-btn')) {
+          item.starred = !item.starred;
+          saveQuotes();
+          renderQuotes();
+        } else if (e.target.closest('.quote-delete-btn')) {
+          quoteList = quoteList.filter((q) => q.id !== id);
+          saveQuotes();
+          renderQuotes();
+          showToast('Quote removed.', 'info');
+        }
+      });
+
+      quoteSearchInput.addEventListener('input', (e) => {
+        quoteSearch = e.target.value;
+        renderQuotes();
+      });
+
+      quoteTopicFilterSelect.addEventListener('change', (e) => {
+        quoteTopicFilter = e.target.value;
+        renderQuotes();
+      });
+
+      quoteResetBtn.addEventListener('click', () => {
+        quoteSearch = '';
+        quoteSearchInput.value = '';
+        quoteTopicFilter = 'all';
+        renderQuotes();
+      });
+
+      // Add Quote Modal
+      openAddQuoteBtn.addEventListener('click', () => quoteModal.classList.remove('hidden'));
+      closeQuoteModalBtn.addEventListener('click', () => quoteModal.classList.add('hidden'));
+      cancelQuoteBtn.addEventListener('click', () => quoteModal.classList.add('hidden'));
+      quoteModal.addEventListener('click', (e) => {
+        if (e.target === quoteModal) quoteModal.classList.add('hidden');
+      });
+
+      suggestQuoteTopicsBtn.addEventListener('click', () => {
+        const text = document.getElementById('q-text').value.trim();
+        if (!text) {
+          showToast('Write or paste a quote first.', 'info');
+          return;
+        }
+        const suggested = suggestTopicsForQuote(text);
+        document.getElementById('q-topics').value = suggested.join(', ');
+        showToast('Suggested HKDSE topics!');
+      });
+
+      addQuoteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = document.getElementById('q-text').value.trim();
+        const author = document.getElementById('q-author').value.trim();
+        let topics = parseCommaList(document.getElementById('q-topics').value);
+        if (topics.length === 0) topics = suggestTopicsForQuote(text);
+        const tip = document.getElementById('q-tip').value.trim();
+
+        quoteList.unshift({
+          id: generateId('q_'),
+          text,
+          author,
+          topics,
+          tip,
+          starred: false
+        });
+        saveQuotes();
+        addQuoteForm.reset();
+        quoteModal.classList.add('hidden');
+        renderQuotes();
+        showToast('Quote saved to Quote Book!');
+      });
+
+      // ==================== EASY IMPORT & SMART AUTO-FILL ====================
+      const HKDSE_LOCAL_DICT = {
+        'alleviate': { type: 'word', pos: 'v.', category: 'Society & Culture', definition: 'To make suffering, deficiency, or a problem less severe.', examples: ['Subsidies can help alleviate the financial burden on low-income families.'] },
+        'perseverance': { type: 'word', pos: 'n.', category: 'Youth & Growth', definition: 'Persistence in doing something despite difficulty or delay in achieving success.', examples: ['With perseverance, students can overcome setbacks in public exams.'] },
+        'compelling': { type: 'word', pos: 'adj.', category: 'General Writing', definition: 'Evoking interest, attention, or admiration in a powerfully irresistible way.', examples: ['The essay presents a compelling argument for renewable energy.'] },
+        'resilient': { type: 'word', pos: 'adj.', category: 'Economy & Work', definition: 'Able to withstand or recover quickly from difficult conditions.', examples: ['Hong Kong’s economy has proven remarkably resilient.'] },
+        'stem the tide': { type: 'idiom', pos: 'idiom', category: 'Society & Culture', definition: 'To stop something bad from increasing or spreading.', examples: ['New laws aim to stem the tide of online scams.'] },
+        'curb the problem of': { type: 'collocation', pos: 'v+n collocation', category: 'Society & Culture', definition: 'To control or limit a problem so it does not worsen.', examples: ['Stricter fines can curb the problem of illegal dumping.'] },
+        'detrimental': { type: 'word', pos: 'adj.', category: 'Health & Well-being', definition: 'Tending to cause harm or damage.', examples: ['Excessive screen time has a detrimental effect on sleep quality.'] },
+        'indispensable': { type: 'word', pos: 'adj.', category: 'Technology & AI', definition: 'Absolutely necessary; impossible to do without.', examples: ['Digital literacy has become an indispensable skill in the modern workplace.'] },
+        'proliferate': { type: 'word', pos: 'v.', category: 'Technology & AI', definition: 'To increase rapidly in number or multiply.', examples: ['Short-video platforms have proliferated among teenagers in recent years.'] },
+        'paramount': { type: 'word', pos: 'adj.', category: 'General Writing', definition: 'More important than anything else; supreme.', examples: ['Ensuring student safety is of paramount importance.'] },
+        'repercussion': { type: 'word', pos: 'n.', category: 'General Writing', definition: 'An unintended consequence occurring some time after an event or action.', examples: ['Ignoring climate targets will have far-reaching economic repercussions.'] },
+        'feasible': { type: 'word', pos: 'adj.', category: 'Environment', definition: 'Possible and practical to do easily or conveniently.', examples: ['Converting rooftops into solar farms is a feasible solution for dense cities.'] }
+      };
+
+      async function lookupWordDetails(rawWord, defaultCat = 'General Writing') {
+        const clean = rawWord.trim();
+        const lower = clean.toLowerCase();
+        const isPhrase = clean.includes(' ');
+        const localSyn = SYNONYM_THESAURUS[lower] ? JSON.parse(JSON.stringify(SYNONYM_THESAURUS[lower])) : { strongest: [], moderate: [], weaker: [] };
+
+        // 1. Check existing vocabList or local HKDSE dictionary
+        const localEntry = HKDSE_LOCAL_DICT[lower];
+        if (localEntry) {
+          return {
+            word: clean,
+            type: localEntry.type,
+            pos: localEntry.pos,
+            category: localEntry.category || defaultCat,
+            definition: localEntry.definition,
+            examples: [...localEntry.examples],
+            synonyms: localSyn,
+            autoFilled: true
+          };
+        }
+
+        let pos = isPhrase ? 'phrase' : '';
+        let definition = '';
+        let examples = [];
+        let synonyms = localSyn;
+
+        // 2. Fetch live definition & example from dictionaryapi.dev (public CORS API)
+        try {
+          const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(lower)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data[0] && Array.isArray(data[0].meanings)) {
+              const meaning = data[0].meanings[0];
+              if (meaning) {
+                pos = meaning.partOfSpeech ? meaning.partOfSpeech.slice(0, 4) + '.' : pos;
+                const defObj = (meaning.definitions || []).find((d) => d.example) || (meaning.definitions || [])[0];
+                if (defObj) {
+                  definition = defObj.definition || '';
+                  if (defObj.example) examples.push(defObj.example);
+                }
+              }
+            }
+          }
+        } catch (e) {
+          // Offline fallback
+        }
+
+        // 3. Fetch synonyms from datamuse if not already in local thesaurus
+        if (!synonyms.strongest.length && !synonyms.moderate.length) {
+          try {
+            const synRes = await fetch(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(lower)}&max=9`);
+            if (synRes.ok) {
+              const synData = await synRes.json();
+              if (Array.isArray(synData) && synData.length > 0) {
+                const sorted = synData.map((d) => d.word).sort((a, b) => b.length - a.length);
+                const third = Math.max(1, Math.ceil(sorted.length / 3));
+                synonyms = {
+                  strongest: sorted.slice(0, third),
+                  moderate: sorted.slice(third, third * 2),
+                  weaker: sorted.slice(third * 2)
+                };
+              }
+            }
+          } catch (e) {
+            // Ignore
+          }
+        }
+
+        if (examples.length === 0 && definition) {
+          examples.push(`In HKDSE writing, you can use "${clean}" to express this idea clearly.`);
+        }
+
+        return {
+          word: clean,
+          type: isPhrase ? 'phrase' : 'word',
+          pos,
+          category: defaultCat,
+          definition: definition || '(Click Edit to add a custom definition)',
+          examples,
+          synonyms,
+          autoFilled: Boolean(definition)
+        };
+      }
+
+      function parseBulkText(rawText) {
+        const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const results = [];
+        const defaultCat = bulkCategorySelect.value || 'General Writing';
+
+        for (const line of lines) {
+          let parts = [];
+          if (line.includes('|')) {
+            parts = line.split('|').map((p) => p.trim());
+          } else if (line.includes('\t')) {
+            parts = line.split('\t').map((p) => p.trim());
+          } else if (line.includes(' - ')) {
+            parts = line.split(' - ').map((p) => p.trim());
+          } else if (line.includes(':')) {
+            const idx = line.indexOf(':');
+            parts = [line.slice(0, idx).trim(), line.slice(idx + 1).trim()];
+          }
+
+          if (parts.length >= 2 && parts[0] && parts[1]) {
+            const word = parts[0];
+            const definition = parts[1];
+            const exampleStr = parts.slice(2).join(' ').trim();
+            const examples = exampleStr
+              ? exampleStr.split(/\s*;\s*/).map((s) => s.trim()).filter(Boolean)
+              : [];
+            const isPhrase = word.includes(' ');
+            const autoSyn = SYNONYM_THESAURUS[word.toLowerCase()] || null;
+            results.push({
+              id: generateId(),
+              word,
+              type: isPhrase ? 'phrase' : 'word',
+              category: defaultCat,
+              pos: isPhrase ? 'phrase' : '',
+              definition,
+              examples,
+              synonyms: autoSyn ? JSON.parse(JSON.stringify(autoSyn)) : { strongest: [], moderate: [], weaker: [] },
+              starred: false,
+              needsLookup: false
+            });
+          } else {
+            // Word-only mode (supports single word/phrase per line)
+            const word = line;
+            const lower = word.toLowerCase();
+            const local = HKDSE_LOCAL_DICT[lower];
+            const autoSyn = SYNONYM_THESAURUS[lower] || null;
+            const isPhrase = word.includes(' ');
+            results.push({
+              id: generateId(),
+              word,
+              type: local ? local.type : (isPhrase ? 'phrase' : 'word'),
+              category: local ? local.category : defaultCat,
+              pos: local ? local.pos : (isPhrase ? 'phrase' : ''),
+              definition: local ? local.definition : '',
+              examples: local ? [...local.examples] : [],
+              synonyms: autoSyn ? JSON.parse(JSON.stringify(autoSyn)) : { strongest: [], moderate: [], weaker: [] },
+              starred: false,
+              needsLookup: !local
+            });
+          }
+        }
+        return results;
+      }
+
+      function renderBulkPreviewList() {
+        bulkPreviewCount.textContent = `${parsedBulkEntries.length} ${parsedBulkEntries.length === 1 ? 'entry' : 'entries'} detected`;
+        bulkImportBtn.disabled = parsedBulkEntries.length === 0;
+        const hasPending = parsedBulkEntries.some((e) => e.needsLookup);
+        bulkAutofillBtn.disabled = !hasPending;
+
+        if (parsedBulkEntries.length === 0) {
+          bulkPreviewList.innerHTML = '<p class="text-slate-400 italic">Paste words or full lines above to preview...</p>';
+          return;
+        }
+
+        bulkPreviewList.innerHTML = parsedBulkEntries.map((item) => `
+          <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex items-baseline justify-between gap-2">
+            <div class="truncate">
+              <span class="font-semibold text-slate-800">${escapeHtml(item.word)}</span>
+              <span class="text-slate-400 mx-1">&mdash;</span>
+              <span class="${item.needsLookup ? 'text-indigo-500 italic' : 'text-slate-600'}">${item.needsLookup ? 'Will auto-generate definition, example & synonyms' : escapeHtml(item.definition)}</span>
+            </div>
+            <span class="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded ${item.needsLookup ? 'bg-indigo-50 text-indigo-600' : 'bg-slate-100 text-slate-500'} shrink-0">${item.needsLookup ? 'Auto' : item.type}</span>
+          </div>
+        `).join('');
+      }
+
+      function updateBulkPreview() {
+        parsedBulkEntries = parseBulkText(bulkPasteInput.value);
+        renderBulkPreviewList();
+      }
+
+      async function runBulkAutoFill() {
+        const pending = parsedBulkEntries.filter((e) => e.needsLookup);
+        if (pending.length === 0) return;
+        bulkAutofillBtn.disabled = true;
+        const origHtml = bulkAutofillBtn.innerHTML;
+        bulkAutofillBtn.textContent = `Auto-filling (${pending.length})...`;
+
+        const defaultCat = bulkCategorySelect.value || 'General Writing';
+        await Promise.all(parsedBulkEntries.map(async (item, idx) => {
+          if (!item.needsLookup) return;
+          const details = await lookupWordDetails(item.word, defaultCat);
+          parsedBulkEntries[idx] = {
+            ...item,
+            ...details,
+            id: item.id,
+            needsLookup: false
+          };
+        }));
+
+        bulkAutofillBtn.innerHTML = origHtml;
+        lucide.createIcons();
+        renderBulkPreviewList();
+        showToast(`Auto-filled ${pending.length} ${pending.length === 1 ? 'word' : 'words'}!`);
+      }
+
+      bulkAutofillBtn.addEventListener('click', runBulkAutoFill);
+
+      bulkPasteInput.addEventListener('input', updateBulkPreview);
+      bulkCategorySelect.addEventListener('change', updateBulkPreview);
+
+      loadSamplePasteBtn.addEventListener('click', () => {
+        bulkPasteInput.value = [
+          'alleviate',
+          'perseverance',
+          'detrimental',
+          'stem the tide'
+        ].join('\n');
+        updateBulkPreview();
+      });
+
+      fileUploadInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          bulkPasteInput.value = ev.target.result || '';
+          updateBulkPreview();
+          showToast(`Loaded ${file.name} for preview`, 'info');
+        };
+        reader.readAsText(file);
+        fileUploadInput.value = '';
+      });
+
+      bulkImportBtn.addEventListener('click', async () => {
+        if (parsedBulkEntries.length === 0) return;
+        if (parsedBulkEntries.some((e) => e.needsLookup)) {
+          await runBulkAutoFill();
+        }
+        const cleanEntries = parsedBulkEntries.map(({ needsLookup, ...rest }) => rest);
+        const count = cleanEntries.length;
+        vocabList = [...cleanEntries, ...vocabList];
+        saveVocab();
+        bulkPasteInput.value = '';
+        updateBulkPreview();
+        refreshCategoryDropdowns();
+        showToast(`Imported ${count} ${count === 1 ? 'entry' : 'entries'}!`);
+        switchTab('book');
+      });
+
+      autofillSingleBtn.addEventListener('click', async () => {
+        const word = document.getElementById('add-word').value.trim();
+        if (!word) {
+          showToast('Enter a word or phrase first.', 'info');
+          return;
+        }
+        autofillSingleBtn.disabled = true;
+        autofillSingleBtn.textContent = '...';
+        const details = await lookupWordDetails(word, document.getElementById('add-category').value);
+        document.getElementById('add-type').value = details.type;
+        if (details.pos) document.getElementById('add-pos').value = details.pos;
+        if (details.definition && !details.definition.startsWith('(Click Edit')) {
+          document.getElementById('add-def').value = details.definition;
+        }
+        if (details.examples && details.examples.length) {
+          document.getElementById('add-examples').value = details.examples.join('\n');
+        }
+        if (details.synonyms) {
+          document.getElementById('add-syn-strong').value = (details.synonyms.strongest || []).join(', ');
+          document.getElementById('add-syn-mod').value = (details.synonyms.moderate || []).join(', ');
+          document.getElementById('add-syn-weak').value = (details.synonyms.weaker || []).join(', ');
+        }
+        autofillSingleBtn.disabled = false;
+        autofillSingleBtn.textContent = 'Auto-Fill';
+        showToast(details.autoFilled ? `Auto-filled "${word}"!` : 'Added synonyms; please fill definition.');
+      });
+
+      singleAddForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const word = document.getElementById('add-word').value.trim();
+        const type = document.getElementById('add-type').value;
+        const customCat = document.getElementById('add-custom-category').value.trim();
+        const category = customCat || document.getElementById('add-category').value || 'General Writing';
+        const pos = document.getElementById('add-pos').value.trim();
+        const definition = document.getElementById('add-def').value.trim();
+        const examplesRaw = document.getElementById('add-examples').value;
+        const examples = examplesRaw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        const synonyms = {
+          strongest: parseCommaList(document.getElementById('add-syn-strong').value),
+          moderate: parseCommaList(document.getElementById('add-syn-mod').value),
+          weaker: parseCommaList(document.getElementById('add-syn-weak').value)
+        };
+
+        if (!word || !definition) return;
+
+        vocabList.unshift({
+          id: generateId(),
+          word,
+          type,
+          category,
+          pos,
+          definition,
+          examples,
+          synonyms,
+          starred: false
+        });
+        saveVocab();
+        singleAddForm.reset();
+        refreshCategoryDropdowns();
+        showToast(`Added "${word}" to ${category}!`);
+        switchTab('book');
+      });
+
+      // ==================== EDIT MODAL ====================
+      function openEditModal(item) {
+        refreshCategoryDropdowns();
+        document.getElementById('edit-id').value = item.id;
+        document.getElementById('edit-word').value = item.word;
+        document.getElementById('edit-type').value = item.type;
+        document.getElementById('edit-category').value = item.category || 'General Writing';
+        document.getElementById('edit-pos').value = item.pos || '';
+        document.getElementById('edit-def').value = item.definition;
+        document.getElementById('edit-examples').value = (item.examples || []).join('\n');
+        const syn = item.synonyms || {};
+        document.getElementById('edit-syn-strong').value = (syn.strongest || []).join(', ');
+        document.getElementById('edit-syn-mod').value = (syn.moderate || []).join(', ');
+        document.getElementById('edit-syn-weak').value = (syn.weaker || []).join(', ');
+        editModal.classList.remove('hidden');
+      }
+
+      function closeEditModal() {
+        editModal.classList.add('hidden');
+      }
+
+      closeEditModalBtn.addEventListener('click', closeEditModal);
+      cancelEditBtn.addEventListener('click', closeEditModal);
+      editModal.addEventListener('click', (e) => {
+        if (e.target === editModal) closeEditModal();
+      });
+
+      editForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('edit-id').value;
+        const item = vocabList.find((v) => v.id === id);
+        if (!item) return;
+
+        item.word = document.getElementById('edit-word').value.trim();
+        item.type = document.getElementById('edit-type').value;
+        item.category = document.getElementById('edit-category').value;
+        item.pos = document.getElementById('edit-pos').value.trim();
+        item.definition = document.getElementById('edit-def').value.trim();
+        item.examples = document.getElementById('edit-examples').value
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        item.synonyms = {
+          strongest: parseCommaList(document.getElementById('edit-syn-strong').value),
+          moderate: parseCommaList(document.getElementById('edit-syn-mod').value),
+          weaker: parseCommaList(document.getElementById('edit-syn-weak').value)
+        };
+
+        saveVocab();
+        closeEditModal();
+        refreshCategoryDropdowns();
+        renderBook();
+        showToast('Entry updated!');
+      });
+
+      // Navigation Listeners
+      tabBook.addEventListener('click', () => switchTab('book'));
+      tabFlashcards.addEventListener('click', () => switchTab('flashcards'));
+      tabQuotes.addEventListener('click', () => switchTab('quotes'));
+      tabImport.addEventListener('click', () => switchTab('import'));
+
+      // Initial Render
+      refreshCategoryDropdowns();
+      renderBook();
+      lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
