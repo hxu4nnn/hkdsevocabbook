@@ -200,6 +200,10 @@
             <select id="book-category-select" aria-label="Filter by category" class="min-w-0 flex-1 sm:flex-none sm:max-w-[210px] truncate px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="all">All Topics</option>
             </select>
+            <button id="manage-topics-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium rounded-xl transition shrink-0" title="Manage, rename, or merge topics">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+              <span class="hidden md:inline">Topics</span>
+            </button>
             <button id="quick-add-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-xl shadow-sm transition shrink-0">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Add Word</span>
@@ -1127,6 +1131,28 @@
   <!-- Dedicated Print Area (Visible only when printing) -->
   <div id="print-sheet-area" class="hidden"></div>
 
+  <!-- Manage Topics Modal -->
+  <div id="topics-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Manage Topics &amp; Themes</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Add, rename, merge, or remove custom topics across your Vocab Book.</p>
+        </div>
+        <button id="close-topics-modal-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <form id="add-topic-form" class="flex gap-2">
+          <input id="new-topic-name" type="text" required placeholder="New topic name (e.g., Media, Law, AI)..." class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+          <button type="submit" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition shrink-0">Add Topic</button>
+        </form>
+        <div id="topics-manager-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -1714,7 +1740,8 @@
           mistakeList,
           paper4List,
           paper3Phrases,
-          paper3Custom
+          paper3Custom,
+          customTopics
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -1766,6 +1793,10 @@
               paper3Custom = data.paper3Custom;
               savePaper3Custom();
               renderPaper3Formats();
+            }
+            if (Array.isArray(data.customTopics)) {
+              customTopics = data.customTopics;
+              saveCustomTopics();
             }
             refreshCategoryDropdowns();
             renderBook();
@@ -1979,8 +2010,16 @@
 
 
       // ==================== CATEGORY POPULATION ====================
+      const CUSTOM_TOPICS_KEY = 'hkdse_custom_topics_v1';
+      let customTopics = loadData(CUSTOM_TOPICS_KEY, []);
+
+      function saveCustomTopics() {
+        try { localStorage.setItem(CUSTOM_TOPICS_KEY, JSON.stringify(customTopics)); } catch (e) {}
+      }
+
       function getAllCategories() {
         const set = new Set(DEFAULT_CATEGORIES);
+        customTopics.forEach((t) => { if (t) set.add(t); });
         vocabList.forEach((v) => {
           if (v.category) set.add(v.category);
         });
@@ -5301,6 +5340,140 @@
         a.remove();
         URL.revokeObjectURL(url);
         showToast('Downloaded! Open it in your browser to Print / Save PDF.');
+      });
+
+      // ==================== MANAGE TOPICS (RENAME / MERGE / DELETE) ====================
+      const manageTopicsBtn = document.getElementById('manage-topics-btn');
+      const topicsModal = document.getElementById('topics-modal');
+      const closeTopicsModalBtn = document.getElementById('close-topics-modal-btn');
+      const addTopicForm = document.getElementById('add-topic-form');
+      const newTopicNameInput = document.getElementById('new-topic-name');
+      const topicsManagerList = document.getElementById('topics-manager-list');
+      let editingTopicName = null;
+
+      function renderTopicsManager() {
+        const cats = getAllCategories();
+        const counts = {};
+        vocabList.forEach((v) => {
+          const c = v.category || 'Advanced Wordings (General)';
+          counts[c] = (counts[c] || 0) + 1;
+        });
+
+        topicsManagerList.innerHTML = cats.map((cat) => {
+          const isDefault = DEFAULT_CATEGORIES.includes(cat);
+          const count = counts[cat] || 0;
+          if (editingTopicName === cat) {
+            return `
+              <form class="tm-rename-form bg-indigo-50/50 border border-indigo-200 rounded-xl p-2.5 flex items-center gap-2 text-xs" data-old-cat="${escapeHtml(cat)}">
+                <input type="text" required class="tm-rename-input flex-1 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" value="${escapeHtml(cat)}" />
+                <button type="button" class="tm-cancel-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">Cancel</button>
+                <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700">Save</button>
+              </form>
+            `;
+          }
+          return `
+            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs" data-cat="${escapeHtml(cat)}">
+              <div class="min-w-0 flex items-center gap-2">
+                <span class="font-semibold text-slate-800 truncate">${escapeHtml(cat)}</span>
+                <span class="text-[11px] text-slate-400 shrink-0">(${count})</span>
+                ${!isDefault ? '<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-medium shrink-0">Custom</span>' : ''}
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" class="tm-edit-btn p-1 rounded text-slate-400 hover:text-indigo-600" title="Rename or merge into another topic"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                ${!isDefault ? `<button type="button" class="tm-del-btn p-1 rounded text-slate-400 hover:text-rose-600" title="Delete custom topic (moves words to General)"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+        lucide.createIcons();
+      }
+
+      manageTopicsBtn.addEventListener('click', () => {
+        editingTopicName = null;
+        renderTopicsManager();
+        topicsModal.classList.remove('hidden');
+      });
+
+      closeTopicsModalBtn.addEventListener('click', () => topicsModal.classList.add('hidden'));
+
+      addTopicForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = newTopicNameInput.value.trim();
+        if (!name) return;
+        const existing = getAllCategories().find((c) => c.toLowerCase() === name.toLowerCase());
+        if (existing) {
+          showToast(`Topic "${existing}" already exists.`, 'info');
+          return;
+        }
+        customTopics.push(name);
+        saveCustomTopics();
+        newTopicNameInput.value = '';
+        refreshCategoryDropdowns();
+        renderTopicsManager();
+        showToast(`Added topic "${name}"!`);
+      });
+
+      topicsManagerList.addEventListener('click', (e) => {
+        if (e.target.closest('.tm-cancel-btn')) {
+          editingTopicName = null;
+          renderTopicsManager();
+          return;
+        }
+        const row = e.target.closest('[data-cat]');
+        if (!row) return;
+        const cat = row.getAttribute('data-cat');
+        if (e.target.closest('.tm-edit-btn')) {
+          editingTopicName = cat;
+          renderTopicsManager();
+        } else if (e.target.closest('.tm-del-btn')) {
+          customTopics = customTopics.filter((t) => t !== cat);
+          saveCustomTopics();
+          let moved = 0;
+          vocabList.forEach((v) => {
+            if (v.category === cat) {
+              v.category = 'Advanced Wordings (General)';
+              moved++;
+            }
+          });
+          if (moved) saveVocab();
+          if (bookCategory === cat) bookCategory = 'all';
+          refreshCategoryDropdowns();
+          renderBook();
+          renderTopicsManager();
+          showToast(moved ? `Removed "${cat}" & moved ${moved} words to General.` : `Removed "${cat}".`);
+        }
+      });
+
+      topicsManagerList.addEventListener('submit', (e) => {
+        const form = e.target.closest('.tm-rename-form');
+        if (!form) return;
+        e.preventDefault();
+        const oldCat = form.getAttribute('data-old-cat');
+        const newCat = form.querySelector('.tm-rename-input').value.trim();
+        if (!newCat || newCat === oldCat) {
+          editingTopicName = null;
+          renderTopicsManager();
+          return;
+        }
+        let updated = 0;
+        vocabList.forEach((v) => {
+          if (v.category === oldCat) {
+            v.category = newCat;
+            updated++;
+          }
+        });
+        customTopics = customTopics.filter((t) => t !== oldCat);
+        if (!DEFAULT_CATEGORIES.includes(newCat) && !customTopics.includes(newCat)) {
+          customTopics.push(newCat);
+        }
+        saveCustomTopics();
+        if (updated) saveVocab();
+        if (bookCategory === oldCat) bookCategory = newCat;
+        editingTopicName = null;
+        refreshCategoryDropdowns();
+        renderBook();
+        renderTopicsManager();
+        showToast(`Renamed "${oldCat}" → "${newCat}" (${updated} words updated)!`);
       });
 
       // Initial Render
