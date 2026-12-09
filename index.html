@@ -200,22 +200,30 @@
             <select id="book-category-select" aria-label="Filter by category" class="min-w-0 flex-1 sm:flex-none sm:max-w-[210px] truncate px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="all">All Topics</option>
             </select>
-            <button id="manage-topics-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium rounded-xl transition shrink-0" title="Manage, rename, or merge topics">
-              <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-              <span class="hidden md:inline">Topics</span>
-            </button>
             <button id="quick-add-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-xl shadow-sm transition shrink-0">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Add Word</span>
             </button>
-            <button id="export-csv-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium rounded-xl transition shrink-0" title="Export as CSV">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span class="hidden sm:inline">Export</span>
-            </button>
-            <button id="print-sheet-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium rounded-xl transition shrink-0" title="Print Study or Self-Test Sheet">
-              <i data-lucide="printer" class="w-4 h-4"></i>
-              <span class="hidden sm:inline">Print</span>
-            </button>
+            <div class="relative shrink-0">
+              <button id="book-tools-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium rounded-xl transition" aria-haspopup="true" aria-expanded="false" title="More tools">
+                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">Tools</span>
+              </button>
+              <div id="book-tools-menu" class="hidden absolute right-0 mt-1.5 w-48 bg-white rounded-xl border border-slate-200 shadow-lg py-1.5 z-30 text-xs sm:text-sm">
+                <button id="manage-topics-btn" type="button" class="w-full px-3.5 py-2 text-left text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-500"></i>
+                  <span>Manage Topics</span>
+                </button>
+                <button id="export-csv-btn" type="button" class="w-full px-3.5 py-2 text-left text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+                  <i data-lucide="download" class="w-4 h-4 text-slate-500"></i>
+                  <span>Export CSV</span>
+                </button>
+                <button id="print-sheet-btn" type="button" class="w-full px-3.5 py-2 text-left text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+                  <i data-lucide="printer" class="w-4 h-4 text-slate-500"></i>
+                  <span>Print / Study Sheet</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -233,7 +241,15 @@
               <span>Starred</span>
             </button>
           </div>
-          <span id="book-count-label" class="text-xs font-medium text-slate-500 shrink-0">0 entries</span>
+          <div class="flex items-center gap-2.5 ml-auto shrink-0">
+            <select id="book-sort-select" aria-label="Sort words" class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="newest">Sort: Newest</option>
+              <option value="oldest">Sort: Oldest</option>
+              <option value="az">Sort: A &rarr; Z</option>
+              <option value="za">Sort: Z &rarr; A</option>
+            </select>
+            <span id="book-count-label" class="text-xs font-medium text-slate-500 shrink-0">0 entries</span>
+          </div>
         </div>
       </div>
 
@@ -458,6 +474,7 @@
       <div class="flex items-center gap-2 bg-white rounded-2xl border border-slate-200 p-2 shadow-xs w-fit">
         <button id="subtab-struct-frames" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">Essay Frames</button>
         <button id="subtab-struct-paper3" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 transition">Paper 3 Formats</button>
+        <button id="subtab-struct-story" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 transition">Storytelling &amp; Descriptive</button>
       </div>
       <div id="struct-frames-panel" class="space-y-4 sm:space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-3">
@@ -497,6 +514,102 @@
 
       <!-- Paper 3 Text-Type Templates Panel -->
       <div id="struct-paper3-panel" class="hidden space-y-3"></div>
+
+      <!-- Storytelling & Descriptive Writing Panel -->
+      <div id="struct-story-panel" class="hidden space-y-4">
+        <!-- Compact Sensory Word Bank (Tabbed so it doesn't crowd the screen) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="feather" class="w-4 h-4 text-indigo-600"></i>
+                <span>Descriptive Word Bank</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Pick a sense or skill below, then click any word to copy it with its nuance.</p>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-auto">
+              <button id="toggle-sensory-edit-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                <span>Edit Bank</span>
+              </button>
+              <button id="toggle-story-tricks-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>5** Writing Tricks</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="story-tricks-box" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-amber-50/60 border border-amber-200 rounded-xl p-3 text-xs text-slate-700">
+            <div><strong class="text-slate-900">1. Pathetic Fallacy:</strong> Match weather/lighting to emotion (e.g., drizzle &rarr; quiet regret).</div>
+            <div><strong class="text-slate-900">2. Rule of Three:</strong> Layer 3 sensory details (a sound, a smell, a physical feeling).</div>
+            <div><strong class="text-slate-900">3. Pace Control:</strong> Use short, sharp sentences for panic; longer flowing sentences for calm.</div>
+            <div><strong class="text-slate-900">4. Micro-Actions:</strong> Show feelings via hands, eyes, or breathing instead of naming the emotion.</div>
+          </div>
+
+          <div id="story-sensory-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          <div id="story-sensory-bank" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+          <form id="add-sensory-word-form" class="hidden flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-100 text-xs">
+            <input id="sw-word-input" type="text" required placeholder="Word (e.g., shimmering)" class="sm:w-44 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+            <input id="sw-def-input" type="text" required placeholder="Short meaning / nuance (e.g., soft, trembling light)" class="flex-1 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+            <button type="submit" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition shrink-0">Add to Tab</button>
+          </form>
+          <form id="add-sensory-tab-form" class="hidden flex gap-2 text-xs">
+            <input id="sw-tab-input" type="text" required placeholder="New tab name (e.g., Body Language, Weather)..." class="flex-1 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+            <button type="submit" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-xl transition shrink-0">Add Tab</button>
+          </form>
+        </div>
+
+        <!-- Show, Don't Tell Bank -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">Show, Don&rsquo;t Tell</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Compare weak &ldquo;telling&rdquo; sentences with vivid 5** upgrades.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="toggle-add-story-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Add Example</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Add Form -->
+          <form id="add-story-form" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <select id="story-cat-input" class="sm:col-span-3 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Fear / Tension">Fear / Tension</option>
+              <option value="Joy / Relief">Joy / Relief</option>
+              <option value="Sadness / Grief">Sadness / Grief</option>
+              <option value="Anger / Frustration">Anger / Frustration</option>
+              <option value="Setting & Atmosphere">Setting &amp; Atmosphere</option>
+              <option value="Sensory Details">Sensory Details</option>
+            </select>
+            <input id="story-tell-input" type="text" placeholder="Tell (plain, e.g., He was scared.)" class="sm:col-span-5 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="story-tech-input" type="text" placeholder="Technique (e.g., Body language)" class="sm:col-span-4 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <textarea id="story-show-input" rows="2" required placeholder="Show (descriptive 5** sentence...)" class="sm:col-span-10 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <button type="submit" class="sm:col-span-2 px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition">Save</button>
+          </form>
+
+          <!-- Filters & Search -->
+          <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="story-filter-group">
+              <button type="button" data-story-filter="all" class="story-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap transition">All</button>
+              <button type="button" data-story-filter="Fear / Tension" class="story-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap transition">Fear / Tension</button>
+              <button type="button" data-story-filter="Joy / Relief" class="story-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap transition">Joy / Relief</button>
+              <button type="button" data-story-filter="Sadness / Grief" class="story-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap transition">Sadness / Grief</button>
+              <button type="button" data-story-filter="Anger / Frustration" class="story-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap transition">Anger</button>
+              <button type="button" data-story-filter="Setting & Atmosphere" class="story-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap transition">Setting</button>
+              <button type="button" data-story-filter="Sensory Details" class="story-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap transition">Sensory</button>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <input id="story-search-input" type="text" placeholder="Search..." class="sm:w-44 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <span id="story-count-label" class="text-xs font-medium text-slate-400 whitespace-nowrap">0</span>
+            </div>
+          </div>
+
+          <div id="story-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== VIEW 3.8: PREP & UPGRADER ==================== -->
@@ -1553,6 +1666,7 @@
       let activeTab = 'book';
       let bookFilter = 'all';
       let bookCategory = 'all';
+      let bookSort = 'newest';
       let searchQuery = '';
       let fcFilter = 'all';
       let fcCategory = 'all';
@@ -1741,7 +1855,11 @@
           paper4List,
           paper3Phrases,
           paper3Custom,
-          customTopics
+          customTopics,
+          storyList,
+          sensoryBank,
+          streak: loadStreak(),
+          prepNotes: (document.getElementById('prep-notes') && document.getElementById('prep-notes').value) || ''
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -1797,6 +1915,24 @@
             if (Array.isArray(data.customTopics)) {
               customTopics = data.customTopics;
               saveCustomTopics();
+            }
+            if (Array.isArray(data.storyList)) {
+              storyList = data.storyList;
+              saveStoryList();
+              renderStoryCraft();
+            }
+            if (Array.isArray(data.sensoryBank)) {
+              sensoryBank = data.sensoryBank;
+              saveSensoryBank();
+              renderSensoryBank();
+            }
+            if (data.streak && typeof data.streak === 'object') {
+              try { localStorage.setItem(STREAK_KEY, JSON.stringify(data.streak)); } catch (e) {}
+              renderStreakBadge();
+            }
+            if (typeof data.prepNotes === 'string' && prepNotes) {
+              prepNotes.value = data.prepNotes;
+              try { localStorage.setItem('hkdse_prep_notes_v1', data.prepNotes); } catch (e) {}
             }
             refreshCategoryDropdowns();
             renderBook();
@@ -2191,7 +2327,7 @@
 
       function getFilteredBook() {
         const q = searchQuery.trim().toLowerCase();
-        return vocabList.filter((item) => {
+        const filtered = vocabList.filter((item) => {
           if (bookFilter === 'starred' && !item.starred) return false;
           if (bookFilter === 'secondary' && !item.isSecondary) return false;
           if (['word', 'phrase', 'idiom', 'collocation'].includes(bookFilter) && item.type !== bookFilter) return false;
@@ -2207,6 +2343,17 @@
           const inSyn = synAll.some((s) => s.toLowerCase().includes(q));
           return inWord || inDef || inExamples || inPos || inCat || inSyn;
         });
+
+        if (bookSort === 'oldest') {
+          return [...filtered].reverse();
+        }
+        if (bookSort === 'az') {
+          return [...filtered].sort((a, b) => a.word.localeCompare(b.word, undefined, { sensitivity: 'base' }));
+        }
+        if (bookSort === 'za') {
+          return [...filtered].sort((a, b) => b.word.localeCompare(a.word, undefined, { sensitivity: 'base' }));
+        }
+        return filtered;
       }
 
       function renderBook() {
@@ -2791,6 +2938,10 @@
       addQuoteForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const text = document.getElementById('q-text').value.trim();
+        if (quoteList.some((q) => q.text.trim().toLowerCase() === text.toLowerCase())) {
+          showToast('This quote is already in your Quote Book!', 'info');
+          return;
+        }
         const author = document.getElementById('q-author').value.trim();
         let topics = parseCommaList(document.getElementById('q-topics').value);
         if (topics.length === 0) topics = suggestTopicsForQuote(text);
@@ -3144,14 +3295,33 @@
         if (parsedBulkEntries.some((e) => e.needsLookup)) {
           await runBulkAutoFill();
         }
-        const cleanEntries = parsedBulkEntries.map(({ needsLookup, ...rest }) => rest);
+        const existingWords = new Set(vocabList.map((v) => v.word.trim().toLowerCase()));
+        const seenBatch = new Set();
+        const cleanEntries = [];
+        let skipped = 0;
+        parsedBulkEntries.forEach(({ needsLookup, ...rest }) => {
+          const key = (rest.word || '').trim().toLowerCase();
+          if (!key || existingWords.has(key) || seenBatch.has(key)) {
+            skipped++;
+          } else {
+            seenBatch.add(key);
+            cleanEntries.push(rest);
+          }
+        });
         const count = cleanEntries.length;
+        if (count === 0) {
+          showToast(`All ${skipped} entries are already in your Vocab Book!`, 'info');
+          return;
+        }
         vocabList = [...cleanEntries, ...vocabList];
         saveVocab();
         bulkPasteInput.value = '';
         updateBulkPreview();
         refreshCategoryDropdowns();
-        showToast(`Imported ${count} ${count === 1 ? 'entry' : 'entries'}!`);
+        const msg = skipped
+          ? `Imported ${count} new ${count === 1 ? 'entry' : 'entries'} (skipped ${skipped} ${skipped === 1 ? 'duplicate' : 'duplicates'}).`
+          : `Imported ${count} ${count === 1 ? 'entry' : 'entries'}!`;
+        showToast(msg);
         switchTab('book');
       });
 
@@ -3212,6 +3382,10 @@
         e.preventDefault();
         const word = document.getElementById('add-word').value.trim();
         if (!word) return;
+        if (vocabList.some((v) => v.word.trim().toLowerCase() === word.toLowerCase())) {
+          showToast(`"${word}" is already in your Vocab Book!`, 'info');
+          return;
+        }
 
         let type = document.getElementById('add-type').value;
         const customCat = document.getElementById('add-custom-category').value.trim();
@@ -3468,6 +3642,10 @@
         const example = document.getElementById('st-example').value.trim();
         const note = document.getElementById('st-note').value.trim();
         if (!template) return;
+        if (structList.some((st) => st.template.trim().toLowerCase() === template.toLowerCase())) {
+          showToast('This essay structure already exists!', 'info');
+          return;
+        }
 
         structList.unshift({
           id: generateId('st_'),
@@ -4849,33 +5027,50 @@
         const lines = (textarea.value || '').split('\n').map((l) => l.trim()).filter(Boolean);
         if (!lines.length) return;
         if (!Array.isArray(paper3Phrases[fid])) paper3Phrases[fid] = [];
+        const existingP3 = new Set(paper3Phrases[fid].map((p) => p.text.trim().toLowerCase()));
+        let addedP3 = 0;
+        let skippedP3 = 0;
         lines.forEach((line) => {
           const parts = line.split('|');
           const text = (parts[0] || '').trim();
           const note = (parts.slice(1).join('|') || '').trim();
-          if (text) {
+          const key = text.toLowerCase();
+          if (text && !existingP3.has(key)) {
+            existingP3.add(key);
             paper3Phrases[fid].unshift({ id: generateId('p3_'), text, note });
+            addedP3++;
+          } else if (text) {
+            skippedP3++;
           }
         });
+        if (!addedP3) {
+          showToast('Already saved in this format!', 'info');
+          return;
+        }
         savePaper3Phrases();
         renderPaper3Formats();
-        showToast(`Imported ${lines.length} ${lines.length === 1 ? 'phrase' : 'phrases'}!`);
+        showToast(skippedP3 ? `Imported ${addedP3} new (skipped ${skippedP3} duplicates).` : `Imported ${addedP3} ${addedP3 === 1 ? 'phrase' : 'phrases'}!`);
       });
 
-      subtabStructFrames.addEventListener('click', () => {
-        structFramesPanel.classList.remove('hidden');
-        structPaper3Panel.classList.add('hidden');
-        subtabStructFrames.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition';
-        subtabStructPaper3.className = 'px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 transition';
-      });
+      const subtabStructStory = document.getElementById('subtab-struct-story');
+      const structStoryPanel = document.getElementById('struct-story-panel');
 
-      subtabStructPaper3.addEventListener('click', () => {
-        structFramesPanel.classList.add('hidden');
-        structPaper3Panel.classList.remove('hidden');
-        subtabStructPaper3.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition';
-        subtabStructFrames.className = 'px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 transition';
-        renderPaper3Formats();
-      });
+      function setStructSubtab(mode) {
+        structFramesPanel.classList.toggle('hidden', mode !== 'frames');
+        structPaper3Panel.classList.toggle('hidden', mode !== 'paper3');
+        structStoryPanel.classList.toggle('hidden', mode !== 'story');
+        const activeCls = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition';
+        const idleCls = 'px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 transition';
+        subtabStructFrames.className = mode === 'frames' ? activeCls : idleCls;
+        subtabStructPaper3.className = mode === 'paper3' ? activeCls : idleCls;
+        subtabStructStory.className = mode === 'story' ? activeCls : idleCls;
+        if (mode === 'paper3') renderPaper3Formats();
+        if (mode === 'story') renderStoryCraft();
+      }
+
+      subtabStructFrames.addEventListener('click', () => setStructSubtab('frames'));
+      subtabStructPaper3.addEventListener('click', () => setStructSubtab('paper3'));
+      subtabStructStory.addEventListener('click', () => setStructSubtab('story'));
 
       // Personal Mistake Log
       const STARTER_MISTAKES = [];
@@ -4912,6 +5107,10 @@
         const right = document.getElementById('m-right').value.trim();
         const note = document.getElementById('m-note').value.trim();
         if (!wrong || !right) return;
+        if (mistakeList.some((m) => m.wrong.trim().toLowerCase() === wrong.toLowerCase())) {
+          showToast('This mistake is already logged!', 'info');
+          return;
+        }
         mistakeList.unshift({ id: generateId('m_'), wrong, right, note });
         saveMistakes();
         addMistakeForm.reset();
@@ -5110,6 +5309,10 @@
         const text = document.getElementById('p4-text').value.trim();
         const note = document.getElementById('p4-note').value.trim();
         if (!text) return;
+        if (paper4List.some((i) => i.text.trim().toLowerCase() === text.toLowerCase())) {
+          showToast('This Paper 4 item already exists!', 'info');
+          return;
+        }
         paper4List.unshift({ id: generateId('p4_'), type, text, note });
         savePaper4();
         addP4Form.reset();
@@ -5217,7 +5420,7 @@
       printModeQuizBtn.addEventListener('click', () => setPrintMode('quiz'));
 
       function openPrintModal() {
-        const items = getFilteredVocab();
+        const items = getFilteredBook();
         const catLabel = bookCategory === 'all' ? 'All Topics' : bookCategory;
         printScopeInfo.textContent = `Includes ${items.length} filtered ${items.length === 1 ? 'word' : 'words'} (${catLabel}).`;
         printModal.classList.remove('hidden');
@@ -5233,7 +5436,7 @@
       cancelPrintBtn.addEventListener('click', closePrintModal);
 
       confirmPrintBtn.addEventListener('click', () => {
-        const items = getFilteredVocab();
+        const items = getFilteredBook();
         if (!items.length) {
           showToast('No words match your current filter.', 'error');
           return;
@@ -5474,6 +5677,523 @@
         renderBook();
         renderTopicsManager();
         showToast(`Renamed "${oldCat}" → "${newCat}" (${updated} words updated)!`);
+      });
+
+      // ==================== TOOLS MENU & WORD SORTING ====================
+      const bookToolsBtn = document.getElementById('book-tools-btn');
+      const bookToolsMenu = document.getElementById('book-tools-menu');
+      const bookSortSelect = document.getElementById('book-sort-select');
+
+      bookToolsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = bookToolsMenu.classList.toggle('hidden');
+        bookToolsBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      bookToolsMenu.addEventListener('click', () => {
+        bookToolsMenu.classList.add('hidden');
+        bookToolsBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!bookToolsMenu.classList.contains('hidden') && !e.target.closest('#book-tools-btn, #book-tools-menu')) {
+          bookToolsMenu.classList.add('hidden');
+          bookToolsBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      bookSortSelect.addEventListener('change', (e) => {
+        bookSort = e.target.value;
+        renderBook();
+      });
+
+      // ==================== STORYTELLING & DESCRIPTIVE WRITING ====================
+      const STORY_KEY = 'hkdse_story_craft_v1';
+      const SENSORY_KEY = 'hkdse_sensory_bank_v1';
+      const DEFAULT_SENSORY_BANK = [
+        {
+          id: 'sight',
+          label: 'Sight & Light',
+          words: [
+            { w: 'glistening', d: 'shining with moisture' },
+            { w: 'flickering', d: 'unsteady, trembling light' },
+            { w: 'dappled', d: 'spotted with light & shade' },
+            { w: 'bleak', d: 'cold, bare, cheerless' },
+            { w: 'amber', d: 'warm golden-orange glow' },
+            { w: 'looming', d: 'appearing large & threatening' }
+          ]
+        },
+        {
+          id: 'sound',
+          label: 'Sound',
+          words: [
+            { w: 'rustling', d: 'soft dry leaves/paper sound' },
+            { w: 'muffled', d: 'quieted, blocked sound' },
+            { w: 'echoing', d: 'ringing in an empty space' },
+            { w: 'hushed', d: 'suddenly very quiet' },
+            { w: 'deafening', d: 'overwhelmingly loud' },
+            { w: 'crackling', d: 'sharp snapping sounds' }
+          ]
+        },
+        {
+          id: 'smell',
+          label: 'Smell & Taste',
+          words: [
+            { w: 'earthy', d: 'like damp soil or rain' },
+            { w: 'acrid', d: 'sharp, bitter smoke smell' },
+            { w: 'fragrant', d: 'pleasant, sweet scent' },
+            { w: 'metallic', d: 'sharp taste/smell like iron' },
+            { w: 'pungent', d: 'very strong, stinging smell' },
+            { w: 'bittersweet', d: 'happy yet sad at once' }
+          ]
+        },
+        {
+          id: 'touch',
+          label: 'Touch & Feeling',
+          words: [
+            { w: 'clammy', d: 'cold and slightly sweaty' },
+            { w: 'biting', d: 'sharp, freezing wind' },
+            { w: 'coarse', d: 'rough, scratchy surface' },
+            { w: 'velvety', d: 'soft and smooth' },
+            { w: 'scorching', d: 'burning hot' },
+            { w: 'trembling', d: 'shaking from fear/cold' }
+          ]
+        },
+        {
+          id: 'verbs',
+          label: 'Vivid Verbs',
+          words: [
+            { w: 'lingered', d: 'stayed longer than expected' },
+            { w: 'darted', d: 'moved suddenly & quickly' },
+            { w: 'cascaded', d: 'fell or poured in waves' },
+            { w: 'clutched', d: 'held tightly in panic' },
+            { w: 'staggered', d: 'walked unsteadily' },
+            { w: 'pierced', d: 'cut sharply through silence' }
+          ]
+        },
+        {
+          id: 'mood',
+          label: 'Atmosphere',
+          words: [
+            { w: 'suffocating', d: 'heavy, hard to breathe' },
+            { w: 'serene', d: 'calm, peaceful, untroubled' },
+            { w: 'eerie', d: 'strange and slightly scary' },
+            { w: 'electric', d: 'full of excitement/tension' },
+            { w: 'sombre', d: 'dark, serious & gloomy' },
+            { w: 'chaotic', d: 'noisy and out of control' }
+          ]
+        },
+        {
+          id: 'feelings',
+          label: 'Feelings & Emotions',
+          words: [
+            { w: 'despondent', d: 'deeply hopeless & low-spirited' },
+            { w: 'incensed', d: 'furious, boiling with anger' },
+            { w: 'melancholic', d: 'quietly depressed & reflective' },
+            { w: 'exasperated', d: 'deeply irritated & frustrated' },
+            { w: 'apprehensive', d: 'anxious about what may happen' },
+            { w: 'forlorn', d: 'lonely, abandoned & sad' },
+            { w: 'resentful', d: 'bitter about unfair treatment' },
+            { w: 'elated', d: 'overjoyed & lifted in spirit' }
+          ]
+        }
+      ];
+
+      const STARTER_STORY = [
+        {
+          id: 'st_1',
+          category: 'Fear / Tension',
+          tell: 'She was very nervous before the exam.',
+          show: 'Her fingers drummed an erratic rhythm against the wooden desk, her breath shallow as the invigilator\'s footsteps echoed closer.',
+          technique: 'Body language + sound'
+        },
+        {
+          id: 'st_2',
+          category: 'Joy / Relief',
+          tell: 'He was happy when he saw his results.',
+          show: 'A grin broke across his face, and the tight knot in his chest dissolved as he read the slip a second time to be sure.',
+          technique: 'Physical sensation + action'
+        },
+        {
+          id: 'st_3',
+          category: 'Sadness / Grief',
+          tell: 'The room felt lonely after she left.',
+          show: 'A half-empty mug sat cold on the windowsill, while dust motes drifted slowly through the afternoon light.',
+          technique: 'Symbolic detail + atmosphere'
+        },
+        {
+          id: 'st_4',
+          category: 'Anger / Frustration',
+          tell: 'He was angry about the unfair decision.',
+          show: 'His jaw clenched until a muscle ticked beneath his cheek, and he folded the letter with sharp, deliberate creases.',
+          technique: 'Micro-expression + gesture'
+        },
+        {
+          id: 'st_5',
+          category: 'Setting & Atmosphere',
+          tell: 'It was a busy night in Hong Kong.',
+          show: 'Neon signs bled crimson and amber onto the rain-slicked tarmac as double-decker buses hissed past umbrellas.',
+          technique: 'Colour + auditory imagery'
+        },
+        {
+          id: 'st_6',
+          category: 'Sensory Details',
+          tell: 'The kitchen smelled good.',
+          show: 'The warm aroma of toasted sesame and ginger curled through the doorway, wrapping the chilly hallway in comfort.',
+          technique: 'Olfactory imagery + personification'
+        }
+      ];
+
+      let storyList = loadData(STORY_KEY, STARTER_STORY);
+      let sensoryBank = loadData(SENSORY_KEY, JSON.parse(JSON.stringify(DEFAULT_SENSORY_BANK)));
+      if (!sensoryBank.some((g) => g.id === 'feelings')) {
+        const defFeelings = DEFAULT_SENSORY_BANK.find((g) => g.id === 'feelings');
+        if (defFeelings) sensoryBank.push(JSON.parse(JSON.stringify(defFeelings)));
+      }
+      let storyFilter = 'all';
+      let activeSensoryId = 'sight';
+      let editingSensoryMode = false;
+      let editingSensoryWordIdx = null;
+      let editingStoryId = null;
+
+      function saveStoryList() {
+        try { localStorage.setItem(STORY_KEY, JSON.stringify(storyList)); } catch (e) {}
+      }
+
+      function saveSensoryBank() {
+        try { localStorage.setItem(SENSORY_KEY, JSON.stringify(sensoryBank)); } catch (e) {}
+      }
+
+      const storySensoryTabs = document.getElementById('story-sensory-tabs');
+      const storySensoryBank = document.getElementById('story-sensory-bank');
+      const addSensoryWordForm = document.getElementById('add-sensory-word-form');
+      const addSensoryTabForm = document.getElementById('add-sensory-tab-form');
+      const toggleSensoryEditBtn = document.getElementById('toggle-sensory-edit-btn');
+      const storyListEl = document.getElementById('story-list');
+      const storyCountLabel = document.getElementById('story-count-label');
+      const addStoryForm = document.getElementById('add-story-form');
+      const storySearchInput = document.getElementById('story-search-input');
+      const toggleStoryTricksBtn = document.getElementById('toggle-story-tricks-btn');
+      const storyTricksBox = document.getElementById('story-tricks-box');
+      const toggleAddStoryBtn = document.getElementById('toggle-add-story-btn');
+
+      toggleStoryTricksBtn.addEventListener('click', () => {
+        storyTricksBox.classList.toggle('hidden');
+      });
+
+      toggleAddStoryBtn.addEventListener('click', () => {
+        addStoryForm.classList.toggle('hidden');
+      });
+
+      toggleSensoryEditBtn.addEventListener('click', () => {
+        editingSensoryMode = !editingSensoryMode;
+        editingSensoryWordIdx = null;
+        addSensoryWordForm.classList.toggle('hidden', !editingSensoryMode);
+        addSensoryTabForm.classList.toggle('hidden', !editingSensoryMode);
+        toggleSensoryEditBtn.className = editingSensoryMode
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
+        toggleSensoryEditBtn.innerHTML = editingSensoryMode
+          ? '<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Done Editing</span>'
+          : '<i data-lucide="pencil" class="w-3.5 h-3.5"></i><span>Edit Bank</span>';
+        renderSensoryBank();
+      });
+
+      function renderSensoryBank() {
+        const defaultSenseIds = new Set(DEFAULT_SENSORY_BANK.map((g) => g.id));
+        storySensoryTabs.innerHTML = sensoryBank.map((grp) => `
+          <div class="inline-flex items-center rounded-full shrink-0 ${grp.id === activeSensoryId ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+            <button type="button" data-sense="${escapeHtml(grp.id)}" class="sense-tab-btn px-3 py-1.5 text-xs whitespace-nowrap ${grp.id === activeSensoryId ? 'font-semibold' : 'font-medium'}">${escapeHtml(grp.label)}</button>
+            ${(editingSensoryMode && !defaultSenseIds.has(grp.id)) ? `<button type="button" data-del-sense="${escapeHtml(grp.id)}" class="sense-del-tab pr-2 text-slate-400 hover:text-rose-600 text-xs font-bold" title="Delete custom tab">&times;</button>` : ''}
+          </div>
+        `).join('');
+
+        const active = sensoryBank.find((g) => g.id === activeSensoryId) || sensoryBank[0];
+        storySensoryBank.innerHTML = active.words.map((item, idx) => {
+          if (editingSensoryMode && editingSensoryWordIdx === idx) {
+            return `
+              <form class="sw-edit-form col-span-2 sm:col-span-3 bg-indigo-50/50 border border-indigo-200 rounded-xl p-2.5 flex flex-col sm:flex-row gap-2" data-swidx="${idx}">
+                <input type="text" required class="sw-ed-w sm:w-40 px-2.5 py-1 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" value="${escapeHtml(item.w)}" />
+                <input type="text" required class="sw-ed-d flex-1 px-2.5 py-1 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" value="${escapeHtml(item.d)}" />
+                <div class="flex gap-1.5 justify-end">
+                  <button type="button" class="sw-ed-cancel px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600">Cancel</button>
+                  <button type="submit" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-semibold">Save</button>
+                </div>
+              </form>
+            `;
+          }
+          if (editingSensoryMode) {
+            return `
+              <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2" data-swidx="${idx}">
+                <div class="min-w-0">
+                  <div class="font-semibold text-slate-800 truncate">${escapeHtml(item.w)}</div>
+                  <div class="text-[11px] text-slate-500 truncate">${escapeHtml(item.d)}</div>
+                </div>
+                <div class="flex items-center gap-0.5 shrink-0">
+                  <button type="button" class="sw-edit-btn p-1 rounded text-slate-400 hover:text-indigo-600" title="Edit word"><i data-lucide="pencil" class="w-3 h-3"></i></button>
+                  <button type="button" class="sw-del-btn p-1 rounded text-slate-400 hover:text-rose-600" title="Delete word"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <button type="button" class="story-word-chip text-left px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 transition" data-word="${escapeHtml(item.w)}">
+              <div class="font-semibold text-slate-800">${escapeHtml(item.w)}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(item.d)}</div>
+            </button>
+          `;
+        }).join('');
+        lucide.createIcons();
+      }
+
+      storySensoryTabs.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('.sense-del-tab');
+        if (delBtn) {
+          const delId = delBtn.getAttribute('data-del-sense');
+          sensoryBank = sensoryBank.filter((g) => g.id !== delId);
+          if (activeSensoryId === delId && sensoryBank.length) activeSensoryId = sensoryBank[0].id;
+          saveSensoryBank();
+          renderSensoryBank();
+          showToast('Deleted custom tab.');
+          return;
+        }
+        const btn = e.target.closest('.sense-tab-btn');
+        if (!btn) return;
+        activeSensoryId = btn.getAttribute('data-sense');
+        editingSensoryWordIdx = null;
+        renderSensoryBank();
+      });
+
+      storySensoryBank.addEventListener('click', (e) => {
+        if (e.target.closest('.sw-ed-cancel')) {
+          editingSensoryWordIdx = null;
+          renderSensoryBank();
+          return;
+        }
+        if (editingSensoryMode) {
+          const row = e.target.closest('[data-swidx]');
+          if (!row) return;
+          const idx = parseInt(row.getAttribute('data-swidx'), 10);
+          const active = sensoryBank.find((g) => g.id === activeSensoryId);
+          if (!active) return;
+          if (e.target.closest('.sw-del-btn')) {
+            active.words.splice(idx, 1);
+            saveSensoryBank();
+            renderSensoryBank();
+          } else if (e.target.closest('.sw-edit-btn')) {
+            editingSensoryWordIdx = idx;
+            renderSensoryBank();
+          }
+          return;
+        }
+        const chip = e.target.closest('.story-word-chip');
+        if (!chip) return;
+        const w = chip.getAttribute('data-word');
+        if (w && navigator.clipboard) {
+          navigator.clipboard.writeText(w);
+          showToast(`Copied "${w}"!`);
+        }
+      });
+
+      storySensoryBank.addEventListener('submit', (e) => {
+        const form = e.target.closest('.sw-edit-form');
+        if (!form) return;
+        e.preventDefault();
+        const idx = parseInt(form.getAttribute('data-swidx'), 10);
+        const w = form.querySelector('.sw-ed-w').value.trim();
+        const d = form.querySelector('.sw-ed-d').value.trim();
+        const active = sensoryBank.find((g) => g.id === activeSensoryId);
+        if (active && active.words[idx] && w && d) {
+          active.words[idx] = { w, d };
+          saveSensoryBank();
+          showToast('Updated word!');
+        }
+        editingSensoryWordIdx = null;
+        renderSensoryBank();
+      });
+
+      addSensoryWordForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const w = document.getElementById('sw-word-input').value.trim();
+        const d = document.getElementById('sw-def-input').value.trim();
+        const active = sensoryBank.find((g) => g.id === activeSensoryId);
+        if (!active || !w || !d) return;
+        if (active.words.some((item) => item.w.toLowerCase() === w.toLowerCase())) {
+          showToast(`"${w}" is already in ${active.label}!`, 'info');
+          return;
+        }
+        active.words.unshift({ w, d });
+        saveSensoryBank();
+        addSensoryWordForm.reset();
+        renderSensoryBank();
+        showToast(`Added "${w}" to ${active.label}!`);
+      });
+
+      addSensoryTabForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const label = document.getElementById('sw-tab-input').value.trim();
+        if (!label) return;
+        if (sensoryBank.some((g) => g.label.toLowerCase() === label.toLowerCase())) {
+          showToast(`Tab "${label}" already exists!`, 'info');
+          return;
+        }
+        const id = generateId('sense_');
+        sensoryBank.push({ id, label, words: [] });
+        activeSensoryId = id;
+        saveSensoryBank();
+        addSensoryTabForm.reset();
+        renderSensoryBank();
+        showToast(`Added tab "${label}"!`);
+      });
+
+      function renderStoryCraft() {
+        renderSensoryBank();
+        const q = (storySearchInput.value || '').trim().toLowerCase();
+        const filtered = storyList.filter((item) => {
+          const matchCat = storyFilter === 'all' || item.category === storyFilter;
+          const matchQ = !q || item.show.toLowerCase().includes(q) || (item.tell || '').toLowerCase().includes(q) || (item.technique || '').toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        storyCountLabel.textContent = `${filtered.length}`;
+
+        if (!filtered.length) {
+          storyListEl.innerHTML = '<div class="md:col-span-2 bg-slate-50 rounded-xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-400">No descriptive examples match this filter.</div>';
+          return;
+        }
+
+        storyListEl.innerHTML = filtered.map((item) => {
+          if (editingStoryId === item.id) {
+            return `
+              <form class="story-edit-form bg-indigo-50/50 border border-indigo-200 rounded-xl p-3.5 space-y-2 text-xs" data-stid="${escapeHtml(item.id)}">
+                <input type="text" placeholder="Tell (plain)" class="st-ed-tell w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" value="${escapeHtml(item.tell || '')}" />
+                <textarea rows="2" required class="st-ed-show w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(item.show)}</textarea>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" placeholder="Technique" class="st-ed-tech flex-1 px-3 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" value="${escapeHtml(item.technique || '')}" />
+                  <div class="flex justify-end gap-1.5">
+                    <button type="button" class="st-ed-cancel px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">Cancel</button>
+                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700">Save</button>
+                  </div>
+                </div>
+              </form>
+            `;
+          }
+          return `
+            <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-2.5 shadow-2xs" data-stid="${escapeHtml(item.id)}">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(item.category)}</span>
+                    ${item.technique ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">${escapeHtml(item.technique)}</span>` : ''}
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" class="st-copy-btn p-1 rounded text-slate-400 hover:text-indigo-600" title="Copy descriptive line"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+                    <button type="button" class="st-edit-btn p-1 rounded text-slate-400 hover:text-indigo-600" title="Edit"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                    <button type="button" class="st-del-btn p-1 rounded text-slate-400 hover:text-rose-600" title="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                </div>
+                ${item.tell ? `
+                  <div class="bg-slate-50 rounded-lg px-2.5 py-1.5 text-xs text-slate-500">
+                    <span class="font-bold uppercase tracking-wider text-[10px] text-slate-400 mr-1.5">Tell</span>${escapeHtml(item.tell)}
+                  </div>
+                ` : ''}
+                <div class="bg-emerald-50/50 border border-emerald-100 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                  <span class="font-bold uppercase tracking-wider text-[10px] text-emerald-700 mr-1.5">Show 5**</span>&ldquo;${escapeHtml(item.show)}&rdquo;
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        lucide.createIcons();
+      }
+
+      addStoryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const category = document.getElementById('story-cat-input').value;
+        const tell = document.getElementById('story-tell-input').value.trim();
+        const show = document.getElementById('story-show-input').value.trim();
+        const technique = document.getElementById('story-tech-input').value.trim();
+        if (!show) return;
+        if (storyList.some((st) => st.show.trim().toLowerCase() === show.toLowerCase())) {
+          showToast('This descriptive line is already saved!', 'info');
+          return;
+        }
+        storyList.unshift({ id: generateId('st_'), category, tell, show, technique });
+        saveStoryList();
+        addStoryForm.reset();
+        document.getElementById('story-cat-input').value = category;
+        addStoryForm.classList.add('hidden');
+        renderStoryCraft();
+        showToast('Saved to Storytelling bank!');
+      });
+
+      storyListEl.addEventListener('click', (e) => {
+        if (e.target.closest('.st-ed-cancel')) {
+          editingStoryId = null;
+          renderStoryCraft();
+          return;
+        }
+        const card = e.target.closest('[data-stid]');
+        if (!card) return;
+        const id = card.getAttribute('data-stid');
+        if (e.target.closest('.st-del-btn')) {
+          storyList = storyList.filter((i) => i.id !== id);
+          saveStoryList();
+          renderStoryCraft();
+        } else if (e.target.closest('.st-edit-btn')) {
+          editingStoryId = id;
+          renderStoryCraft();
+        } else if (e.target.closest('.st-copy-btn')) {
+          const item = storyList.find((i) => i.id === id);
+          if (item && navigator.clipboard) {
+            navigator.clipboard.writeText(item.show);
+            showToast('Copied descriptive line!');
+          }
+        }
+      });
+
+      storyListEl.addEventListener('submit', (e) => {
+        const form = e.target.closest('.story-edit-form');
+        if (!form) return;
+        e.preventDefault();
+        const id = form.getAttribute('data-stid');
+        const newTell = form.querySelector('.st-ed-tell').value.trim();
+        const newShow = form.querySelector('.st-ed-show').value.trim();
+        const newTech = form.querySelector('.st-ed-tech').value.trim();
+        if (newShow) {
+          const target = storyList.find((i) => i.id === id);
+          if (target) {
+            target.tell = newTell;
+            target.show = newShow;
+            target.technique = newTech;
+            saveStoryList();
+          }
+        }
+        editingStoryId = null;
+        renderStoryCraft();
+        showToast('Updated descriptive line!');
+      });
+
+      document.getElementById('story-filter-group').addEventListener('click', (e) => {
+        const btn = e.target.closest('.story-filter-btn');
+        if (!btn) return;
+        storyFilter = btn.getAttribute('data-story-filter');
+        document.querySelectorAll('.story-filter-btn').forEach((b) => {
+          b.className = b.getAttribute('data-story-filter') === storyFilter
+            ? 'story-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap transition'
+            : 'story-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap transition';
+        });
+        renderStoryCraft();
+      });
+
+      storySearchInput.addEventListener('input', renderStoryCraft);
+
+      // Global Escape key to close any open modal or popover
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        ['edit-modal', 'quote-modal', 'struct-modal', 'print-modal', 'topics-modal', 'print-preview-overlay', 'word-lookup-popover', 'book-tools-menu'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
       });
 
       // Initial Render
