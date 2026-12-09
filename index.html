@@ -167,6 +167,10 @@
               <i data-lucide="refresh-cw" class="w-3 h-3"></i>
               <span class="hidden sm:inline">Another</span>
             </button>
+            <button id="votd-live-btn" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-white/15 hover:bg-white/25 transition whitespace-nowrap" title="Draw an unlimited word from live dictionary">
+              <i data-lucide="globe" class="w-3 h-3"></i>
+              <span class="hidden sm:inline">Live &infin;</span>
+            </button>
             <button id="votd-toggle-btn" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition" title="Minimize / Expand" aria-label="Toggle Vocab of the Day">
               <i data-lucide="chevron-up" class="w-4 h-4"></i>
             </button>
@@ -178,7 +182,7 @@
             <h2 id="votd-word" class="text-xl sm:text-2xl font-bold tracking-tight"></h2>
             <span id="votd-meta" class="text-xs font-medium text-indigo-100 bg-white/15 px-2 py-0.5 rounded-md whitespace-nowrap"></span>
           </div>
-          <p id="votd-def" class="text-sm text-indigo-50 leading-relaxed"></p>
+          <p id="votd-def" class="text-sm text-indigo-50 leading-relaxed whitespace-pre-line"></p>
           <p id="votd-example" class="text-xs sm:text-sm text-indigo-100/90 italic"></p>
           <div id="votd-syn-wrap" class="hidden pt-1 flex flex-wrap items-center gap-1.5">
             <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-400/25 text-emerald-100 px-2 py-0.5 rounded whitespace-nowrap">Strongest 5**</span>
@@ -361,7 +365,7 @@
               <div class="my-auto py-3 space-y-3">
                 <div>
                   <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-0.5">Definition</div>
-                  <p id="fc-back-def" class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed"></p>
+                  <p id="fc-back-def" class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed whitespace-pre-line"></p>
                 </div>
 
                 <div>
@@ -782,6 +786,45 @@
         </div>
       </div>
 
+      <!-- 1-Minute Response Challenge (Part B Practice) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+              <span>1-Min Response Challenge</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Draw an HKDSE Part B prompt, hit the 1-minute timer, and speak without pausing.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="p4-ir-type" class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">All Question Types</option>
+              <option value="Opinion">Opinion</option>
+              <option value="Hypothetical">Hypothetical</option>
+              <option value="Experience">Personal Experience</option>
+              <option value="Choice">Comparison / Choice</option>
+              <option value="Advice">Advice / Solution</option>
+            </select>
+            <button id="p4-ir-draw-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+              <span>New Prompt</span>
+            </button>
+            <button id="p4-ir-go-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition">
+              <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+              <span>Start 1m Timer</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="p4-ir-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-700">Opinion</span>
+          </div>
+          <p id="p4-ir-prompt" class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed"></p>
+          <p id="p4-ir-tip" class="text-xs text-slate-500"></p>
+        </div>
+      </div>
+
       <!-- Add Paper 4 Item + Phrase/Prompt Bank -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -827,165 +870,131 @@
     </section>
 
     <!-- ==================== VIEW 4: EASY IMPORT & ADD ==================== -->
-    <section id="view-import" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+    <section id="view-import" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
         <!-- Left: Smart Bulk Paste -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
-          <div class="flex items-start justify-between gap-2">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
                 <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600"></i>
-                <span>Smart Bulk Import</span>
+                <span>Bulk Import</span>
               </h2>
-              <p class="text-xs text-slate-500 mt-1">Paste <strong>just words</strong> (one per line) to auto-generate definitions, examples &amp; synonyms—or use <code class="bg-slate-100 px-1 rounded">|</code>, <code class="bg-slate-100 px-1 rounded">-</code>, <code class="bg-slate-100 px-1 rounded">:</code>, or tabs.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Paste words (one per line) to auto-fill from dictionaries, or separate with <code class="bg-slate-100 px-1 rounded">|</code> <code class="bg-slate-100 px-1 rounded">-</code> <code class="bg-slate-100 px-1 rounded">:</code>.</p>
             </div>
-            <button id="load-sample-paste-btn" type="button" class="text-xs font-medium text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg shrink-0 transition">
-              Insert Example
+            <button id="load-sample-paste-btn" type="button" class="text-xs font-medium text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-lg shrink-0 transition">
+              Sample
             </button>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label for="bulk-category-select" class="block text-xs font-semibold text-slate-700 mb-1">Topic / Category</label>
-              <select id="bulk-category-select" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="bulk-category-select" aria-label="Bulk Topic" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            <input id="bulk-custom-category" type="text" placeholder="Or new topic (optional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+          </div>
+
+          <textarea id="bulk-paste-input" rows="5" placeholder="alleviate&#10;a safe bet&#10;an ace up sb.'s sleeve&#10;mitigate | to make less severe | Trees help mitigate urban heat." class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"></textarea>
+
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-600">Preview</span>
+              <span id="bulk-preview-count" class="font-medium text-indigo-600">0 entries</span>
             </div>
-            <div>
-              <label for="bulk-custom-category" class="block text-xs font-semibold text-slate-700 mb-1">Or New Topic <span class="text-slate-400 font-normal">(optional)</span></label>
-              <input id="bulk-custom-category" type="text" placeholder="e.g., Media, Law, AI" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+            <div id="bulk-preview-list" class="max-h-32 overflow-y-auto space-y-1 text-xs text-slate-600">
+              <p class="text-slate-400 italic">Paste lines above to preview...</p>
             </div>
           </div>
 
-          <textarea id="bulk-paste-input" rows="6" placeholder="Just paste words (one per line) OR full lines:&#10;alleviate&#10;perseverance&#10;curb the problem of&#10;mitigate | to make something less severe | Trees help mitigate urban heat." class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"></textarea>
-
-          <!-- Live Parse Preview -->
-          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-slate-600">Live Preview</span>
-              <span id="bulk-preview-count" class="text-xs font-medium text-indigo-600">0 entries detected</span>
-            </div>
-            <div id="bulk-preview-list" class="max-h-36 overflow-y-auto space-y-1.5 text-xs text-slate-600">
-              <p class="text-slate-400 italic">Paste lines above to preview before importing...</p>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <label class="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-xl cursor-pointer transition">
               <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-              <span>Upload .CSV / .TXT</span>
+              <span>.CSV / .TXT</span>
               <input id="file-upload-input" type="file" accept=".csv,.txt,.tsv" class="hidden" />
             </label>
             <div class="flex items-center gap-2">
-              <button id="bulk-autofill-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-indigo-50 hover:bg-indigo-100 disabled:opacity-40 disabled:cursor-not-allowed text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-medium rounded-xl transition" disabled>
-                <i data-lucide="wand-2" class="w-4 h-4"></i>
-                <span>Auto-Fill Words</span>
+              <button id="bulk-autofill-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 bg-indigo-50 hover:bg-indigo-100 disabled:opacity-40 disabled:cursor-not-allowed text-indigo-700 border border-indigo-200 text-xs font-semibold rounded-xl transition" disabled>
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                <span>Auto-Fill</span>
               </button>
-              <button id="bulk-import-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-medium rounded-xl shadow-sm transition" disabled>
-                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <button id="bulk-import-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-xl shadow-sm transition" disabled>
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
                 <span>Import All</span>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Right: Single Word / Phrase / Idiom / Collocation Form + Synonym Suggester -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+        <!-- Right: Single Entry -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
           <div>
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <i data-lucide="pen-line" class="w-4 h-4 text-indigo-600"></i>
-              <span>Add Single Entry &amp; Synonyms</span>
+              <span>Add Single Entry</span>
             </h2>
-            <p class="text-xs text-slate-500 mt-1">Add a word, phrase, idiom, or collocation with tiered synonyms.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Type a word or idiom and hit <strong>Auto-Fill</strong> for concise meanings, examples &amp; synonyms.</p>
           </div>
 
-          <form id="single-add-form" class="space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="sm:col-span-2">
-                <label for="add-word" class="block text-xs font-semibold text-slate-700 mb-1">Word / Phrase / Idiom <span class="text-rose-500">*</span></label>
-                <div class="flex gap-1.5">
-                  <input id="add-word" type="text" required placeholder="e.g., mitigate, perseverance" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
-                  <button id="autofill-single-btn" type="button" class="px-2.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shrink-0 transition" title="Auto-fill definition, example &amp; synonyms">
-                    Auto-Fill
-                  </button>
-                  <button id="suggest-syn-add-btn" type="button" class="px-2.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-semibold shrink-0 transition" title="Suggest Strongest, Moderate &amp; Weaker synonyms">
-                    Synonyms
-                  </button>
-                </div>
+          <form id="single-add-form" class="space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="sm:col-span-2 flex gap-1.5">
+                <input id="add-word" type="text" required placeholder="Word, phrase, or idiom *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+                <button id="autofill-single-btn" type="button" class="px-2.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shrink-0 transition" title="Auto-fill definition, example &amp; synonyms">
+                  Auto-Fill
+                </button>
+                <button id="suggest-syn-add-btn" type="button" class="px-2.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-semibold shrink-0 transition" title="Suggest Strongest, Moderate &amp; Weaker synonyms">
+                  Synonyms
+                </button>
               </div>
-              <div>
-                <label for="add-type" class="block text-xs font-semibold text-slate-700 mb-1">Type</label>
-                <select id="add-type" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
-                  <option value="word">Word</option>
-                  <option value="phrase">Phrase</option>
-                  <option value="idiom">Idiom</option>
-                  <option value="collocation">Collocation</option>
-                </select>
-              </div>
+              <select id="add-type" aria-label="Entry Type" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                <option value="word">Word</option>
+                <option value="phrase">Phrase</option>
+                <option value="idiom">Idiom</option>
+                <option value="collocation">Collocation</option>
+              </select>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="add-category" class="block text-xs font-semibold text-slate-700 mb-1">Topic / Category</label>
-                <select id="add-category" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"></select>
-              </div>
-              <div>
-                <label for="add-custom-category" class="block text-xs font-semibold text-slate-700 mb-1">Or New Topic <span class="text-slate-400 font-normal">(optional)</span></label>
-                <input id="add-custom-category" type="text" placeholder="e.g., Media, Law" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="add-pos" class="block text-xs font-semibold text-slate-700 mb-1">Part of Speech</label>
-                <input id="add-pos" type="text" placeholder="e.g., v., adj. (optional for phrases)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
-              </div>
-              <div class="sm:col-span-2">
-                <div class="flex items-center justify-between mb-1">
-                  <label for="add-def" class="block text-xs font-semibold text-slate-700">Definition <span class="text-slate-400 font-normal">(auto-filled if blank)</span></label>
-                  <button id="smart-analyze-add-btn" type="button" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md transition" title="Analyze word &amp; definition to suggest HKDSE topic and example">
-                    Suggest Topic &amp; Example
-                  </button>
-                </div>
-                <input id="add-def" type="text" placeholder="Leave blank to auto-fill, or type meaning..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
-              </div>
-            </div>
-
-            <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-2">
-              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                <input id="add-is-secondary" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
-                <span>Mark as 2nd Meaning (Familiar Word, Exam Meaning)</span>
-              </label>
-              <input id="add-common-meaning" type="text" placeholder="Optional: Common everyday meaning (e.g., street address)" class="hidden w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="add-category" aria-label="Topic" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"></select>
+              <input id="add-custom-category" type="text" placeholder="Or new topic (optional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+              <input id="add-pos" type="text" placeholder="POS (e.g., v., adj.)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
             </div>
 
             <div>
-              <label for="add-examples" class="block text-xs font-semibold text-slate-700 mb-1">Example Sentence(s) <span class="text-slate-400 font-normal">(one per line)</span></label>
-              <textarea id="add-examples" rows="2" placeholder="Write a sentence you can use in HKDSE Paper 2..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"></textarea>
+              <div class="flex items-center justify-between mb-1">
+                <label for="add-def" class="text-xs font-semibold text-slate-700">Definition <span class="text-slate-400 font-normal">(auto-filled if blank)</span></label>
+                <button id="smart-analyze-add-btn" type="button" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md transition">
+                  Topic &amp; Example
+                </button>
+              </div>
+              <textarea id="add-def" rows="2" placeholder="Leave blank to auto-fill, or type meaning..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"></textarea>
             </div>
 
-            <!-- Tiered Synonyms -->
-            <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-700">Synonym Levels (comma-separated)</span>
-                <span class="text-[11px] text-slate-400">Click "Synonyms" above to auto-fill</span>
+            <div class="flex flex-wrap items-center gap-2 bg-slate-50 rounded-xl border border-slate-200 px-3 py-2">
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input id="add-is-secondary" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                <span>2nd Meaning (Exam Meaning)</span>
+              </label>
+              <input id="add-common-meaning" type="text" placeholder="Common meaning (e.g., street address)" class="hidden flex-1 min-w-[160px] px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+
+            <textarea id="add-examples" rows="2" placeholder="Example sentence(s), one per line..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"></textarea>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-slate-50 rounded-xl border border-slate-200 p-2.5">
+              <div>
+                <label for="add-syn-strong" class="block text-[11px] font-semibold text-emerald-700 mb-0.5">Strongest (5**)</label>
+                <input id="add-syn-strong" type="text" placeholder="alleviate" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <div>
-                  <label for="add-syn-strong" class="block text-[11px] font-semibold text-emerald-700 mb-0.5">Strongest (5**)</label>
-                  <input id="add-syn-strong" type="text" placeholder="e.g., alleviate" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                </div>
-                <div>
-                  <label for="add-syn-mod" class="block text-[11px] font-semibold text-indigo-700 mb-0.5">Moderate</label>
-                  <input id="add-syn-mod" type="text" placeholder="e.g., ease, lessen" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                </div>
-                <div>
-                  <label for="add-syn-weak" class="block text-[11px] font-semibold text-slate-600 mb-0.5">Weaker / Basic</label>
-                  <input id="add-syn-weak" type="text" placeholder="e.g., reduce" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-slate-400" />
-                </div>
+              <div>
+                <label for="add-syn-mod" class="block text-[11px] font-semibold text-indigo-700 mb-0.5">Moderate</label>
+                <input id="add-syn-mod" type="text" placeholder="ease, lessen" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label for="add-syn-weak" class="block text-[11px] font-semibold text-slate-600 mb-0.5">Weaker</label>
+                <input id="add-syn-weak" type="text" placeholder="reduce" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-slate-400" />
               </div>
             </div>
 
-            <div class="pt-1 flex items-center justify-end">
-              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl shadow-sm transition">
+            <div class="pt-0.5 flex justify-end">
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl shadow-sm transition">
                 <i data-lucide="plus" class="w-4 h-4"></i>
                 <span>Save to Vocab Book</span>
               </button>
@@ -1170,7 +1179,8 @@
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
-    <p id="lookup-word-meaning" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+    <p id="lookup-word-meaning" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+    <p id="lookup-word-forms" class="hidden text-[11px] text-indigo-700 bg-indigo-50/70 rounded-lg px-2 py-1"></p>
     <div class="flex items-center justify-end gap-2 pt-1">
       <button id="lookup-save-btn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">
         <i data-lucide="plus" class="w-3 h-3"></i>
@@ -2189,15 +2199,132 @@
         bulkCategorySelect.innerHTML = groupedOptions;
       }
 
-      // ==================== SYNONYM SUGGESTER (3 LEVELS) ====================
+      // ==================== SYNONYM SUGGESTER (3 LEVELS, 2ND-MEANING AWARE) ====================
+      const SECONDARY_SYNONYMS = [
+        { word: 'harbour', cues: ['feel', 'thought', 'secret', 'hold', 'keep', 'resent', 'doubt', 'hope', 'mind'], pos: 'v', tiers: { strongest: ['cherish', 'nurture'], moderate: ['entertain', 'foster'], weaker: ['hold', 'keep'] } },
+        { word: 'harbor', cues: ['feel', 'thought', 'secret', 'hold', 'keep', 'resent', 'doubt', 'hope', 'mind'], pos: 'v', tiers: { strongest: ['cherish', 'nurture'], moderate: ['entertain', 'foster'], weaker: ['hold', 'keep'] } },
+        { word: 'address', cues: ['deal', 'problem', 'issue', 'tackle', 'solve', 'speak', 'audience'], pos: 'v', tiers: { strongest: ['rectify', 'confront'], moderate: ['tackle', 'handle'], weaker: ['deal with', 'fix'] } },
+        { word: 'coin', cues: ['invent', 'new', 'term', 'phrase', 'word', 'create'], pos: 'v', tiers: { strongest: ['originate', 'devise'], moderate: ['invent', 'create'], weaker: ['make up', 'name'] } },
+        { word: 'currency', cues: ['accept', 'popular', 'belief', 'use', 'spread', 'credibility'], pos: 'n', tiers: { strongest: ['prevalence', 'credibility'], moderate: ['acceptance', 'popularity'], weaker: ['use', 'support'] } },
+        { word: 'champion', cues: ['support', 'defend', 'advocate', 'cause', 'promote', 'fight'], pos: 'v', tiers: { strongest: ['espouse', 'spearhead'], moderate: ['advocate', 'promote'], weaker: ['support', 'back'] } },
+        { word: 'channel', cues: ['direct', 'focus', 'energy', 'effort', 'guide', 'resource'], pos: 'v', tiers: { strongest: ['harness', 'funnel'], moderate: ['direct', 'focus'], weaker: ['guide', 'send'] } },
+        { word: 'fuel', cues: ['increase', 'worsen', 'spark', 'stimulate', 'drive', 'anger', 'growth'], pos: 'v', tiers: { strongest: ['catalyze', 'exacerbate'], moderate: ['stimulate', 'intensify'], weaker: ['drive', 'increase'] } },
+        { word: 'weather', cues: ['survive', 'endure', 'storm', 'crisis', 'difficulty', 'hardship'], pos: 'v', tiers: { strongest: ['withstand', 'surmount'], moderate: ['endure', 'survive'], weaker: ['get through', 'face'] } },
+        { word: 'cultivate', cues: ['develop', 'habit', 'skill', 'relationship', 'mindset', 'foster'], pos: 'v', tiers: { strongest: ['nurture', 'instill'], moderate: ['foster', 'develop'], weaker: ['build', 'grow'] } },
+        { word: 'shed', cues: ['cast', 'light', 'reveal', 'drop', 'lose', 'get rid'], pos: 'v', tiers: { strongest: ['illuminate', 'discard'], moderate: ['clarify', 'cast off'], weaker: ['show', 'drop'] } },
+        { word: 'mirror', cues: ['reflect', 'echo', 'show', 'match', 'resemble'], pos: 'v', tiers: { strongest: ['epitomize', 'parallel'], moderate: ['reflect', 'echo'], weaker: ['match', 'show'] } },
+        { word: 'stem', cues: ['stop', 'curb', 'halt', 'originate', 'arise', 'flow'], pos: 'v', tiers: { strongest: ['arrest', 'curtail'], moderate: ['curb', 'halt'], weaker: ['stop', 'slow'] } },
+        { word: 'mount', cues: ['increase', 'grow', 'organize', 'launch', 'rise'], pos: 'v', tiers: { strongest: ['escalate', 'intensify'], moderate: ['increase', 'build'], weaker: ['grow', 'rise'] } }
+      ];
+
+      function extractMeaningKeywords(defText) {
+        const stop = new Set(['a','an','the','to','of','in','on','at','for','with','by','or','and','as','into','from','that','this','which','someone','something','person','thing','one','be','is','are','very','used','especially']);
+        return (defText || '')
+          .toLowerCase()
+          .replace(/[^a-z\s]/g, ' ')
+          .split(/\s+/)
+          .filter((w) => w.length >= 3 && !stop.has(w))
+          .slice(0, 6);
+      }
+
+      function normalizePosTag(posStr) {
+        const p = (posStr || '').toLowerCase().trim();
+        if (p.startsWith('v')) return 'v';
+        if (p.startsWith('adj')) return 'adj';
+        if (p.startsWith('adv')) return 'adv';
+        if (p.startsWith('n')) return 'n';
+        return '';
+      }
+
+      function matchSecondarySynonyms(word, defText, posStr) {
+        const lower = (word || '').trim().toLowerCase();
+        const defLower = (defText || '').toLowerCase();
+        const posTag = normalizePosTag(posStr);
+        for (const entry of SECONDARY_SYNONYMS) {
+          if (entry.word !== lower) continue;
+          const cueHit = entry.cues.some((c) => defLower.includes(c));
+          if (cueHit || (posTag && entry.pos === posTag)) {
+            return entry.tiers;
+          }
+        }
+        return null;
+      }
+
+      async function fetchMeaningAwareSynonyms(word, defText, posStr) {
+        const lower = (word || '').trim().toLowerCase();
+        const secMatch = matchSecondarySynonyms(lower, defText, posStr);
+        if (secMatch) return JSON.parse(JSON.stringify(secMatch));
+
+        const keywords = extractMeaningKeywords(defText);
+        const posTag = normalizePosTag(posStr);
+        const urls = [];
+        if (keywords.length >= 2) {
+          urls.push(`https://api.datamuse.com/words?ml=${encodeURIComponent(keywords.join(' '))}&md=p&max=16`);
+        }
+        urls.push(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(lower)}&md=p&max=12`);
+
+        for (const url of urls) {
+          try {
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (!Array.isArray(data) || data.length === 0) continue;
+
+            let candidates = data.filter((d) => d.word && d.word.toLowerCase() !== lower && !d.word.includes(' ') === !lower.includes(' '));
+            if (posTag) {
+              const posFiltered = candidates.filter((d) => Array.isArray(d.tags) && d.tags.includes(posTag));
+              if (posFiltered.length >= 3) candidates = posFiltered;
+            }
+            const words = candidates.slice(0, 9).map((d) => d.word);
+            if (words.length > 0) {
+              const sorted = [...words].sort((a, b) => b.length - a.length);
+              const third = Math.max(1, Math.ceil(sorted.length / 3));
+              return {
+                strongest: sorted.slice(0, third),
+                moderate: sorted.slice(third, third * 2),
+                weaker: sorted.slice(third * 2)
+              };
+            }
+          } catch (e) {}
+        }
+        return null;
+      }
+
       async function suggestSynonymsForWord(rawWord, targetPrefix) {
         const word = rawWord.trim().toLowerCase();
         if (!word) {
           showToast('Enter a word or phrase first.', 'info');
           return;
         }
+        const defEl = document.getElementById(`${targetPrefix}-def`);
+        const posEl = document.getElementById(`${targetPrefix}-pos`);
+        const defText = defEl ? defEl.value.trim() : '';
+        const posStr = posEl ? posEl.value.trim() : '';
 
-        // 1. Check built-in HKDSE thesaurus (direct or reverse match)
+        // 1. Check 2nd-meaning match first if definition or POS points to a secondary sense
+        const secMatch = matchSecondarySynonyms(word, defText, posStr);
+        if (secMatch) {
+          document.getElementById(`${targetPrefix}-syn-strong`).value = (secMatch.strongest || []).join(', ');
+          document.getElementById(`${targetPrefix}-syn-mod`).value = (secMatch.moderate || []).join(', ');
+          document.getElementById(`${targetPrefix}-syn-weak`).value = (secMatch.weaker || []).join(', ');
+          showToast(`Loaded context-matched synonyms for "${rawWord.trim()}"!`);
+          return;
+        }
+
+        // 2. If user provided a specific definition, query meaning-aware Datamuse first
+        if (extractMeaningKeywords(defText).length >= 2) {
+          showToast('Matching synonyms to your meaning...', 'info');
+          const mlResult = await fetchMeaningAwareSynonyms(word, defText, posStr);
+          if (mlResult) {
+            document.getElementById(`${targetPrefix}-syn-strong`).value = (mlResult.strongest || []).join(', ');
+            document.getElementById(`${targetPrefix}-syn-mod`).value = (mlResult.moderate || []).join(', ');
+            document.getElementById(`${targetPrefix}-syn-weak`).value = (mlResult.weaker || []).join(', ');
+            showToast(`Found meaning-matched synonyms for "${rawWord.trim()}"!`);
+            return;
+          }
+        }
+
+        // 3. Check built-in HKDSE thesaurus (direct or reverse match)
         let match = SYNONYM_THESAURUS[word];
         if (!match) {
           for (const [key, tiers] of Object.entries(SYNONYM_THESAURUS)) {
@@ -2221,25 +2348,15 @@
           return;
         }
 
-        // 2. Fallback to public Datamuse API (CORS-enabled) for any other word
-        try {
-          showToast('Looking up synonyms...', 'info');
-          const res = await fetch(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(word)}&max=9`);
-          if (!res.ok) throw new Error('Network error');
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            // Sort by length/complexity as a simple proxy for Strongest vs Basic
-            const words = data.map((d) => d.word);
-            const sorted = [...words].sort((a, b) => b.length - a.length);
-            const third = Math.max(1, Math.ceil(sorted.length / 3));
-            document.getElementById(`${targetPrefix}-syn-strong`).value = sorted.slice(0, third).join(', ');
-            document.getElementById(`${targetPrefix}-syn-mod`).value = sorted.slice(third, third * 2).join(', ');
-            document.getElementById(`${targetPrefix}-syn-weak`).value = sorted.slice(third * 2).join(', ');
-            showToast(`Found ${words.length} synonyms for "${rawWord.trim()}"!`);
-            return;
-          }
-        } catch (e) {
-          // Offline or API unavailable
+        // 4. Fallback to Datamuse
+        showToast('Looking up synonyms...', 'info');
+        const fallback = await fetchMeaningAwareSynonyms(word, defText, posStr);
+        if (fallback) {
+          document.getElementById(`${targetPrefix}-syn-strong`).value = (fallback.strongest || []).join(', ');
+          document.getElementById(`${targetPrefix}-syn-mod`).value = (fallback.moderate || []).join(', ');
+          document.getElementById(`${targetPrefix}-syn-weak`).value = (fallback.weaker || []).join(', ');
+          showToast(`Found synonyms for "${rawWord.trim()}"!`);
+          return;
         }
 
         showToast('No automatic synonyms found—you can type your own below.', 'info');
@@ -2311,7 +2428,7 @@
           return `
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${badgeClass}">${label}</span>
-              ${list.map((syn) => `<span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(syn)}</span>`).join('')}
+              ${list.map((syn) => `<span class="syn-chip cursor-pointer hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 transition text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200" title="Double-click to look up or add">${escapeHtml(syn)}</span>`).join('')}
             </div>
           `;
         };
@@ -2403,7 +2520,7 @@
                     ${item.isSecondary ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap">2nd Meaning</span>' : ''}
                   </div>
                   ${item.isSecondary && item.commonMeaning ? `<p class="text-xs text-slate-400">Common: ${escapeHtml(item.commonMeaning)}</p>` : ''}
-                  <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${escapeHtml(item.definition)}</p>
+                  <p class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(item.definition)}</p>
                 </div>
 
                 <div class="flex items-center gap-1 shrink-0 self-end sm:self-start">
@@ -2423,6 +2540,7 @@
               </div>
               ${examplesHtml}
               ${synHtml}
+              ${(item.forms && item.forms.length) ? `<div class="mt-2 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Forms</span>${item.forms.map((fm) => `<span class="syn-chip cursor-pointer hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 transition text-xs px-2 py-0.5 rounded-full bg-slate-50 text-slate-700 border border-slate-200" title="Double-click to look up">${escapeHtml(fm.replace(/\s*\([^)]+\)$/, ''))} <span class="text-[10px] text-slate-400">${escapeHtml((fm.match(/\([^)]+\)$/) || [''])[0])}</span></span>`).join('')}</div>` : ''}
             </article>
           `;
         }).join('');
@@ -2612,14 +2730,15 @@
         if (hasSyn) {
           fcBackSynonymsWrap.classList.remove('hidden');
           const parts = [];
+          const fmtSynChips = (arr) => arr.map((s) => `<span class="syn-chip cursor-pointer hover:underline">${escapeHtml(s)}</span>`).join(', ');
           if (syn.strongest && syn.strongest.length) {
-            parts.push(`<div><span class="font-semibold text-emerald-700">Strongest:</span> ${escapeHtml(syn.strongest.join(', '))}</div>`);
+            parts.push(`<div><span class="font-semibold text-emerald-700">Strongest:</span> ${fmtSynChips(syn.strongest)}</div>`);
           }
           if (syn.moderate && syn.moderate.length) {
-            parts.push(`<div><span class="font-semibold text-indigo-700">Moderate:</span> ${escapeHtml(syn.moderate.join(', '))}</div>`);
+            parts.push(`<div><span class="font-semibold text-indigo-700">Moderate:</span> ${fmtSynChips(syn.moderate)}</div>`);
           }
           if (syn.weaker && syn.weaker.length) {
-            parts.push(`<div><span class="font-semibold text-slate-600">Weaker:</span> ${escapeHtml(syn.weaker.join(', '))}</div>`);
+            parts.push(`<div><span class="font-semibold text-slate-600">Weaker:</span> ${fmtSynChips(syn.weaker)}</div>`);
           }
           fcBackSynonyms.innerHTML = parts.join('');
         } else {
@@ -2913,7 +3032,8 @@
         quoteSearch = '';
         quoteSearchInput.value = '';
         quoteTopicFilter = 'all';
-        renderQuotes();
+        if (!quotesAuthorsPanel.classList.contains('hidden')) renderAuthors();
+        else renderQuotes();
       });
 
       // Add Quote Modal
@@ -2976,7 +3096,46 @@
         'proliferate': { type: 'word', pos: 'v.', category: 'Technology & AI', definition: 'To increase rapidly in number or multiply.', examples: ['Short-video platforms have proliferated among teenagers in recent years.'] },
         'paramount': { type: 'word', pos: 'adj.', category: 'Advanced Wordings (General)', definition: 'More important than anything else; supreme.', examples: ['Ensuring student safety is of paramount importance.'] },
         'repercussion': { type: 'word', pos: 'n.', category: 'Advanced Wordings (General)', definition: 'An unintended consequence occurring some time after an event or action.', examples: ['Ignoring climate targets will have far-reaching economic repercussions.'] },
-        'feasible': { type: 'word', pos: 'adj.', category: 'Environment', definition: 'Possible and practical to do easily or conveniently.', examples: ['Converting rooftops into solar farms is a feasible solution for dense cities.'] }
+        'feasible': { type: 'word', pos: 'adj.', category: 'Environment', definition: 'Possible and practical to do easily or conveniently.', examples: ['Converting rooftops into solar farms is a feasible solution for dense cities.'] },
+        "ace up one's sleeve": { type: 'idiom', pos: 'idiom', category: 'Advanced Wordings (General)', definition: 'A hidden advantage or secret plan kept in reserve until needed.', examples: ['Even under pressure in the final debate round, Chloe still had an ace up her sleeve to turn the tide.'] },
+        'safe bet': { type: 'idiom', pos: 'idiom', category: 'Evaluating & Comparing', definition: 'Something very likely to succeed or turn out well.', examples: ['In an uncertain job market, building transferable digital skills remains a safe bet for graduates.'] },
+        'blessing in disguise': { type: 'idiom', pos: 'idiom', category: 'Evaluating & Comparing', definition: 'Something that seems bad at first but turns out to be beneficial later.', examples: ['Failing the first mock debate was a blessing in disguise because it pushed her to rethink her strategy.'] },
+        'bite the bullet': { type: 'idiom', pos: 'idiom', category: 'Health & Well-being', definition: 'To face a difficult or unpleasant situation with courage.', examples: ['With exams weeks away, he decided to bite the bullet and cut down on late-night gaming.'] },
+        'break the ice': { type: 'idiom', pos: 'idiom', category: 'Group Discussion', definition: 'To say or do something to relieve tension and start conversation.', examples: ['Opening with a light local joke helped break the ice before the group discussion began.'] },
+        'burn the midnight oil': { type: 'idiom', pos: 'idiom', category: 'Education', definition: 'To stay up late working or studying hard.', examples: ['Many DSE candidates burn the midnight oil in March, though adequate sleep matters just as much.'] },
+        'cut corners': { type: 'idiom', pos: 'idiom', category: 'Economy & Work', definition: 'To do something cheaply or carelessly by skipping important steps.', examples: ['Contractors who cut corners on safety put entire neighbourhoods at risk.'] },
+        'hit the nail on the head': { type: 'idiom', pos: 'idiom', category: 'Group Discussion', definition: 'To describe a situation or problem with complete accuracy.', examples: ['You hit the nail on the head—affordable housing is the core concern for young families.'] },
+        'let the cat out of the bag': { type: 'idiom', pos: 'idiom', category: 'Society & Culture', definition: 'To reveal a secret accidentally.', examples: ['She accidentally let the cat out of the bag about the surprise farewell party.'] },
+        'once in a blue moon': { type: 'idiom', pos: 'idiom', category: 'Advanced Wordings (General)', definition: 'Happening very rarely.', examples: ['With busy schedules, old classmates meet up only once in a blue moon.'] },
+        'piece of cake': { type: 'idiom', pos: 'idiom', category: 'Education', definition: 'Something very easy to do.', examples: ['After months of timed drills, the listening section felt like a piece of cake.'] },
+        'under the weather': { type: 'idiom', pos: 'idiom', category: 'Health & Well-being', definition: 'Feeling slightly unwell or tired.', examples: ['He felt a bit under the weather after staying out in the heavy rain.'] },
+        'sit on the fence': { type: 'idiom', pos: 'idiom', category: 'Evaluating & Comparing', definition: 'To avoid making a decision or taking a side.', examples: ['In an argumentative essay, writers should take a clear stance rather than sit on the fence.'] },
+        'cost an arm and a leg': { type: 'idiom', pos: 'idiom', category: 'Economy & Work', definition: 'To be extremely expensive.', examples: ['Renting a flat near the city centre can cost an arm and a leg for fresh graduates.'] },
+        'best of both worlds': { type: 'idiom', pos: 'idiom', category: 'Evaluating & Comparing', definition: 'A situation where you enjoy the advantages of two different things at once.', examples: ['Hybrid learning offers the best of both worlds: digital flexibility and face-to-face support.'] },
+        'jump on the bandwagon': { type: 'idiom', pos: 'idiom', category: 'Society & Culture', definition: 'To join a popular trend or activity because others are doing it.', examples: ['Many brands jump on the eco-friendly bandwagon without changing how they manufacture goods.'] },
+        'tip of the iceberg': { type: 'idiom', pos: 'idiom', category: 'Cause & Effect', definition: 'A small visible part of a much larger hidden problem.', examples: ['Reported cyberbullying cases are merely the tip of the iceberg among teenagers.'] },
+        'food for thought': { type: 'idiom', pos: 'idiom', category: 'Advanced Wordings (General)', definition: 'Something worth thinking seriously about.', examples: ['The speaker’s statistics on food waste gave the audience plenty of food for thought.'] },
+        'in the long run': { type: 'idiom', pos: 'idiom', category: 'Evaluating & Comparing', definition: 'Over a long period of time in the future.', examples: ['Investing in public libraries pays off in the long run by raising community literacy.'] },
+        'take for granted': { type: 'idiom', pos: 'idiom', category: 'Society & Culture', definition: 'To fail to appreciate someone or something because it seems always available.', examples: ['We often take clean tap water for granted until a supply disruption occurs.'] },
+        'make ends meet': { type: 'idiom', pos: 'idiom', category: 'Economy & Work', definition: 'To earn just enough money to pay for basic living expenses.', examples: ['Rising utility bills make it harder for elderly retirees to make ends meet.'] },
+        'go the extra mile': { type: 'idiom', pos: 'idiom', category: 'Youth & Growth', definition: 'To make more effort than is expected of you.', examples: ['Volunteers went the extra mile to deliver warm meals before the typhoon hit.'] },
+        'see eye to eye': { type: 'idiom', pos: 'idiom', category: 'Group Discussion', definition: 'To agree fully with someone.', examples: ['Parents and teenagers do not always see eye to eye on screen-time limits.'] },
+        'on the same page': { type: 'idiom', pos: 'idiom', category: 'Group Discussion', definition: 'Having a shared understanding or agreement.', examples: ['Before dividing the tasks, let’s make sure our whole group is on the same page.'] },
+        'read between the lines': { type: 'idiom', pos: 'idiom', category: 'Education', definition: 'To understand an implied meaning that is not stated directly.', examples: ['Paper 1 inference questions require candidates to read between the lines carefully.'] },
+        'get out of hand': { type: 'idiom', pos: 'idiom', category: 'Cause & Effect', definition: 'To become impossible to control.', examples: ['Without clear moderation, online arguments can quickly get out of hand.'] },
+        'add fuel to the fire': { type: 'idiom', pos: 'idiom', category: 'Cause & Effect', definition: 'To make an already bad situation worse.', examples: ['Spreading unverified rumours only adds fuel to the fire during a crisis.'] },
+        'beat around the bush': { type: 'idiom', pos: 'idiom', category: 'Group Discussion', definition: 'To avoid talking directly about the main point.', examples: ['With only eight minutes left, we shouldn’t beat around the bush—let’s pick our top two solutions.'] },
+        'throw in the towel': { type: 'idiom', pos: 'idiom', category: 'Health & Well-being', definition: 'To give up or admit defeat.', examples: ['Even after two disappointing mock papers, she refused to throw in the towel.'] },
+        'in the same boat': { type: 'idiom', pos: 'idiom', category: 'Society & Culture', definition: 'In the same difficult situation as others.', examples: ['Small cafés across the district are all in the same boat amid rising rents.'] },
+        'silver lining': { type: 'idiom', pos: 'idiom', category: 'Health & Well-being', definition: 'A hopeful or positive aspect in an otherwise bad situation.', examples: ['The silver lining of online classes was learning to manage study time independently.'] },
+        "pull someone's leg": { type: 'idiom', pos: 'idiom', category: 'Society & Culture', definition: 'To joke with someone by telling them something untrue.', examples: ['I wasn’t serious about cancelling the trip—I was just pulling your leg!'] },
+        "pull one's leg": { type: 'idiom', pos: 'idiom', category: 'Society & Culture', definition: 'To joke with someone by telling them something untrue.', examples: ['He thought he had won the prize, not realizing his friends were pulling his leg.'] },
+        'miss the boat': { type: 'idiom', pos: 'idiom', category: 'Economy & Work', definition: 'To miss an opportunity by acting too late.', examples: ['Local firms that ignore digital payments risk missing the boat on younger customers.'] },
+        'speak of the devil': { type: 'idiom', pos: 'idiom', category: 'Society & Culture', definition: 'Said when a person you were just talking about arrives unexpectedly.', examples: ['Speak of the devil—we were just asking if you had finished the slides!'] },
+        'against all odds': { type: 'idiom', pos: 'idiom', category: 'Health & Well-being', definition: 'Despite very great difficulties or a low chance of success.', examples: ['Against all odds, the small community choir won first place at the territory-wide festival.'] },
+        'against the clock': { type: 'idiom', pos: 'idiom', category: 'Education', definition: 'Working very fast to finish something before a strict deadline.', examples: ['Candidates were racing against the clock to proofread their Paper 2 essays.'] },
+        'out of the blue': { type: 'idiom', pos: 'idiom', category: 'Society & Culture', definition: 'Happening suddenly and completely unexpectedly.', examples: ['An old primary school friend messaged me out of the blue before exam week.'] },
+        'by and large': { type: 'phrase', pos: 'phrase', category: 'Evaluating & Comparing', definition: 'On the whole; considering everything.', examples: ['By and large, Hong Kong students adapt quickly to new digital learning tools.'] }
       };
 
       function analyzeHkdseTopic(word, definition = '') {
@@ -2997,123 +3156,456 @@
         return null;
       }
 
+      function naturalizePhraseForSentence(rawPhrase, pronoun = 'their') {
+        return (rawPhrase || '')
+          .trim()
+          .replace(/[’‘]/g, "'")
+          .replace(/\b(?:sb\.?|somebody|someone|one)'s\b/gi, pronoun)
+          .replace(/\b(?:my|your)\b/gi, pronoun)
+          .replace(/\b(?:sb\.|somebody|someone|one)\b/gi, 'someone')
+          .replace(/\b(?:sth\.|something)\b/gi, 'the issue')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
       function generateHkdseExample(word, pos, type, topic) {
         const rawW = word.trim();
         const keepCaps = /^(AI|HK|NGO|STEM|IT|GDP|HKDSE|VR|AR|EV)$/.test(rawW) || rawW.startsWith('Hong Kong') || rawW.startsWith('I ');
-        const w = keepCaps ? rawW : rawW.toLowerCase();
+        const baseW = keepCaps ? rawW : rawW.toLowerCase();
+        const w = naturalizePhraseForSentence(baseW, 'their');
+        const wHer = naturalizePhraseForSentence(baseW, 'her');
         const p = (pos || '').toLowerCase();
         const t = topic || 'Advanced Wordings (General)';
         const topicNoun = {
-          'Technology & AI': 'artificial intelligence and digital learning in Hong Kong',
-          'Environment': 'climate action and urban sustainability in Hong Kong',
-          'Education': 'HKDSE exam pressure and holistic education',
+          'Technology & AI': 'artificial intelligence and digital learning',
+          'Environment': 'urban sustainability and climate action',
+          'Education': 'holistic education and student well-being',
           'Health & Well-being': 'teenagers’ mental health and sleep habits',
-          'Economy & Work': 'Hong Kong’s evolving job market and living costs',
-          'Society & Culture': 'community support and social cohesion in Hong Kong',
+          'Economy & Work': 'Hong Kong’s job market and living costs',
+          'Society & Culture': 'community support and social cohesion',
           'HK Identity & Culture': 'Hong Kong’s heritage and local identity',
           'Sports & Events': 'citywide sporting events and youth participation',
           'Design & Media': 'youth media literacy and creative design',
-          'Marketing & Branding': 'sustainable branding and consumer awareness',
+          'Marketing & Branding': 'ethical branding and consumer awareness',
           'Evaluating & Comparing': 'balancing economic growth with quality of life',
           'Suggesting & Recommending': 'practical school and community reforms',
-          'Group Discussion': 'reaching a consensus in group discussions',
-          'Advanced Wordings (General)': 'modern civic issues in Hong Kong'
+          'Group Discussion': 'effective teamwork and mutual understanding',
+          'Advanced Wordings (General)': 'long-term social development in Hong Kong'
         }[t] || 'contemporary Hong Kong society';
 
-        if (type === 'collocation' || type === 'idiom' || type === 'phrase' || p.includes('collocation') || p.includes('idiom')) {
-          return `When writing about ${topicNoun}, you can naturally use "${w}" to strengthen your point.`;
+        // Rotating spin + hash so consecutive words never repeat the same sentence frame
+        if (typeof window._hkdseExampleSpin !== 'number') window._hkdseExampleSpin = 0;
+        let h = 0;
+        for (let i = 0; i < w.length; i++) h = (h * 31 + w.charCodeAt(i)) >>> 0;
+        const spin = window._hkdseExampleSpin++;
+        const pick = (arr) => arr[(h + spin) % arr.length];
+        const cap = w.charAt(0).toUpperCase() + w.slice(1);
+
+        if (type === 'collocation' || type === 'idiom' || type === 'phrase' || p.includes('collocation') || p.includes('idiom') || w.includes(' ')) {
+          if (/^(in|on|at|by|with|under|from|beyond|despite|against|without|through|across|after|before|amid|toward|towards|over|around|between|among|throughout|out of)\b/i.test(w)) {
+            if (/\b(of|to|for|with|on|in)$/i.test(w)) {
+              return pick([
+                `Short-term convenience should never come ${w} ${topicNoun}.`,
+                `As the deadline loomed, she refused to succeed ${w} her teammates’ well-being.`
+              ]);
+            }
+            return pick([
+              `${cap}, investing in ${topicNoun} brings lasting benefits to Hong Kong.`,
+              `${cap}, the quiet harbour reminded her how quickly the city had changed.`
+            ]);
+          }
+          if (/\b(of|to|for|with|on|in|into|from)$/i.test(w) && (p.startsWith('v') || /^(turn|pave|curb|cope|deal|lead|give|put|come|fall|look|point|refer|relate|contribute|subscribe|adhere|resort|amount|bring|break|carry|cut|get|go|keep|make|take|set|stand|work|pay)\b/i.test(w))) {
+            return pick([
+              `Schools and community leaders should thoughtfully ${w} ${topicNoun}.`,
+              `Before jumping to conclusions, it helps to ${w} the root cause of the issue.`,
+              `In the second paragraph, the writer explains how small daily habits ${w} long-term change.`
+            ]);
+          }
+          const hasPossessive = w !== baseW;
+          if (/^(a|an|the)\b/i.test(w)) {
+            if (hasPossessive) {
+              return pick([
+                `Even under pressure in the final round, Chloe still had ${wHer} ready to turn the tide.`,
+                `Having ${w} gave the debating team extra confidence during the rebuttal.`,
+                `Despite the tight deadline, Marcus kept ${w.replace(/\btheir\b/g, 'his')} until the final moment.`
+              ]);
+            }
+            return pick([
+              `In an uncertain job market, building transferable skills remains ${w} for Hong Kong graduates.`,
+              `Among all the proposals discussed, community recycling proved to be ${w}.`,
+              `Looking back on the setback, the experience turned out to be ${w}.`,
+              `For many young people in Hong Kong, steady preparation is ${w} before public exams.`
+            ]);
+          }
+          if (/^(keep|have|hold|turn|pave|curb|bridge|tackle|address|foster|strike|play|take|make|give|bear|draw|put|set|get|bring|cast|shed|raise|ease|boost)\b/i.test(w)) {
+            return pick([
+              `Thoughtful policies can ${w} across Hong Kong’s schools and neighbourhoods.`,
+              `During the intense group discussion, Marcus managed to ${w} without raising his voice.`
+            ]);
+          }
+          // Noun / idiom phrase without leading article (e.g., "ace up my sleeve", "mixed blessing", "safe bet")
+          const needsArt = !/^(no|some|any|many|few|several|this|that|these|those|their|her|his|its|our)\b/i.test(w) && !/s$/.test(w);
+          const art = needsArt ? (/^[aeiou]/i.test(w) ? 'an ' : 'a ') : '';
+          if (w !== baseW) {
+            return pick([
+              `Even under pressure in the final round, Chloe still had ${art}${wHer} ready to turn the tide.`,
+              `Having ${art}${w} gives speakers extra confidence when handling tough questions.`,
+              `Despite the setback, Daniel still kept ${art}${w.replace(/\btheir\b/g, 'his')} for the final round.`
+            ]);
+          }
+          return pick([
+            `In a fast-changing city, practical experience remains ${art}${w} for Hong Kong students.`,
+            `Among all the proposals discussed, community recycling proved to be ${art}${w}.`,
+            `Looking back on the challenge, the experience turned out to be ${art}${w}.`,
+            `For policymakers tackling ${topicNoun}, clear communication often serves as ${art}${w}.`
+          ]);
         }
+
         if (p.startsWith('adj')) {
-          return `Issues surrounding ${topicNoun} have become increasingly ${w} in recent years.`;
+          return pick([
+            `A more ${w} approach is needed when addressing ${topicNoun} in Hong Kong.`,
+            `The hall fell silent as she delivered a remarkably ${w} speech before the final bell.`,
+            `Without ${w} planning, well-meaning policies on ${topicNoun} often fall short.`,
+            `Looking back, that ${w} afternoon in Sham Shui Po reshaped how he viewed the city.`
+          ]);
         }
-        if (p.startsWith('adv')) {
-          return `Recent policies have ${w} influenced public discussions on ${topicNoun}.`;
+        if (p.startsWith('adv') || (w.endsWith('ly') && !p)) {
+          return pick([
+            `Recent initiatives have ${w} reshaped public attitudes toward ${topicNoun}.`,
+            `She ${w} folded the exam paper, letting out a breath she had held all morning.`,
+            `Technology has ${w} altered how Hong Kong teenagers communicate and study.`
+          ]);
         }
         if (p.startsWith('v')) {
-          return `In HKDSE essays on ${topicNoun}, the verb "${w}" helps express action clearly.`;
+          return pick([
+            `Concerted efforts from schools and the government can ${w} challenges in ${topicNoun}.`,
+            `Even a brief walk along the waterfront helped ${w} the anxiety building before results day.`,
+            `Responsible reporting should ${w} public understanding rather than fuel panic.`
+          ]);
         }
         if (p.startsWith('n')) {
-          return `Discussions on ${topicNoun} often focus on ${w} as a key factor.`;
+          return pick([
+            `Greater ${w} plays a vital role in strengthening ${topicNoun}.`,
+            `A quiet ${w} lingered in the classroom long after the final mock paper was collected.`,
+            `Balancing ambition with ${w} helps students stay grounded through the DSE year.`
+          ]);
         }
-        return `In HKDSE discussions on ${topicNoun}, "${w}" is a useful expression to support your viewpoint.`;
+        return pick([
+          `Understanding ${w} helps students write with greater nuance on ${topicNoun}.`,
+          `In the stillness of the library, ${w} became the turning point of her story.`
+        ]);
+      }
+
+      function normalizePhraseVariants(rawPhrase) {
+        const base = (rawPhrase || '').trim().replace(/[’‘]/g, "'");
+        const lower = base.toLowerCase();
+        const normOne = lower
+          .replace(/\b(?:sb\.?|somebody|someone)'s\b/gi, "one's")
+          .replace(/\b(?:my|your|his|her|their|our)\b/gi, "one's")
+          .replace(/\b(?:sb\.|somebody|someone)\b/gi, 'one')
+          .replace(/\b(?:sth\.|something)\b/gi, 'something')
+          .replace(/\s+/g, ' ')
+          .trim();
+        const normSomeone = lower
+          .replace(/\b(?:sb\.?|somebody)'s\b/gi, "someone's")
+          .replace(/\b(?:sb\.|somebody)\b/gi, 'someone')
+          .replace(/\b(?:sth\.)\b/gi, 'something')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        const stripArticle = (s) => s.replace(/^(?:a|an|the)\s+/i, '').trim();
+        const stripTail = (s) => s.replace(/\s+(?:something|someone|one)$/i, '').trim();
+
+        const rawList = [
+          lower,
+          stripArticle(lower),
+          normOne,
+          stripArticle(normOne),
+          stripTail(stripArticle(normOne)),
+          normSomeone,
+          stripArticle(normSomeone)
+        ];
+        return Array.from(new Set(rawList.filter(Boolean)));
+      }
+
+      function stripHtmlTags(html) {
+        if (!html) return '';
+        const div = document.createElement('div');
+        div.innerHTML = html;
+        return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function isJunkMediaDefinition(defStr, posStr = '') {
+        if ((posStr || '').toLowerCase() === 'proper noun') return true;
+        const s = (defStr || '').trim();
+        if (/^(?:a|an|the)\s+(?:19\d\d|20\d\d)\b/i.test(s)) return true;
+        if (/^(?:a|an)\s+(?:american|british|canadian|australian|japanese|korean|chinese|hong kong|french|german)\s+(?:actor|actress|singer|musician|film|movie|song|band|author|writer|politician|footballer|athlete|director)\b/i.test(s)) return true;
+        return /\b(?:film|movie|song|album|single|ep|band|novel|television|tv series|video game|surname|given name|directed by|starring|released in|soundtrack|discography|box office|city in|town in|village in|municipality in|county in)\b/i.test(s);
+      }
+
+      function simplifyDefinitionText(raw) {
+        let s = (raw || '').replace(/\s+/g, ' ').trim();
+        if (!s) return '';
+        // Remove leading editorial/region tags like "(chiefly Britain, informal)"
+        s = s.replace(/^(?:\([^)]{1,45}\)\s*)+/, '').trim();
+        // Trim verbose secondary semicolon clauses if already clear
+        if (s.includes(';') && s.indexOf(';') >= 24) {
+          s = s.slice(0, s.indexOf(';')).trim();
+        }
+        // Trim trailing "especially..." or "specifically..." if long
+        if (s.length > 85) {
+          s = s.replace(/,\s*(?:especially|specifically|particularly|usually|often|such as)\s+[^.]+$/i, '').trim();
+        }
+        if (s.length > 115) {
+          const cut = s.slice(0, 112);
+          const lastSpace = cut.lastIndexOf(' ');
+          s = (lastSpace > 60 ? cut.slice(0, lastSpace) : cut).replace(/[,;:\s]+$/, '') + '...';
+        }
+        s = s.charAt(0).toUpperCase() + s.slice(1);
+        if (!/[.!?]$/.test(s) && !s.endsWith('...')) s += '.';
+        return s;
+      }
+
+      function formatMeaningsList(rawList) {
+        const cleaned = [];
+        for (const r of rawList) {
+          const c = simplifyDefinitionText(r);
+          if (!c) continue;
+          const prefix = c.toLowerCase().slice(0, 22);
+          if (cleaned.some((existing) => existing.toLowerCase().slice(0, 22) === prefix)) continue;
+          cleaned.push(c);
+          if (cleaned.length >= 2) break;
+        }
+        if (cleaned.length === 0) return '';
+        if (cleaned.length === 1) return cleaned[0];
+        return cleaned.map((c) => `• ${c}`).join('\n');
+      }
+
+      async function fetchWiktionaryDefinition(variants) {
+        for (const variant of variants) {
+          try {
+            const slug = variant.replace(/\s+/g, '_');
+            const res = await fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(slug)}`);
+            if (!res.ok) continue;
+            const data = await res.json();
+            const enEntries = data && data.en;
+            if (!Array.isArray(enEntries) || !enEntries.length) continue;
+
+            const collected = [];
+            let firstPos = '';
+            let firstEx = '';
+            const isMediaOrName = (posStr, defStr) => {
+              if (posStr === 'proper noun') return true;
+              return /\b(?:film|movie|song|album|single|ep|band|novel|television|tv series|video game|surname|given name)\b/i.test(defStr);
+            };
+            for (const entry of enEntries) {
+              const rawPos = (entry.partOfSpeech || '').toLowerCase();
+              const defs = entry.definitions || [];
+              for (const d of defs) {
+                let text = stripHtmlTags(d.definition || '');
+                if (!text || /^(?:alternative form|alternative spelling|misspelling|plural of|past tense of|see )/i.test(text)) continue;
+                if (isJunkMediaDefinition(text, rawPos)) continue;
+                if (!firstPos) firstPos = rawPos;
+                if (!firstEx) {
+                  if (Array.isArray(d.examples) && d.examples[0]) {
+                    firstEx = stripHtmlTags(d.examples[0]);
+                  } else if (Array.isArray(d.parsedExamples) && d.parsedExamples[0] && d.parsedExamples[0].example) {
+                    firstEx = stripHtmlTags(d.parsedExamples[0].example);
+                  }
+                }
+                collected.push(text);
+                if (collected.length >= 3) break;
+              }
+              if (collected.length >= 3) break;
+            }
+            const formatted = formatMeaningsList(collected);
+            if (formatted) return { definition: formatted, posRaw: firstPos, example: firstEx };
+          } catch (e) {}
+        }
+
+        // Fallback: search Wiktionary for closest matching idiom/phrase title
+        try {
+          const searchTerm = variants.find((v) => v.includes(' ')) || variants[0];
+          if (searchTerm) {
+            const sRes = await fetch(`https://en.wiktionary.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(searchTerm)}&srlimit=3&format=json&origin=*`);
+            if (sRes.ok) {
+              const sData = await sRes.json();
+              const hits = (sData && sData.query && sData.query.search) || [];
+              const keyWords = searchTerm.toLowerCase().split(/\s+/).filter((w) => w.length > 2 && !/^(the|and|for|with|one's|someone's)$/.test(w));
+              const sortedHits = [...hits].sort((a, b) => {
+                const aLower = (a.title || '') === (a.title || '').toLowerCase() ? 0 : 1;
+                const bLower = (b.title || '') === (b.title || '').toLowerCase() ? 0 : 1;
+                return aLower - bLower;
+              });
+              for (const hit of sortedHits) {
+                const title = (hit.title || '').trim();
+                if (!title) continue;
+                const lowerTitle = title.toLowerCase();
+                if (keyWords.length && !keyWords.every((kw) => lowerTitle.includes(kw))) continue;
+                const dRes = await fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(title.replace(/\s+/g, '_'))}`);
+                if (!dRes.ok) continue;
+                const dJson = await dRes.json();
+                const enEntries = dJson && dJson.en;
+                if (!Array.isArray(enEntries) || !enEntries.length) continue;
+                const collected = [];
+                let firstPos = '';
+                let firstEx = '';
+                for (const entry of enEntries) {
+                  const rawPos = (entry.partOfSpeech || '').toLowerCase();
+                  if (rawPos === 'proper noun') continue;
+                  for (const d of (entry.definitions || [])) {
+                    const text = stripHtmlTags(d.definition || '');
+                    if (!text || /^(?:alternative form|alternative spelling|misspelling|plural of|past tense of|see )/i.test(text)) continue;
+                    if (isJunkMediaDefinition(text, rawPos)) continue;
+                    if (!firstPos) firstPos = rawPos;
+                    if (!firstEx && Array.isArray(d.examples) && d.examples[0]) firstEx = stripHtmlTags(d.examples[0]);
+                    collected.push(text);
+                    if (collected.length >= 2) break;
+                  }
+                  if (collected.length >= 2) break;
+                }
+                const formatted = formatMeaningsList(collected);
+                if (formatted) return { definition: formatted, posRaw: firstPos, example: firstEx };
+              }
+            }
+          }
+        } catch (e) {}
+        return null;
       }
 
       async function lookupWordDetails(rawWord, defaultCat = 'Advanced Wordings (General)') {
         const clean = rawWord.trim();
         const lower = clean.toLowerCase();
+        const variants = normalizePhraseVariants(clean);
         const isPhrase = clean.includes(' ');
         const localSyn = SYNONYM_THESAURUS[lower] ? JSON.parse(JSON.stringify(SYNONYM_THESAURUS[lower])) : { strongest: [], moderate: [], weaker: [] };
 
-        // 1. Check existing vocabList or local HKDSE dictionary
-        const localEntry = HKDSE_LOCAL_DICT[lower];
-        if (localEntry) {
-          return {
-            word: clean,
-            type: localEntry.type,
-            pos: localEntry.pos,
-            category: localEntry.category || defaultCat,
-            definition: localEntry.definition,
-            examples: [...localEntry.examples],
-            synonyms: localSyn,
-            autoFilled: true
-          };
-        }
-
         let pos = '';
+        let detectedType = isPhrase ? 'phrase' : 'word';
         let definition = '';
         let examples = [];
         let synonyms = localSyn;
 
+        // 1. For multi-word phrases & idioms, query Wiktionary first (real idiom/phrase dictionary)
+        if (isPhrase) {
+          const wiki = await fetchWiktionaryDefinition(variants);
+          if (wiki && wiki.definition) {
+            definition = wiki.definition;
+            if (wiki.example) examples.push(wiki.example);
+            if (wiki.posRaw) {
+              if (wiki.posRaw === 'idiom' || wiki.posRaw === 'proverb') {
+                detectedType = 'idiom';
+                pos = 'idiom';
+              } else {
+                const wPosMap = { adjective: 'adj.', adverb: 'adv.', noun: 'n.', verb: 'v.', phrase: 'phrase', 'prepositional phrase': 'phrase' };
+                pos = wPosMap[wiki.posRaw] || wiki.posRaw;
+              }
+            }
+          }
+        }
+
         // 2. Fetch live definition & example from dictionaryapi.dev (public CORS API)
-        try {
-          const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(lower)}`);
-          if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data) && data[0] && Array.isArray(data[0].meanings)) {
-              const meaning = data[0].meanings[0];
-              if (meaning) {
-                const posMap = {
-                  adjective: 'adj.',
-                  adverb: 'adv.',
-                  noun: 'n.',
-                  verb: 'v.',
-                  preposition: 'prep.',
-                  conjunction: 'conj.',
-                  pronoun: 'pron.',
-                  interjection: 'interj.'
-                };
-                const rawPos = (meaning.partOfSpeech || '').toLowerCase();
-                pos = posMap[rawPos] || (rawPos ? rawPos.slice(0, 4) + '.' : pos);
-                const defObj = (meaning.definitions || [])[0];
-                if (defObj) {
-                  definition = defObj.definition || '';
+        if (!definition) {
+          try {
+            const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(lower)}`);
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data) && data[0] && Array.isArray(data[0].meanings)) {
+                const meaning = data[0].meanings[0];
+                if (meaning) {
+                  const posMap = {
+                    adjective: 'adj.',
+                    adverb: 'adv.',
+                    noun: 'n.',
+                    verb: 'v.',
+                    preposition: 'prep.',
+                    conjunction: 'conj.',
+                    pronoun: 'pron.',
+                    interjection: 'interj.'
+                  };
+                  const rawPos = (meaning.partOfSpeech || '').toLowerCase();
+                  pos = posMap[rawPos] || (rawPos ? rawPos.slice(0, 4) + '.' : pos);
+                  const defs = meaning.definitions || [];
+                  const rawDefs = [];
+                  if (defs[0] && defs[0].definition && !isJunkMediaDefinition(defs[0].definition, rawPos)) rawDefs.push(defs[0].definition);
+                  if (data[0].meanings[1] && data[0].meanings[1].definitions && data[0].meanings[1].definitions[0] && data[0].meanings[1].definitions[0].definition) {
+                    const d2 = data[0].meanings[1].definitions[0].definition;
+                    if (!isJunkMediaDefinition(d2)) rawDefs.push(d2);
+                  } else if (defs[1] && defs[1].definition && !isJunkMediaDefinition(defs[1].definition)) {
+                    rawDefs.push(defs[1].definition);
+                  }
+                  definition = formatMeaningsList(rawDefs);
+                  for (const m of data[0].meanings) {
+                    const exDef = (m.definitions || []).find((d) => d.example && d.example.trim());
+                    if (exDef && exDef.example) {
+                      examples.push(exDef.example.trim());
+                      break;
+                    }
+                  }
                 }
               }
             }
-          }
-        } catch (e) {
-          // Offline fallback
+          } catch (e) {}
         }
 
-        // 3. Fetch synonyms from datamuse if not already in local thesaurus
-        if (!synonyms.strongest.length && !synonyms.moderate.length) {
+        // 2b. For single words missed by dictionaryapi.dev, try Wiktionary before Datamuse
+        if (!definition && !isPhrase) {
+          const wiki = await fetchWiktionaryDefinition(variants);
+          if (wiki && wiki.definition) {
+            definition = wiki.definition;
+            if (wiki.example) examples.push(wiki.example);
+            if (wiki.posRaw && !pos) {
+              const wPosMap = { adjective: 'adj.', adverb: 'adv.', noun: 'n.', verb: 'v.' };
+              pos = wPosMap[wiki.posRaw] || wiki.posRaw;
+            }
+          }
+        }
+
+        // 2c. Fallback to Datamuse WordNet dictionary definitions (filtered against Wikipedia media blurbs)
+        if (!definition) {
           try {
-            const synRes = await fetch(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(lower)}&max=9`);
-            if (synRes.ok) {
-              const synData = await synRes.json();
-              if (Array.isArray(synData) && synData.length > 0) {
-                const sorted = synData.map((d) => d.word).sort((a, b) => b.length - a.length);
-                const third = Math.max(1, Math.ceil(sorted.length / 3));
-                synonyms = {
-                  strongest: sorted.slice(0, third),
-                  moderate: sorted.slice(third, third * 2),
-                  weaker: sorted.slice(third * 2)
-                };
+            const dmTarget = variants[variants.length - 1] || lower;
+            const dmRes = await fetch(`https://api.datamuse.com/words?sp=${encodeURIComponent(dmTarget)}&md=dp&max=1`);
+            if (dmRes.ok) {
+              const dmData = await dmRes.json();
+              if (Array.isArray(dmData) && dmData[0] && dmData[0].word.toLowerCase() === dmTarget.toLowerCase()) {
+                const defs = dmData[0].defs || [];
+                if (defs.length) {
+                  const dmTexts = defs.slice(0, 4).map((rawD) => {
+                    const tabIdx = rawD.indexOf('\t');
+                    return tabIdx > -1 ? rawD.slice(tabIdx + 1).trim() : rawD.trim();
+                  }).filter((txt) => txt && !isJunkMediaDefinition(txt));
+                  definition = formatMeaningsList(dmTexts);
+                  const tabIdx0 = defs[0].indexOf('\t');
+                  const dmPos = tabIdx0 > -1 ? defs[0].slice(0, tabIdx0).trim() : '';
+                  if (!pos && dmPos) {
+                    const dmPosMap = { n: 'n.', v: 'v.', adj: 'adj.', adv: 'adv.' };
+                    pos = dmPosMap[dmPos] || pos;
+                  }
+                }
               }
             }
-          } catch (e) {
-            // Ignore
+          } catch (e) {}
+        }
+
+        // 2d. Offline fallback only if all live dictionaries missed or are unreachable
+        if (!definition) {
+          for (const v of variants) {
+            const localEntry = HKDSE_LOCAL_DICT[v];
+            if (localEntry) {
+              definition = localEntry.definition;
+              detectedType = localEntry.type;
+              pos = pos || localEntry.pos;
+              if (!examples.length && localEntry.examples) examples = [...localEntry.examples];
+              break;
+            }
           }
+        }
+
+        // 3. Fetch meaning-aware synonyms if not already in local thesaurus
+        if (!synonyms.strongest.length && !synonyms.moderate.length) {
+          const fetchedSyn = await fetchMeaningAwareSynonyms(lower, definition, pos);
+          if (fetchedSyn) synonyms = fetchedSyn;
         }
 
         const detectedTopic = analyzeHkdseTopic(clean, definition) || defaultCat;
@@ -3123,7 +3615,7 @@
 
         return {
           word: clean,
-          type: isPhrase ? 'phrase' : 'word',
+          type: detectedType,
           pos,
           category: detectedTopic,
           definition: definition || '(Click Edit to add a custom definition)',
@@ -3325,6 +3817,11 @@
         switchTab('book');
       });
 
+      let pendingSingleForms = [];
+      document.getElementById('add-word').addEventListener('input', () => {
+        pendingSingleForms = [];
+      });
+
       autofillSingleBtn.addEventListener('click', async () => {
         const word = document.getElementById('add-word').value.trim();
         if (!word) {
@@ -3333,6 +3830,9 @@
         }
         autofillSingleBtn.disabled = true;
         autofillSingleBtn.textContent = '...';
+        document.getElementById('add-pos').value = '';
+        document.getElementById('add-def').value = '';
+        document.getElementById('add-examples').value = '';
         const details = await lookupWordDetails(word, document.getElementById('add-category').value);
         document.getElementById('add-type').value = details.type;
         if (details.category) {
@@ -3348,6 +3848,7 @@
         if (details.examples && details.examples.length) {
           document.getElementById('add-examples').value = details.examples.join('\n');
         }
+        pendingSingleForms = Array.isArray(details.forms) ? details.forms : [];
         if (details.synonyms) {
           document.getElementById('add-syn-strong').value = (details.synonyms.strongest || []).join(', ');
           document.getElementById('add-syn-mod').value = (details.synonyms.moderate || []).join(', ');
@@ -3400,6 +3901,7 @@
           weaker: parseCommaList(document.getElementById('add-syn-weak').value)
         };
 
+        let forms = pendingSingleForms;
         // Lazy mode: if definition is blank, auto-fill everything before saving
         if (!definition) {
           const submitBtn = singleAddForm.querySelector('button[type="submit"]');
@@ -3411,6 +3913,7 @@
           category = customCat || details.category || category;
           definition = details.definition;
           if (examples.length === 0) examples = details.examples || [];
+          if (!forms.length && Array.isArray(details.forms)) forms = details.forms;
           if (!synonyms.strongest.length && !synonyms.moderate.length && !synonyms.weaker.length) {
             synonyms = details.synonyms || synonyms;
           }
@@ -3431,8 +3934,10 @@
           definition,
           examples,
           synonyms,
+          forms,
           starred: false
         });
+        pendingSingleForms = [];
         document.getElementById('add-common-meaning').classList.add('hidden');
         saveVocab();
         singleAddForm.reset();
@@ -4153,6 +4658,213 @@
           definition: 'To control or limit a problem before it worsens.',
           examples: ['Higher landfill charges can curb the problem of excessive food waste.'],
           synonyms: { strongest: ['stem the tide of', 'arrest'], moderate: ['restrain', 'contain'], weaker: ['control', 'limit'] }
+        },
+        {
+          word: 'ephemeral',
+          type: 'word',
+          pos: 'adj.',
+          category: 'Advanced Wordings (General)',
+          definition: 'Lasting for a very short time; fleeting.',
+          examples: ['Viral social media trends are often ephemeral, fading almost as quickly as they appear.'],
+          synonyms: { strongest: ['evanescent', 'transitory'], moderate: ['fleeting', 'transient'], weaker: ['short-lived', 'brief'] }
+        },
+        {
+          word: 'serendipity',
+          type: 'word',
+          pos: 'n.',
+          category: 'Society & Culture',
+          definition: 'The occurrence of finding valuable or pleasant things by happy chance.',
+          examples: ['Stumbling upon a quiet indie bookshop in Sham Shui Po felt like pure serendipity.'],
+          synonyms: { strongest: ['fortuity', 'providence'], moderate: ['fluke', 'good fortune'], weaker: ['luck', 'chance'] }
+        },
+        {
+          word: 'petrichor',
+          type: 'word',
+          pos: 'n.',
+          category: 'Environment',
+          definition: 'The pleasant, earthy scent produced when rain falls on dry soil.',
+          examples: ['After weeks of humid heat, the sudden petrichor of a summer downpour refreshed the city.'],
+          synonyms: { strongest: ['earthy aroma'], moderate: ['rain scent'], weaker: ['fresh smell'] }
+        },
+        {
+          word: 'sonder',
+          type: 'word',
+          pos: 'n.',
+          category: 'Society & Culture',
+          definition: 'The sudden realization that every passerby is living a life as vivid and complex as your own.',
+          examples: ['Watching commuters on the MTR at dusk often triggers a quiet sense of sonder.'],
+          synonyms: { strongest: ['empathic awareness'], moderate: ['perspective'], weaker: ['realization'] }
+        },
+        {
+          word: 'liminal',
+          type: 'word',
+          pos: 'adj.',
+          category: 'Advanced Wordings (General)',
+          definition: 'Relating to a transitional stage or threshold between two states.',
+          examples: ['The weeks after DSE exams feel like a liminal pause between school and adulthood.'],
+          synonyms: { strongest: ['transitional', 'interstitial'], moderate: ['in-between', 'borderline'], weaker: ['middle', 'uncertain'] }
+        },
+        {
+          word: 'quixotic',
+          type: 'word',
+          pos: 'adj.',
+          category: 'Evaluating & Comparing',
+          definition: 'Exceedingly idealistic, unrealistic, and impractical.',
+          examples: ['Expecting teenagers to quit social media overnight is a quixotic goal without alternatives.'],
+          synonyms: { strongest: ['utopian', 'chimerical'], moderate: ['idealistic', 'impractical'], weaker: ['unrealistic', 'dreamy'] }
+        },
+        {
+          word: 'panacea',
+          type: 'word',
+          pos: 'n.',
+          category: 'Suggesting & Recommending',
+          definition: 'A solution or remedy for all difficulties or diseases.',
+          examples: ['Generative AI is a helpful study aid, yet it is no panacea for weak critical thinking.'],
+          synonyms: { strongest: ['elixir', 'cure-all'], moderate: ['universal remedy'], weaker: ['magic fix', 'easy answer'] }
+        },
+        {
+          word: 'zeitgeist',
+          type: 'word',
+          pos: 'n.',
+          category: 'Society & Culture',
+          definition: 'The defining spirit, mood, or beliefs of a particular period in history.',
+          examples: ['Eco-conscious minimalism captures the zeitgeist of many young urban consumers today.'],
+          synonyms: { strongest: ['ethos', 'cultural climate'], moderate: ['spirit of the times'], weaker: ['mood', 'trend'] }
+        },
+        {
+          word: 'catharsis',
+          type: 'word',
+          pos: 'n.',
+          category: 'Health & Well-being',
+          definition: 'The process of releasing strong, repressed emotions and finding relief.',
+          examples: ['Journaling before sleep can offer gentle catharsis after a high-pressure week.'],
+          synonyms: { strongest: ['purgation', 'emotional release'], moderate: ['relief', 'venting'], weaker: ['let-out', 'calm'] }
+        },
+        {
+          word: 'cacophony',
+          type: 'word',
+          pos: 'n.',
+          category: 'Society & Culture',
+          definition: 'A harsh, discordant mixture of loud sounds.',
+          examples: ['Stepping out of the quiet library, we met a cacophony of tram bells and street vendors.'],
+          synonyms: { strongest: ['clamour', 'pandemonium'], moderate: ['din', 'racket'], weaker: ['noise', 'loudness'] }
+        },
+        {
+          word: 'vicarious',
+          type: 'word',
+          pos: 'adj.',
+          category: 'Society & Culture',
+          definition: 'Experienced in the imagination through the feelings or actions of another person.',
+          examples: ['Travel vlogs give busy students a vicarious taste of adventure from their desks.'],
+          synonyms: { strongest: ['empathetic', 'secondhand'], moderate: ['indirect', 'projected'], weaker: ['borrowed', 'shared'] }
+        },
+        {
+          word: 'ineffable',
+          type: 'word',
+          pos: 'adj.',
+          category: 'Advanced Wordings (General)',
+          definition: 'Too great, extreme, or beautiful to be expressed in words.',
+          examples: ['Standing on Victoria Peak at dawn brings an ineffable sense of stillness.'],
+          synonyms: { strongest: ['indescribable', 'inexpressible'], moderate: ['unutterable', 'beyond words'], weaker: ['unspeakable', 'deep'] }
+        },
+        {
+          word: 'labyrinthine',
+          type: 'word',
+          pos: 'adj.',
+          category: 'Advanced Wordings (General)',
+          definition: 'Complicated and confusing, like a maze.',
+          examples: ['First-time applicants often struggle with the labyrinthine paperwork of scholarship forms.'],
+          synonyms: { strongest: ['convoluted', 'intricate'], moderate: ['maze-like', 'complex'], weaker: ['confusing', 'tangled'] }
+        },
+        {
+          word: 'fastidious',
+          type: 'word',
+          pos: 'adj.',
+          category: 'Education',
+          definition: 'Very attentive to and concerned about accuracy and detail.',
+          examples: ['Her fastidious proofreading caught subtle tense errors before the essay deadline.'],
+          synonyms: { strongest: ['meticulous', 'scrupulous'], moderate: ['particular', 'fussy'], weaker: ['careful', 'picky'] }
+        },
+        {
+          word: 'juxtapose',
+          type: 'word',
+          pos: 'v.',
+          category: 'Evaluating & Comparing',
+          definition: 'To place two contrasting things side by side to highlight their differences.',
+          examples: ['The documentary juxtaposes gleaming skyscrapers with cramped subdivided flats.'],
+          synonyms: { strongest: ['contrast', 'counterpose'], moderate: ['place side by side', 'compare'], weaker: ['put together', 'show'] }
+        },
+        {
+          word: 'ostentatious',
+          type: 'word',
+          pos: 'adj.',
+          category: 'Economy & Work',
+          definition: 'Designed to impress or attract notice through showy wealth or display.',
+          examples: ['Many young shoppers now prefer quiet quality over ostentatious luxury logos.'],
+          synonyms: { strongest: ['pretentious', 'flamboyant'], moderate: ['showy', 'flashy'], weaker: ['loud', 'boastful'] }
+        },
+        {
+          word: 'schadenfreude',
+          type: 'word',
+          pos: 'n.',
+          category: 'Society & Culture',
+          definition: 'Pleasure derived by someone from another person’s misfortune.',
+          examples: ['Online cancel culture often feeds on schadenfreude rather than genuine accountability.'],
+          synonyms: { strongest: ['malicious glee'], moderate: ['gloating'], weaker: ['mean joy'] }
+        },
+        {
+          word: 'mellifluous',
+          type: 'word',
+          pos: 'adj.',
+          category: 'Advanced Wordings (General)',
+          definition: 'Sweet-sounding, smooth, and pleasant to hear.',
+          examples: ['The speaker’s mellifluous delivery kept the entire hall engaged during the debate.'],
+          synonyms: { strongest: ['dulcet', 'euphonious'], moderate: ['melodious', 'smooth'], weaker: ['sweet', 'pleasant'] }
+        },
+        {
+          word: 'pragmatic',
+          type: 'word',
+          pos: 'adj.',
+          category: 'Suggesting & Recommending',
+          definition: 'Dealing with things sensibly and realistically based on practical results.',
+          examples: ['Schools need a pragmatic AI policy that teaches ethics instead of banning tools outright.'],
+          synonyms: { strongest: ['utilitarian', 'expedient'], moderate: ['practical', 'realistic'], weaker: ['sensible', 'down-to-earth'] }
+        },
+        {
+          word: 'resilience',
+          type: 'word',
+          pos: 'n.',
+          category: 'Health & Well-being',
+          definition: 'The capacity to recover quickly from difficulties; toughness.',
+          examples: ['Building emotional resilience helps students bounce back from disappointing mock results.'],
+          synonyms: { strongest: ['fortitude', 'tenacity'], moderate: ['grit', 'perseverance'], weaker: ['toughness', 'strength'] }
+        },
+        {
+          word: 'ubiquitous',
+          type: 'word',
+          pos: 'adj.',
+          category: 'Technology & AI',
+          definition: 'Present, appearing, or found everywhere.',
+          examples: ['QR codes have become ubiquitous across Hong Kong cafes and transit stations.'],
+          synonyms: { strongest: ['omnipresent', 'pervasive'], moderate: ['prevalent', 'widespread'], weaker: ['common', 'everywhere'] }
+        },
+        {
+          word: 'apocryphal',
+          type: 'word',
+          pos: 'adj.',
+          category: 'Technology & AI',
+          definition: 'Of doubtful authenticity, although widely circulated as being true.',
+          examples: ['Always verify apocryphal statistics on social media before citing them in a speech.'],
+          synonyms: { strongest: ['unsubstantiated', 'dubious'], moderate: ['questionable', 'unverified'], weaker: ['fake', 'rumoured'] }
+        },
+        {
+          word: 'halcyon',
+          type: 'word',
+          pos: 'adj.',
+          category: 'Society & Culture',
+          definition: 'Denoting a period of time in the past that was idyllically happy and peaceful.',
+          examples: ['Graduates often look back fondly on the halcyon days of after-school club rehearsals.'],
+          synonyms: { strongest: ['idyllic', 'serene'], moderate: ['golden', 'peaceful'], weaker: ['happy', 'calm'] }
         }
       ];
 
@@ -4167,24 +4879,30 @@
       const votdSynText = document.getElementById('votd-syn-text');
       const votdAddBtn = document.getElementById('votd-add-btn');
       const votdNextBtn = document.getElementById('votd-next-btn');
+      const votdLiveBtn = document.getElementById('votd-live-btn');
       const votdToggleBtn = document.getElementById('votd-toggle-btn');
 
-      let votdOffset = 0;
+      // 366-word year-round pool (HKDSE 5** + fun/niche words, zero repeats across a full year)
+      const DAILY_WORD_SEEDS = [["ephemeral", "Advanced Wordings (General)"], ["serendipity", "Society & Culture"], ["petrichor", "Environment"], ["liminal", "Advanced Wordings (General)"], ["quixotic", "Evaluating & Comparing"], ["panacea", "Suggesting & Recommending"], ["zeitgeist", "Society & Culture"], ["catharsis", "Health & Well-being"], ["cacophony", "Society & Culture"], ["vicarious", "Society & Culture"], ["ineffable", "Advanced Wordings (General)"], ["labyrinthine", "Advanced Wordings (General)"], ["fastidious", "Education"], ["schadenfreude", "Society & Culture"], ["mellifluous", "Advanced Wordings (General)"], ["apocryphal", "Technology & AI"], ["halcyon", "Society & Culture"], ["ubiquitous", "Technology & AI"], ["alacrity", "Advanced Wordings (General)"], ["anachronism", "Society & Culture"], ["equanimity", "Health & Well-being"], ["loquacious", "Society & Culture"], ["laconic", "Advanced Wordings (General)"], ["magnanimous", "Society & Culture"], ["perspicacious", "Education"], ["verisimilitude", "Society & Culture"], ["obfuscate", "Technology & AI"], ["soliloquy", "Society & Culture"], ["wanderlust", "Society & Culture"], ["epiphany", "Education"], ["euphoria", "Health & Well-being"], ["melancholy", "Health & Well-being"], ["nostalgia", "Society & Culture"], ["enigma", "Advanced Wordings (General)"], ["dichotomy", "Evaluating & Comparing"], ["paradox", "Evaluating & Comparing"], ["paradigm", "Technology & AI"], ["plethora", "Advanced Wordings (General)"], ["myriad", "Advanced Wordings (General)"], ["anomaly", "Technology & AI"], ["catalyst", "Cause & Effect"], ["nuance", "Evaluating & Comparing"], ["hubris", "Society & Culture"], ["nemesis", "Society & Culture"], ["zenith", "Advanced Wordings (General)"], ["nadir", "Evaluating & Comparing"], ["altruism", "Society & Culture"], ["apathy", "Society & Culture"], ["complacency", "Evaluating & Comparing"], ["austerity", "Economy & Work"], ["ethos", "Society & Culture"], ["synergy", "Economy & Work"], ["scrutiny", "Technology & AI"], ["skepticism", "Education"], ["hypocrisy", "Society & Culture"], ["eloquent", "Education"], ["resilience", "Health & Well-being"], ["pragmatic", "Suggesting & Recommending"], ["juxtapose", "Evaluating & Comparing"], ["ostentatious", "Economy & Work"], ["sonder", "Society & Culture"], ["luminescent", "Environment"], ["iridescent", "Environment"], ["ethereal", "Society & Culture"], ["sonorous", "Society & Culture"], ["effervescent", "Health & Well-being"], ["surreal", "Society & Culture"], ["whimsical", "Society & Culture"], ["idyllic", "Environment"], ["bucolic", "Environment"], ["verdant", "Environment"], ["pristine", "Environment"], ["arid", "Environment"], ["serene", "Health & Well-being"], ["tranquil", "Health & Well-being"], ["pensive", "Health & Well-being"], ["wistful", "Health & Well-being"], ["poignant", "Society & Culture"], ["bittersweet", "Health & Well-being"], ["ambivalent", "Evaluating & Comparing"], ["enigmatic", "Society & Culture"], ["cryptic", "Technology & AI"], ["esoteric", "Education"], ["arcane", "Education"], ["erudite", "Education"], ["sagacious", "Education"], ["astute", "Economy & Work"], ["shrewd", "Economy & Work"], ["adept", "Education"], ["virtuoso", "Society & Culture"], ["prodigy", "Education"], ["polymath", "Education"], ["iconoclast", "Society & Culture"], ["maverick", "Economy & Work"], ["trailblazer", "Technology & AI"], ["pioneer", "Technology & AI"], ["harbinger", "Cause & Effect"], ["precursor", "Cause & Effect"], ["forerunner", "Technology & AI"], ["epitome", "Evaluating & Comparing"], ["quintessential", "Society & Culture"], ["archetype", "Society & Culture"], ["paragon", "Evaluating & Comparing"], ["zen", "Health & Well-being"], ["solace", "Health & Well-being"], ["respite", "Health & Well-being"], ["sanctuary", "Environment"], ["oasis", "Environment"], ["mirage", "Evaluating & Comparing"], ["chimera", "Technology & AI"], ["utopia", "Society & Culture"], ["dystopia", "Technology & AI"], ["odyssey", "Society & Culture"], ["pilgrimage", "Society & Culture"], ["sojourn", "Society & Culture"], ["kaleidoscope", "Society & Culture"], ["mosaic", "Society & Culture"], ["tapestry", "Society & Culture"], ["crescendo", "Cause & Effect"], ["capstone", "Education"], ["cornerstone", "Suggesting & Recommending"], ["linchpin", "Suggesting & Recommending"], ["bedrock", "Society & Culture"], ["watershed", "Cause & Effect"], ["milestone", "Education"], ["renaissance", "Society & Culture"], ["awakening", "Society & Culture"], ["revelation", "Education"], ["conundrum", "Evaluating & Comparing"], ["quandary", "Evaluating & Comparing"], ["dilemma", "Evaluating & Comparing"], ["predicament", "Evaluating & Comparing"], ["impasse", "Evaluating & Comparing"], ["stalemate", "Evaluating & Comparing"], ["bottleneck", "Economy & Work"], ["pitfall", "Evaluating & Comparing"], ["quagmire", "Cause & Effect"], ["maelstrom", "Cause & Effect"], ["turbulence", "Economy & Work"], ["upheaval", "Society & Culture"], ["metamorphosis", "Cause & Effect"], ["transcend", "Advanced Wordings (General)"], ["flourish", "Health & Well-being"], ["thrive", "Economy & Work"], ["languish", "Health & Well-being"], ["stagnate", "Economy & Work"], ["dwindle", "Environment"], ["plummet", "Economy & Work"], ["skyrocket", "Economy & Work"], ["proliferate", "Technology & AI"], ["escalate", "Cause & Effect"], ["exacerbate", "Cause & Effect"], ["aggravate", "Cause & Effect"], ["alleviate", "Suggesting & Recommending"], ["mitigate", "Suggesting & Recommending"], ["ameliorate", "Suggesting & Recommending"], ["rectify", "Suggesting & Recommending"], ["remedy", "Suggesting & Recommending"], ["eradicate", "Suggesting & Recommending"], ["curtail", "Suggesting & Recommending"], ["stifle", "Cause & Effect"], ["foster", "Suggesting & Recommending"], ["cultivate", "Education"], ["nurture", "Health & Well-being"], ["bolster", "Suggesting & Recommending"], ["reinforce", "Suggesting & Recommending"], ["galvanize", "Society & Culture"], ["spearhead", "Economy & Work"], ["champion", "Society & Culture"], ["advocate", "Suggesting & Recommending"], ["endorse", "Suggesting & Recommending"], ["scrutinize", "Technology & AI"], ["dissect", "Education"], ["elucidate", "Education"], ["articulate", "Education"], ["substantiate", "Education"], ["corroborate", "Education"], ["refute", "Evaluating & Comparing"], ["debunk", "Technology & AI"], ["reconcile", "Society & Culture"], ["harmonize", "Environment"], ["emulate", "Education"], ["exemplify", "Evaluating & Comparing"], ["epitomize", "Evaluating & Comparing"], ["underscore", "Evaluating & Comparing"], ["accentuate", "Evaluating & Comparing"], ["jeopardize", "Cause & Effect"], ["undermine", "Cause & Effect"], ["compromise", "Evaluating & Comparing"], ["squander", "Environment"], ["deplete", "Environment"], ["exploit", "Economy & Work"], ["monopolize", "Economy & Work"], ["marginalize", "Society & Culture"], ["alienate", "Society & Culture"], ["ostracize", "Society & Culture"], ["stigmatize", "Health & Well-being"], ["empathize", "Health & Well-being"], ["collaborate", "Economy & Work"], ["delegate", "Economy & Work"], ["innovate", "Technology & AI"], ["revolutionize", "Technology & AI"], ["streamline", "Economy & Work"], ["optimize", "Technology & AI"], ["calibrate", "Technology & AI"], ["automate", "Technology & AI"], ["integrate", "Technology & AI"], ["diversify", "Economy & Work"], ["revitalize", "Society & Culture"], ["rejuvenate", "Health & Well-being"], ["preserve", "Environment"], ["conserve", "Environment"], ["safeguard", "Suggesting & Recommending"], ["uphold", "Society & Culture"], ["perpetuate", "Cause & Effect"], ["instill", "Education"], ["inculcate", "Education"], ["impart", "Education"], ["illuminate", "Education"], ["enlighten", "Education"], ["empower", "Society & Culture"], ["emancipate", "Society & Culture"], ["liberate", "Society & Culture"], ["vindicate", "Evaluating & Comparing"], ["exonerate", "Evaluating & Comparing"], ["placate", "Health & Well-being"], ["appease", "Society & Culture"], ["conciliate", "Society & Culture"], ["mediate", "Society & Culture"], ["arbitrate", "Economy & Work"], ["negotiate", "Economy & Work"], ["accommodate", "Society & Culture"], ["assimilate", "Society & Culture"], ["acclimatize", "Environment"], ["persevere", "Health & Well-being"], ["endure", "Health & Well-being"], ["withstand", "Environment"], ["surmount", "Health & Well-being"], ["prevail", "Evaluating & Comparing"], ["succumb", "Health & Well-being"], ["relinquish", "Evaluating & Comparing"], ["forgo", "Evaluating & Comparing"], ["abstain", "Health & Well-being"], ["refrain", "Health & Well-being"], ["procrastinate", "Education"], ["indispensable", "Advanced Wordings (General)"], ["detrimental", "Health & Well-being"], ["unprecedented", "Advanced Wordings (General)"], ["paramount", "Suggesting & Recommending"], ["imperative", "Suggesting & Recommending"], ["indisputable", "Evaluating & Comparing"], ["irrefutable", "Evaluating & Comparing"], ["undeniable", "Evaluating & Comparing"], ["inevitable", "Cause & Effect"], ["inextricable", "Cause & Effect"], ["intrinsic", "Education"], ["inherent", "Evaluating & Comparing"], ["integral", "Education"], ["pervasive", "Technology & AI"], ["rampant", "Society & Culture"], ["prevalent", "Health & Well-being"], ["omnipresent", "Technology & AI"], ["conspicuous", "Society & Culture"], ["prominent", "Society & Culture"], ["eminent", "Education"], ["illustrious", "Society & Culture"], ["renowned", "Society & Culture"], ["notorious", "Technology & AI"], ["infamous", "Society & Culture"], ["dubious", "Technology & AI"], ["specious", "Evaluating & Comparing"], ["fallacious", "Evaluating & Comparing"], ["erroneous", "Education"], ["flawed", "Evaluating & Comparing"], ["superficial", "Evaluating & Comparing"], ["myopic", "Evaluating & Comparing"], ["shortsighted", "Environment"], ["dogmatic", "Evaluating & Comparing"], ["rigid", "Education"], ["archaic", "Education"], ["obsolete", "Technology & AI"], ["antiquated", "Society & Culture"], ["redundant", "Economy & Work"], ["superfluous", "Evaluating & Comparing"], ["frivolous", "Economy & Work"], ["trivial", "Evaluating & Comparing"], ["negligible", "Evaluating & Comparing"], ["marginal", "Economy & Work"], ["substantial", "Economy & Work"], ["monumental", "Society & Culture"], ["colossal", "Environment"], ["astronomical", "Economy & Work"], ["exorbitant", "Economy & Work"], ["prohibitive", "Economy & Work"], ["lucrative", "Economy & Work"], ["viable", "Suggesting & Recommending"], ["feasible", "Suggesting & Recommending"], ["sustainable", "Environment"], ["biodegradable", "Environment"], ["renewable", "Environment"], ["irreversible", "Environment"], ["catastrophic", "Environment"], ["calamitous", "Environment"], ["dire", "Environment"], ["precarious", "Economy & Work"], ["volatile", "Economy & Work"], ["fragile", "Environment"], ["vulnerable", "Society & Culture"], ["susceptible", "Health & Well-being"], ["prone", "Health & Well-being"], ["resilient", "Health & Well-being"], ["tenacious", "Health & Well-being"], ["steadfast", "Health & Well-being"], ["unwavering", "Health & Well-being"], ["zealous", "Society & Culture"], ["ardent", "Society & Culture"], ["fervent", "Society & Culture"], ["passionate", "Education"], ["diligent", "Education"], ["conscientious", "Education"], ["meticulous", "Education"], ["scrupulous", "Economy & Work"], ["methodical", "Education"], ["systematic", "Education"], ["coherent", "Education"], ["lucid", "Education"], ["cogent", "Evaluating & Comparing"], ["compelling", "Evaluating & Comparing"], ["persuasive", "Evaluating & Comparing"], ["incisive", "Evaluating & Comparing"], ["poised", "Education"], ["composed", "Health & Well-being"], ["candid", "Society & Culture"], ["forthright", "Society & Culture"], ["tactful", "Society & Culture"], ["diplomatic", "Society & Culture"], ["empathetic", "Health & Well-being"], ["compassionate", "Society & Culture"], ["benevolent", "Society & Culture"], ["philanthropic", "Society & Culture"], ["charitable", "Society & Culture"], ["egalitarian", "Society & Culture"], ["inclusive", "Society & Culture"], ["equitable", "Economy & Work"], ["impartial", "Evaluating & Comparing"], ["objective", "Evaluating & Comparing"], ["unbiased", "Evaluating & Comparing"], ["transparent", "Technology & AI"], ["accountable", "Society & Culture"], ["ethical", "Technology & AI"], ["proactive", "Suggesting & Recommending"], ["preventive", "Health & Well-being"], ["holistic", "Health & Well-being"], ["comprehensive", "Suggesting & Recommending"], ["multifaceted", "Evaluating & Comparing"], ["versatile", "Education"], ["adaptable", "Economy & Work"], ["agile", "Economy & Work"], ["ingenious", "Technology & AI"], ["resourceful", "Education"], ["enterprising", "Economy & Work"], ["ambitious", "Education"], ["aspiring", "Education"], ["visionary", "Technology & AI"], ["groundbreaking", "Technology & AI"], ["unrivalled", "Evaluating & Comparing"]];
+      const VOTD_CACHE_KEY = 'hkdse_votd_cache_v1';
+      let votdCache = loadData(VOTD_CACHE_KEY, {});
+      let currentVotdItem = DAILY_VOCAB_POOL[0];
+      let votdOffset = Math.floor(Math.random() * DAILY_WORD_SEEDS.length);
       let votdCollapsed = false;
+
+      function getDayOfYear() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        return Math.floor((now - start) / 86400000);
+      }
 
       function getDailyIndex(len) {
         if (!len) return 0;
-        const now = new Date();
-        const dateKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
-        let hash = 0;
-        for (let i = 0; i < dateKey.length; i++) {
-          hash = (hash * 31 + dateKey.charCodeAt(i)) >>> 0;
-        }
-        return (hash + votdOffset) % len;
+        return (getDayOfYear() + votdOffset) % len;
       }
 
       function getCurrentVotdItem() {
-        return DAILY_VOCAB_POOL[getDailyIndex(DAILY_VOCAB_POOL.length)];
+        return currentVotdItem || DAILY_VOCAB_POOL[getDailyIndex(DAILY_VOCAB_POOL.length)];
       }
 
       function isInVocabBook(word) {
@@ -4192,14 +4910,13 @@
         return vocabList.some((v) => v.word.trim().toLowerCase() === lower);
       }
 
-      function renderVotd() {
+      function applyVotdItemToDom(item) {
+        currentVotdItem = item;
         votdCard.classList.remove('hidden');
         const now = new Date();
         votdDate.textContent = now.toLocaleDateString('en-HK', { month: 'short', day: 'numeric' });
-
-        const item = getCurrentVotdItem();
         votdWord.textContent = item.word;
-        const metaPos = (item.pos && item.pos.toLowerCase() !== (item.type || '').toLowerCase()) ? item.pos : '';
+        const metaPos = item.pos && item.pos !== item.type ? item.pos : '';
         const metaParts = [item.type, metaPos, item.category].filter(Boolean);
         votdMeta.textContent = metaParts.join(' • ');
         votdDef.textContent = item.definition;
@@ -4208,7 +4925,7 @@
         const strong = item.synonyms && item.synonyms.strongest ? item.synonyms.strongest : [];
         if (strong.length > 0) {
           votdSynWrap.classList.remove('hidden');
-          votdSynText.textContent = strong.join(', ');
+          votdSynText.innerHTML = strong.map((s) => `<span class="syn-chip cursor-pointer hover:underline">${escapeHtml(s)}</span>`).join(', ');
         } else {
           votdSynWrap.classList.add('hidden');
         }
@@ -4217,33 +4934,185 @@
         if (alreadyAdded) {
           votdAddBtn.disabled = true;
           votdAddBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/30 text-emerald-50 border border-emerald-300/40 cursor-default whitespace-nowrap';
-          votdAddBtn.innerHTML = '<i data-lucide="check" class="w-3 h-3"></i><span>In Book</span>';
+          votdAddBtn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i><span>In Book</span>';
         } else {
           votdAddBtn.disabled = false;
-          votdAddBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-indigo-700 hover:bg-indigo-50 transition shadow-xs whitespace-nowrap';
-          votdAddBtn.innerHTML = '<i data-lucide="plus" class="w-3 h-3"></i><span>Add</span><span class="hidden sm:inline">&nbsp;to Book</span>';
+          votdAddBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-indigo-700 hover:bg-indigo-50 shadow-xs transition whitespace-nowrap';
+          votdAddBtn.innerHTML = '<i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Add to Book</span>';
         }
         lucide.createIcons();
       }
 
+      const ENDLESS_TOPICS = [
+        ['society', 'Society & Culture'], ['technology', 'Technology & AI'], ['environment', 'Environment'],
+        ['education', 'Education'], ['psychology', 'Health & Well-being'], ['emotion', 'Health & Well-being'],
+        ['philosophy', 'Evaluating & Comparing'], ['culture', 'Society & Culture'], ['economy', 'Economy & Work'],
+        ['literature', 'Advanced Wordings (General)'], ['justice', 'Society & Culture'], ['innovation', 'Technology & AI'],
+        ['nature', 'Environment'], ['communication', 'Advanced Wordings (General)'], ['health', 'Health & Well-being'],
+        ['creativity', 'Advanced Wordings (General)'], ['leadership', 'Economy & Work'], ['urban', 'Society & Culture'],
+        ['history', 'Society & Culture'], ['ethics', 'Evaluating & Comparing'], ['resilience', 'Health & Well-being'],
+        ['curiosity', 'Education'], ['science', 'Technology & AI'], ['art', 'Society & Culture']
+      ];
+
+      const seenVotdWords = new Set();
+      let votdLiveSpin = 0;
+
+      async function fetchEndlessDictionaryWord(seedNum) {
+        const [topic, cat] = ENDLESS_TOPICS[Math.abs(seedNum) % ENDLESS_TOPICS.length];
+        const letters = 'abcdefghilmnoprstuvw';
+        const letter = letters[Math.abs(seedNum * 7 + votdLiveSpin) % letters.length];
+        const queryUrl = (votdLiveSpin % 2 === 1)
+          ? `https://api.datamuse.com/words?topics=${encodeURIComponent(topic)}&sp=${letter}*&md=f,p&max=100`
+          : `https://api.datamuse.com/words?topics=${encodeURIComponent(topic)}&md=f,p&max=100`;
+        try {
+          const res = await fetch(queryUrl);
+          if (!res.ok) return null;
+          let data = await res.json();
+          if (!data || data.length < 5) {
+            const fallbackRes = await fetch(`https://api.datamuse.com/words?topics=${encodeURIComponent(topic)}&md=f,p&max=100`);
+            if (fallbackRes.ok) data = await fallbackRes.json();
+          }
+          const existingSet = new Set(vocabList.map((v) => v.word.toLowerCase()));
+          if (currentVotdItem && currentVotdItem.word) seenVotdWords.add(currentVotdItem.word.toLowerCase());
+
+          let candidates = (data || []).filter((d) => {
+            if (!d.word || !/^[a-z]{6,14}$/.test(d.word)) return false;
+            const lw = d.word.toLowerCase();
+            if (existingSet.has(lw) || seenVotdWords.has(lw)) return false;
+            const fTag = (d.tags || []).find((t) => t.startsWith('f:'));
+            const freq = fTag ? parseFloat(fTag.slice(2)) : 1;
+            return freq >= 0.1 && freq <= 40;
+          });
+          if (!candidates.length) {
+            candidates = (data || []).filter((d) => d.word && /^[a-z]{5,14}$/.test(d.word) && !seenVotdWords.has(d.word.toLowerCase()));
+          }
+          if (!candidates.length) return null;
+
+          // Shuffle candidates and try up to 5 until Free Dictionary API returns a clean definition
+          for (let i = candidates.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+          }
+          for (const pick of candidates.slice(0, 5)) {
+            const details = await lookupWordDetails(pick.word, cat);
+            if (details && details.definition && !details.definition.startsWith('(Click Edit')) {
+              seenVotdWords.add(pick.word.toLowerCase());
+              return details;
+            }
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      let votdFetchToken = 0;
+      async function renderVotd(forceEndless = false) {
+        const now = new Date();
+        const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+        const fullDayIndex = Math.max(0, (now.getFullYear() - 2026) * 366 + getDayOfYear() + votdOffset);
+
+        // If user clicked Live ∞ or we're past the 366-day curated cycle, pull from live dictionary
+        if (forceEndless || fullDayIndex >= DAILY_WORD_SEEDS.length) {
+          if (!forceEndless && votdCache[todayKey] && votdCache[todayKey].definition) {
+            applyVotdItemToDom(votdCache[todayKey]);
+            return;
+          }
+          const myToken = ++votdFetchToken;
+          if (forceEndless) {
+            votdLiveSpin++;
+            votdOffset++;
+            votdLiveBtn.disabled = true;
+            votdDef.textContent = 'Fetching a fresh word from live dictionary...';
+          }
+          const liveItem = await fetchEndlessDictionaryWord(fullDayIndex + votdLiveSpin);
+          if (forceEndless) votdLiveBtn.disabled = false;
+          if (myToken !== votdFetchToken) return;
+          if (liveItem) {
+            if (!forceEndless) {
+              votdCache[todayKey] = liveItem;
+              try { localStorage.setItem(VOTD_CACHE_KEY, JSON.stringify(votdCache)); } catch (e) {}
+            }
+            applyVotdItemToDom(liveItem);
+            return;
+          }
+          if (forceEndless) {
+            showToast('Live dictionary unavailable — showing next curated word.');
+          }
+        }
+
+        const seedIdx = fullDayIndex % DAILY_WORD_SEEDS.length;
+        const [seedWord, seedCat] = DAILY_WORD_SEEDS[seedIdx];
+        const lower = seedWord.toLowerCase();
+
+        const poolMatch = DAILY_VOCAB_POOL.find((p) => p.word.toLowerCase() === lower);
+        if (poolMatch) {
+          applyVotdItemToDom(poolMatch);
+          return;
+        }
+
+        if (votdCache[lower] && votdCache[lower].definition) {
+          applyVotdItemToDom(votdCache[lower]);
+          return;
+        }
+
+        // Show the target word immediately (no flashing a different fallback word first)
+        votdCard.classList.remove('hidden');
+        votdDate.textContent = now.toLocaleDateString('en-HK', { month: 'short', day: 'numeric' });
+        votdWord.textContent = seedWord;
+        votdMeta.textContent = `word • ${seedCat}`;
+        votdDef.textContent = 'Loading definition...';
+        votdExample.textContent = '';
+        votdSynWrap.classList.add('hidden');
+
+        const myToken = ++votdFetchToken;
+        try {
+          const details = await lookupWordDetails(seedWord, seedCat);
+          if (myToken !== votdFetchToken) return;
+          if (details && details.definition && !details.definition.startsWith('(Click Edit')) {
+            const keys = Object.keys(votdCache);
+            if (keys.length > 45) delete votdCache[keys[0]];
+            votdCache[lower] = details;
+            try { localStorage.setItem(VOTD_CACHE_KEY, JSON.stringify(votdCache)); } catch (e) {}
+            applyVotdItemToDom(details);
+            return;
+          }
+        } catch (e) {}
+        if (myToken === votdFetchToken) {
+          applyVotdItemToDom(DAILY_VOCAB_POOL[seedIdx % DAILY_VOCAB_POOL.length]);
+        }
+      }
+
       votdAddBtn.addEventListener('click', () => {
         const item = getCurrentVotdItem();
-        if (isInVocabBook(item.word)) return;
+        if (!item || !item.word) return;
+        if (isInVocabBook(item.word)) {
+          showToast(`"${item.word}" is already in your Vocab Book!`, 'info');
+          return;
+        }
         vocabList.unshift({
-          ...JSON.parse(JSON.stringify(item)),
           id: generateId(),
+          word: item.word,
+          type: item.type || 'word',
+          pos: item.pos || '',
+          category: item.category || 'Advanced Wordings (General)',
+          definition: item.definition || '',
+          examples: Array.isArray(item.examples) ? [...item.examples] : [],
+          synonyms: item.synonyms ? JSON.parse(JSON.stringify(item.synonyms)) : { strongest: [], moderate: [], weaker: [] },
           starred: false
         });
         saveVocab();
         refreshCategoryDropdowns();
-        renderVotd();
         renderBook();
-        showToast(`Added "${item.word}" to your Vocab Book!`);
+        applyVotdItemToDom(item);
+        showToast(`Added "${item.word}" to Vocab Book!`);
       });
 
       votdNextBtn.addEventListener('click', () => {
         votdOffset++;
-        renderVotd();
+        renderVotd(false);
+      });
+
+      votdLiveBtn.addEventListener('click', () => {
+        renderVotd(true);
       });
 
       votdToggleBtn.addEventListener('click', () => {
@@ -4313,11 +5182,20 @@
       async function fetchAuthorSummary(name) {
         if (AUTHOR_BIOS[name] || fetchedAuthorBios[name]) return;
         const cleanName = name.replace(/\s*\([^)]*\)/g, '').trim();
+        if (!cleanName || /^(unknown|anonymous|proverb|chinese proverb|english proverb|traditional proverb|saying|folk saying|hkdse|n\/a)$/i.test(cleanName)) {
+          const isProverb = /proverb|saying/i.test(cleanName);
+          fetchedAuthorBios[name] = {
+            role: isProverb ? 'Traditional proverb or widely cited saying.' : 'Unattributed quote in your Quote Book.',
+            intro: isProverb ? 'As the well-known proverb goes, ...' : 'As the saying goes, ...'
+          };
+          renderAuthors();
+          return;
+        }
         try {
           const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanName)}`);
           if (res.ok) {
             const data = await res.json();
-            if (data && data.extract) {
+            if (data && data.type !== 'disambiguation' && data.extract) {
               const firstSentence = data.extract.split(/(?<=[.!?])\s+/)[0];
               fetchedAuthorBios[name] = {
                 role: firstSentence,
@@ -4394,6 +5272,7 @@
         const isAuthors = mode === 'authors';
         quotesAuthorsPanel.classList.toggle('hidden', !isAuthors);
         quoteListEl.classList.toggle('hidden', isAuthors);
+        quoteTopicFilterSelect.classList.toggle('hidden', isAuthors);
         if (isAuthors) quoteEmptyState.classList.add('hidden');
         subtabQuotesList.className = !isAuthors ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-indigo-600 shadow-xs transition' : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition';
         subtabQuotesAuthors.className = isAuthors ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-indigo-600 shadow-xs transition' : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition';
@@ -4410,6 +5289,7 @@
       const lookupPopover = document.getElementById('word-lookup-popover');
       const lookupTitle = document.getElementById('lookup-word-title');
       const lookupMeaning = document.getElementById('lookup-word-meaning');
+      const lookupForms = document.getElementById('lookup-word-forms');
       const lookupCloseBtn = document.getElementById('lookup-close-btn');
       const lookupSaveBtn = document.getElementById('lookup-save-btn');
       let lastLookupData = null;
@@ -4423,6 +5303,8 @@
 
         lookupTitle.textContent = clean;
         lookupMeaning.textContent = 'Looking up meaning...';
+        lookupForms.classList.add('hidden');
+        lookupForms.textContent = '';
         lookupSaveBtn.classList.add('hidden');
         lookupPopover.classList.remove('hidden');
 
@@ -4437,6 +5319,10 @@
         const details = await lookupWordDetails(clean, 'Advanced Wordings (General)');
         if (details.definition && !details.definition.startsWith('(Click Edit')) {
           lookupMeaning.textContent = details.definition;
+          if (details.forms && details.forms.length) {
+            lookupForms.textContent = 'Forms: ' + details.forms.join(' • ');
+            lookupForms.classList.remove('hidden');
+          }
           lastLookupData = details;
           lookupSaveBtn.classList.remove('hidden');
         } else {
@@ -4475,20 +5361,21 @@
           const anchorNode = sel.anchorNode;
           const el = anchorNode && (anchorNode.nodeType === 1 ? anchorNode : anchorNode.parentElement);
           if (!el || el.closest('input, textarea, select, button, #word-lookup-popover, nav, header')) return;
-          if (!el.closest('p, li, blockquote, #prep-sample-text')) return;
+          if (!el.closest('p, li, blockquote, #prep-sample-text, .syn-chip, #fc-back-synonyms, #votd-syn-text')) return;
           const raw = sel.toString().trim();
           if (raw) triggerLookupForText(raw);
         }, 350);
       });
 
-      // 2. Double-click a word inside sentences, definitions, quotes, or sample paragraphs
+      // 2. Double-click a word inside sentences, definitions, quotes, synonyms, or sample paragraphs
       document.addEventListener('dblclick', (e) => {
         if (e.target.closest('button, a, input, textarea, select, label, header, nav, #word-lookup-popover')) return;
-        const textBlock = e.target.closest('p, li, blockquote, #prep-sample-text');
+        const synChip = e.target.closest('.syn-chip');
+        const textBlock = synChip || e.target.closest('p, li, blockquote, #prep-sample-text, #fc-back-synonyms, #votd-syn-text');
         if (!textBlock) return;
         const sel = window.getSelection();
         const selectedText = sel ? sel.toString().trim() : '';
-        const word = selectedText || getWordAtPoint(e.clientX, e.clientY);
+        const word = synChip ? synChip.textContent.replace(/\s*\([^)]+\)\s*$/, '').trim() : (selectedText || getWordAtPoint(e.clientX, e.clientY));
         if (word) triggerLookupForText(word);
       });
 
@@ -5251,6 +6138,82 @@
       p4ResetBtn.addEventListener('click', () => {
         setP4Duration(p4TotalSec);
       });
+
+      // 1-Minute Response Challenge Bank (HKDSE Part B Style)
+      const P4_IR_PROMPTS = [
+        { type: 'Opinion', q: 'Do you think secondary schools should ban smartphones completely during school hours? Why or why not?', tip: '10s Stand → 40s 2 reasons (focus vs. emergency/learning) → 10s balanced wrap-up.' },
+        { type: 'Opinion', q: 'Is social media doing more harm than good to Hong Kong teenagers’ self-esteem?', tip: '10s Clear stance → 40s comparison culture + positive communities → 10s takeaway.' },
+        { type: 'Opinion', q: 'Should students be required to do community service before graduating from secondary school?', tip: '10s Agree/disagree → 40s empathy & real-world skills vs. exam pressure → 10s conclusion.' },
+        { type: 'Opinion', q: 'Do you agree that using AI tools makes students less creative?', tip: '10s Nuanced stand → 40s over-reliance vs. brainstorming partner → 10s final thought.' },
+        { type: 'Opinion', q: 'Should Hong Kong invest more in local arts and culture even if it brings less immediate economic return?', tip: '10s Stand → 40s identity & well-being + long-term tourism → 10s wrap-up.' },
+        { type: 'Hypothetical', q: 'If you could change one rule at your school tomorrow, what would it be and why?', tip: '10s Name the rule → 40s explain the problem + how your change helps → 10s impact.' },
+        { type: 'Hypothetical', q: 'If you were given HK$50,000 to improve your local community, how would you spend it?', tip: '10s Pick one clear project → 40s who benefits + why it matters → 10s lasting effect.' },
+        { type: 'Hypothetical', q: 'Imagine your school is replacing all printed textbooks with tablets next year. How would you react?', tip: '10s Initial reaction → 40s convenience & eco-benefits vs. eye strain/distraction → 10s summary.' },
+        { type: 'Hypothetical', q: 'If you had to live without the internet for an entire week, what would be the hardest part?', tip: '10s Main challenge → 40s schoolwork/social impact + unexpected upside → 10s reflection.' },
+        { type: 'Hypothetical', q: 'If you could invite any public figure to give a talk at your school, who would you choose?', tip: '10s Name person → 40s what students could learn + why it fits HK teens → 10s closing.' },
+        { type: 'Experience', q: 'Tell us about a time you faced a difficult challenge and how you overcame it.', tip: '10s Set the scene → 40s obstacle + action you took → 10s what you learnt.' },
+        { type: 'Experience', q: 'What is a small daily habit that has improved your life or study routine?', tip: '10s Name habit → 40s how you started + concrete results → 10s why others should try.' },
+        { type: 'Experience', q: 'Describe a memorable school event or activity that taught you something valuable.', tip: '10s Event + role → 40s key moment + teamwork/lesson → 10s lasting takeaway.' },
+        { type: 'Experience', q: 'Have you ever changed your mind about an important issue? What made you rethink it?', tip: '10s Old vs. new view → 40s turning point + what you noticed → 10s lesson.' },
+        { type: 'Choice', q: 'Would you prefer to study abroad for university or stay in Hong Kong? Give your reasons.', tip: '10s Clear choice → 40s 2 strong reasons (independence/network vs. family/cost) → 10s wrap-up.' },
+        { type: 'Choice', q: 'Which is more important when choosing a future career: high salary or personal passion?', tip: '10s Pick a side (or balance) → 40s real-world HK reality + burnout risk → 10s conclusion.' },
+        { type: 'Choice', q: 'Do you prefer learning through group projects or individual assignments? Why?', tip: '10s Preference → 40s collaboration skills vs. fairness & pace → 10s summary.' },
+        { type: 'Choice', q: 'Is it better to spend holidays travelling overseas or exploring local hidden gems in Hong Kong?', tip: '10s Choice → 40s cultural exposure vs. budget/sustainability → 10s closing.' },
+        { type: 'Advice', q: 'A friend feels overwhelmed by DSE exam stress and wants to give up. What advice would you give them?', tip: '10s Empathetic opener → 40s 2 practical steps (break tasks down, rest/talk) → 10s encouragement.' },
+        { type: 'Advice', q: 'What can schools do to encourage teenagers to read more for pleasure?', tip: '10s Core idea → 40s 2 concrete suggestions (choice of genres, reading clubs) → 10s benefit.' },
+        { type: 'Advice', q: 'How can young people and elderly family members communicate better despite the generation gap?', tip: '10s Main approach → 40s patience + shared activities/tech help → 10s warm wrap-up.' },
+        { type: 'Advice', q: 'What is the best way for students to balance part-time jobs or hobbies with academic studies?', tip: '10s Key principle → 40s time-blocking + setting boundaries → 10s final tip.' },
+        { type: 'Opinion', q: 'Should Hong Kong restaurants be banned from charging extra for takeaway containers or plastic bags?', tip: '10s Clear stance → 40s eco-incentive vs. fairness to small diners → 10s wrap-up.' },
+        { type: 'Opinion', q: 'Do you think cashless payment makes Hong Kong more convenient, or does it leave elderly citizens behind?', tip: '10s Nuanced stand → 40s speed/hygiene vs. digital divide → 10s inclusive solution.' },
+        { type: 'Opinion', q: 'Is preserving historic buildings in Hong Kong more important than building new public housing?', tip: '10s Take a position → 40s cultural heritage vs. housing urgency → 10s balanced close.' },
+        { type: 'Opinion', q: 'Do you agree that short-form videos are shortening teenagers’ attention spans?', tip: '10s Stand → 40s dopamine loop & study focus vs. bite-sized learning → 10s takeaway.' },
+        { type: 'Hypothetical', q: 'If Hong Kong introduced a four-day school week, how would it affect students and parents?', tip: '10s Overall view → 40s rest & self-study vs. childcare/workload → 10s verdict.' },
+        { type: 'Hypothetical', q: 'If you could design a new public space in your district, what would you include and why?', tip: '10s Core concept → 40s green/social features for youth & elderly → 10s community impact.' },
+        { type: 'Hypothetical', q: 'Imagine your school banned all takeaway food and drinks on campus. Would you support it?', tip: '10s Reaction → 40s waste reduction vs. convenience & canteen capacity → 10s wrap-up.' },
+        { type: 'Hypothetical', q: 'If you could master one non-academic skill instantly, what would it be and how would you use it?', tip: '10s Name skill → 40s personal growth + helping others → 10s closing.' },
+        { type: 'Experience', q: 'Have you ever visited a local Hong Kong neighbourhood or heritage site that surprised you?', tip: '10s Place → 40s what you saw/felt + why it stood out → 10s appreciation.' },
+        { type: 'Experience', q: 'Tell us about a time technology either saved your day or caused an unexpected problem.', tip: '10s Situation → 40s what happened + how you handled it → 10s lesson learnt.' },
+        { type: 'Experience', q: 'What is one green habit you or your family practise at home, and is it easy to keep up?', tip: '10s Habit → 40s how it works + real obstacle → 10s why it is worth it.' },
+        { type: 'Choice', q: 'When relaxing after exams, would you rather spend time in Hong Kong’s country parks or in shopping malls?', tip: '10s Choice → 40s mental reset & nature vs. air-con & convenience → 10s wrap-up.' },
+        { type: 'Choice', q: 'Which is more effective for improving English: watching movies/YouTube or reading novels?', tip: '10s Pick one → 40s natural listening/slang vs. vocabulary & grammar → 10s best combo.' },
+        { type: 'Choice', q: 'Would you prefer to work for a large international company or a small local start-up after graduation?', tip: '10s Preference → 40s stability & training vs. creativity & ownership → 10s closing.' },
+        { type: 'Advice', q: 'How can Hong Kong motivate more young people to recycle properly instead of throwing everything away?', tip: '10s Core idea → 40s rewards (e.g. GREEN$ points) + convenient bins → 10s impact.' },
+        { type: 'Advice', q: 'What advice would you give a tourist who wants to experience authentic Hong Kong culture beyond shopping?', tip: '10s Theme → 40s 2 specific spots (dai pai dong, tram/temple/trail) → 10s warm invite.' },
+        { type: 'Advice', q: 'A classmate is addicted to late-night gaming and keeps falling asleep in class. How can they fix this?', tip: '10s Empathy → 40s 2 realistic steps (screen curfew, swap routine) → 10s encouragement.' },
+        { type: 'Advice', q: 'How can schools make mental health support feel less stigmatised for Hong Kong students?', tip: '10s Goal → 40s peer-led talks + anonymous check-ins → 10s positive shift.' }
+      ];
+
+      const p4IrType = document.getElementById('p4-ir-type');
+      const p4IrDrawBtn = document.getElementById('p4-ir-draw-btn');
+      const p4IrGoBtn = document.getElementById('p4-ir-go-btn');
+      const p4IrBadge = document.getElementById('p4-ir-badge');
+      const p4IrPrompt = document.getElementById('p4-ir-prompt');
+      const p4IrTip = document.getElementById('p4-ir-tip');
+      let currentIrPrompt = P4_IR_PROMPTS[0];
+
+      function drawIrPrompt() {
+        const filter = p4IrType.value;
+        const pool = filter === 'all' ? P4_IR_PROMPTS : P4_IR_PROMPTS.filter((p) => p.type === filter);
+        const candidates = pool.length > 1 ? pool.filter((p) => p.q !== currentIrPrompt.q) : pool;
+        currentIrPrompt = candidates[Math.floor(Math.random() * candidates.length)] || P4_IR_PROMPTS[0];
+        p4IrBadge.textContent = currentIrPrompt.type;
+        p4IrPrompt.textContent = currentIrPrompt.q;
+        p4IrTip.textContent = '1-Min Structure: ' + currentIrPrompt.tip;
+      }
+
+      p4IrType.addEventListener('change', drawIrPrompt);
+      p4IrDrawBtn.addEventListener('click', drawIrPrompt);
+      p4IrGoBtn.addEventListener('click', () => {
+        document.querySelectorAll('.p4-preset-btn').forEach((b) => {
+          const is1m = b.getAttribute('data-p4-sec') === '60';
+          b.className = is1m
+            ? 'p4-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 transition'
+            : 'p4-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        });
+        setP4Duration(60);
+        p4StartBtn.click();
+      });
+      drawIrPrompt();
 
       // Paper 4 items list
       const p4ListEl = document.getElementById('p4-list');
