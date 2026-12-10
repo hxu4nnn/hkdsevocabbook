@@ -77,6 +77,33 @@
       .print-break-before { page-break-before: always; break-before: page; }
       .print-avoid-break { page-break-inside: avoid; break-inside: avoid; }
     }
+    /* Dark Mode Theme */
+    html.dark-theme body { background-color: #0f172a !important; color: #e2e8f0 !important; }
+    html.dark-theme header { background-color: #1e293b !important; border-color: #334155 !important; }
+    html.dark-theme .bg-white { background-color: #1e293b !important; }
+    html.dark-theme .bg-slate-50 { background-color: #0f172a !important; }
+    html.dark-theme .bg-slate-100 { background-color: #334155 !important; }
+    html.dark-theme .border-slate-200,
+    html.dark-theme .border-slate-100,
+    html.dark-theme .border-slate-300 { border-color: #334155 !important; }
+    html.dark-theme .text-slate-900,
+    html.dark-theme .text-slate-800 { color: #f1f5f9 !important; }
+    html.dark-theme .text-slate-700 { color: #cbd5e1 !important; }
+    html.dark-theme .text-slate-600 { color: #94a3b8 !important; }
+    html.dark-theme .text-slate-500,
+    html.dark-theme .text-slate-400 { color: #94a3b8 !important; }
+    html.dark-theme input:not([type="checkbox"]):not([type="radio"]),
+    html.dark-theme select,
+    html.dark-theme textarea {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    html.dark-theme .hover\:bg-slate-50:hover,
+    html.dark-theme .hover\:bg-slate-100:hover { background-color: #334155 !important; }
+    html.dark-theme #votd-card .bg-white { background-color: #ffffff !important; color: #4338ca !important; }
+    html.dark-theme #print-sheet-area,
+    html.dark-theme #print-sheet-area * { color: #0f172a !important; background-color: #ffffff !important; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
@@ -97,9 +124,13 @@
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
             <span>Saved</span>
           </span>
-          <button id="export-backup-btn" type="button" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition whitespace-nowrap" title="Download full backup (.json)">
+          <button id="theme-toggle-btn" type="button" class="inline-flex items-center justify-center p-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+            <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+          </button>
+          <button id="export-backup-btn" type="button" class="relative inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition whitespace-nowrap" title="Download full backup (.json)">
             <i data-lucide="save" class="w-3.5 h-3.5"></i>
             <span class="hidden lg:inline">Backup</span>
+            <span id="backup-reminder-dot" class="hidden w-2 h-2 rounded-full bg-amber-500" title="New changes since last backup"></span>
           </button>
           <label class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer transition whitespace-nowrap" title="Restore from .json backup">
             <i data-lucide="folder-up" class="w-3.5 h-3.5"></i>
@@ -214,6 +245,10 @@
                 <span class="hidden sm:inline">Tools</span>
               </button>
               <div id="book-tools-menu" class="hidden absolute right-0 mt-1.5 w-48 bg-white rounded-xl border border-slate-200 shadow-lg py-1.5 z-30 text-xs sm:text-sm">
+                <button id="toggle-bulk-mode-btn" type="button" class="w-full px-3.5 py-2 text-left text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+                  <i data-lucide="check-square" class="w-4 h-4 text-slate-500"></i>
+                  <span>Select Multiple</span>
+                </button>
                 <button id="manage-topics-btn" type="button" class="w-full px-3.5 py-2 text-left text-slate-700 hover:bg-slate-50 flex items-center gap-2">
                   <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-500"></i>
                   <span>Manage Topics</span>
@@ -254,6 +289,22 @@
             </select>
             <span id="book-count-label" class="text-xs font-medium text-slate-500 shrink-0">0 entries</span>
           </div>
+        </div>
+      </div>
+
+      <!-- Bulk Selection Bar -->
+      <div id="book-bulk-bar" class="hidden bg-indigo-50 border border-indigo-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span id="bulk-selected-count" class="font-bold text-indigo-800">0 selected</span>
+          <button id="bulk-select-all-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-700 font-medium hover:bg-indigo-100 transition">Select All</button>
+          <button id="bulk-clear-sel-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 font-medium hover:bg-slate-100 transition">Clear</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="bulk-star-btn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold hover:bg-amber-200 transition">Star</button>
+          <select id="bulk-move-cat" aria-label="Move selected to topic" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-slate-700 font-medium max-w-[150px] truncate"></select>
+          <button id="bulk-move-btn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">Move</button>
+          <button id="bulk-delete-btn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700 transition">Delete</button>
+          <button id="bulk-done-btn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 font-semibold hover:bg-slate-300 transition">Done</button>
         </div>
       </div>
 
@@ -301,6 +352,10 @@
             </select>
             <span id="fc-streak-badge" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap" title="Daily study streak">0d streak</span>
             <span id="fc-progress-text" class="text-xs font-semibold text-slate-500 px-1.5 whitespace-nowrap">0 / 0</span>
+            <button id="fc-reverse-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition shrink-0" title="Switch between Word-first and Definition-first">
+              <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
+              <span>Reverse</span>
+            </button>
             <button id="fc-shuffle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition shrink-0">
               <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
               <span>Shuffle</span>
@@ -325,6 +380,9 @@
                 <div class="flex items-center gap-1 shrink-0">
                   <button id="fc-speak-front-btn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Listen (Realistic Audio)" aria-label="Pronounce word">
                     <i data-lucide="volume-2" class="w-5 h-5"></i>
+                  </button>
+                  <button id="fc-edit-front-btn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Edit card" aria-label="Edit card">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
                   </button>
                   <button id="fc-star-front-btn" type="button" class="p-2 rounded-xl text-slate-400 transition" title="Star for review" aria-label="Star card">
                     <i data-lucide="star" class="w-5 h-5"></i>
@@ -355,6 +413,9 @@
                 <div class="flex items-center gap-1 shrink-0">
                   <button id="fc-speak-back-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Listen (Realistic Audio)" aria-label="Pronounce word">
                     <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                  <button id="fc-edit-back-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Edit card" aria-label="Edit card">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
                   </button>
                   <button id="fc-star-back-btn" type="button" class="p-1.5 rounded-lg text-slate-400 transition" title="Star for review" aria-label="Star card">
                     <i data-lucide="star" class="w-4 h-4"></i>
@@ -449,11 +510,24 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg">
-            <button id="subtab-quotes-list" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-indigo-600 shadow-xs transition">Quotes</button>
-            <button id="subtab-quotes-authors" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition">Authors</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg">
+              <button id="subtab-quotes-list" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-indigo-600 shadow-xs transition">Quotes</button>
+              <button id="subtab-quotes-authors" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition">Authors</button>
+            </div>
+            <button id="quote-starred-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 transition">
+              <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i>
+              <span>Starred</span>
+            </button>
           </div>
-          <span id="quote-count-label" class="font-medium">0 quotes</span>
+          <div class="flex items-center gap-2">
+            <select id="quote-sort-select" aria-label="Sort quotes" class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="newest">Sort: Newest</option>
+              <option value="author">Sort: Author A–Z</option>
+              <option value="alpha">Sort: Quote A–Z</option>
+            </select>
+            <span id="quote-count-label" class="font-medium">0 quotes</span>
+          </div>
         </div>
       </div>
 
@@ -1022,6 +1096,9 @@
             <label for="edit-word" class="block text-xs font-semibold text-slate-700 mb-1">Word / Phrase / Idiom</label>
             <div class="flex gap-1.5">
               <input id="edit-word" type="text" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+              <button id="edit-autofill-btn" type="button" class="px-2.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shrink-0 transition" title="Re-fetch definition, POS, forms &amp; synonyms">
+                Auto-Fill
+              </button>
               <button id="suggest-syn-edit-btn" type="button" class="px-2.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-semibold shrink-0 transition">
                 Synonyms
               </button>
@@ -1091,12 +1168,13 @@
   <div id="quote-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">Add Quote to Quote Book</h3>
+        <h3 id="quote-modal-title" class="text-base font-bold text-slate-900">Add Quote to Quote Book</h3>
         <button id="close-quote-modal-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <form id="add-quote-form" class="space-y-3">
+        <input id="q-edit-id" type="hidden" value="" />
         <div>
           <label for="q-text" class="block text-xs font-semibold text-slate-700 mb-1">Quote Text <span class="text-rose-500">*</span></label>
           <textarea id="q-text" rows="3" required placeholder="e.g., Education is the most powerful weapon which you can use to change the world." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"></textarea>
@@ -1120,7 +1198,7 @@
         </div>
         <div class="flex items-center justify-end gap-2 pt-2">
           <button id="cancel-quote-btn" type="button" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition">Save Quote</button>
+          <button id="save-quote-submit-btn" type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition">Save Quote</button>
         </div>
       </form>
     </div>
@@ -1130,12 +1208,13 @@
   <div id="struct-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">Add Structural Sentence / Phrase</h3>
+        <h3 id="struct-modal-title" class="text-base font-bold text-slate-900">Add Structural Sentence / Phrase</h3>
         <button id="close-struct-modal-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <form id="add-struct-form" class="space-y-3">
+        <input id="st-edit-id" type="hidden" value="" />
         <div>
           <label for="st-section" class="block text-xs font-semibold text-slate-700 mb-1">Essay / Speaking Function</label>
           <select id="st-section" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
@@ -1162,7 +1241,7 @@
         </div>
         <div class="flex items-center justify-end gap-2 pt-2">
           <button id="cancel-struct-btn" type="button" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition">Save Structure</button>
+          <button id="save-struct-submit-btn" type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition">Save Structure</button>
         </div>
       </form>
     </div>
@@ -1201,8 +1280,16 @@
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
+      <div>
+        <label for="print-scope-select" class="block text-xs font-semibold text-slate-700 mb-1">What to Print / Export</label>
+        <select id="print-scope-select" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="vocab">Vocab Book (current filter)</option>
+          <option value="quotes">Quotes (current filter)</option>
+          <option value="structures">Essay Structures (current filter)</option>
+        </select>
+      </div>
       <p id="print-scope-info" class="text-xs text-slate-500"></p>
-      <div class="grid grid-cols-2 gap-2">
+      <div id="print-mode-wrap" class="grid grid-cols-2 gap-2">
         <button type="button" id="print-mode-study" class="px-3 py-2.5 rounded-xl text-xs font-semibold border border-indigo-300 bg-indigo-50 text-indigo-700 text-left transition">
           <div>Study Sheet</div>
           <div class="text-[11px] font-normal text-indigo-600 mt-0.5">2-column revision notes</div>
@@ -1549,7 +1636,7 @@
         {
           id: 'q2',
           text: 'The Earth does not belong to us: we belong to the Earth.',
-          author: 'Marlee Matlin (often attributed as a proverb)',
+          author: 'Marlee Matlin',
           topics: ['Environment', 'Sustainability'],
           tip: 'Strong opening or concluding hook for essays on climate action, plastic waste, or urban conservation.',
           starred: false
@@ -1673,18 +1760,43 @@
       } catch (e) {}
       let quoteList = loadData(QUOTE_STORAGE_KEY, STARTER_QUOTES);
       let structList = loadData(STRUCT_STORAGE_KEY, STARTER_STRUCTURES);
+      const UI_PREFS_KEY = 'hkdse_ui_prefs_v1';
+      const THEME_KEY = 'hkdse_theme_v1';
+      const LAST_BACKUP_KEY = 'hkdse_last_backup_v1';
+      const BACKUP_DIRTY_KEY = 'hkdse_changes_since_backup_v1';
+      const uiPrefs = (() => {
+        try { return JSON.parse(localStorage.getItem(UI_PREFS_KEY) || '{}') || {}; } catch (e) { return {}; }
+      })();
+      function saveUiPrefs() {
+        try {
+          localStorage.setItem(UI_PREFS_KEY, JSON.stringify({
+            bookFilter,
+            bookCategory,
+            bookSort,
+            quoteTopicFilter,
+            quoteStarOnly,
+            quoteSort
+          }));
+        } catch (e) {}
+      }
+
       let activeTab = 'book';
-      let bookFilter = 'all';
-      let bookCategory = 'all';
-      let bookSort = 'newest';
+      let bookFilter = uiPrefs.bookFilter || 'all';
+      let bookCategory = uiPrefs.bookCategory || 'all';
+      let bookSort = uiPrefs.bookSort || 'newest';
       let searchQuery = '';
+      let bulkSelectMode = false;
+      let selectedBookIds = new Set();
       let fcFilter = 'all';
       let fcCategory = 'all';
       let fcDeck = [];
       let fcIndex = 0;
       let fcFlipped = false;
+      let fcReverseMode = false;
       let quoteSearch = '';
-      let quoteTopicFilter = 'all';
+      let quoteTopicFilter = uiPrefs.quoteTopicFilter || 'all';
+      let quoteStarOnly = Boolean(uiPrefs.quoteStarOnly);
+      let quoteSort = uiPrefs.quoteSort || 'newest';
       let structFilter = 'all';
       let structSearch = '';
       let parsedBulkEntries = [];
@@ -1800,6 +1912,7 @@
       function saveVocab() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(vocabList));
+          if (typeof markDataChanged === 'function') markDataChanged();
         } catch (e) {
           // Ignore
         }
@@ -1854,6 +1967,51 @@
         storageStatusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Use Backup</span>';
       }
 
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const backupReminderDot = document.getElementById('backup-reminder-dot');
+
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark-theme', isDark);
+        if (themeToggleBtn) {
+          themeToggleBtn.innerHTML = `<i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-3.5 h-3.5"></i>`;
+          themeToggleBtn.title = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+        }
+        try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+        if (window.lucide) lucide.createIcons();
+      }
+      applyTheme((() => { try { return localStorage.getItem(THEME_KEY) === 'dark'; } catch (e) { return false; } })());
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          applyTheme(!document.documentElement.classList.contains('dark-theme'));
+        });
+      }
+
+      function updateBackupIndicator() {
+        let lastTs = 0;
+        let dirty = 0;
+        try {
+          lastTs = Number(localStorage.getItem(LAST_BACKUP_KEY) || 0);
+          dirty = Number(localStorage.getItem(BACKUP_DIRTY_KEY) || 0);
+        } catch (e) {}
+        if (lastTs) {
+          const dt = new Date(lastTs).toLocaleDateString('en-HK', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+          exportBackupBtn.title = `Download full backup (.json) • Last backup: ${dt}`;
+        } else {
+          exportBackupBtn.title = 'Download full backup (.json) • Never backed up';
+        }
+        if (backupReminderDot) {
+          backupReminderDot.classList.toggle('hidden', dirty < 15);
+        }
+      }
+      function markDataChanged() {
+        try {
+          const cur = Number(localStorage.getItem(BACKUP_DIRTY_KEY) || 0) + 1;
+          localStorage.setItem(BACKUP_DIRTY_KEY, String(cur));
+        } catch (e) {}
+        updateBackupIndicator();
+      }
+      updateBackupIndicator();
+
       exportBackupBtn.addEventListener('click', () => {
         const payload = {
           version: 2,
@@ -1880,6 +2038,11 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
+        try {
+          localStorage.setItem(LAST_BACKUP_KEY, String(Date.now()));
+          localStorage.setItem(BACKUP_DIRTY_KEY, '0');
+        } catch (e) {}
+        updateBackupIndicator();
         showToast('Full backup (.json) downloaded!');
       });
 
@@ -2039,19 +2202,36 @@
           .filter(Boolean);
       }
 
-      // Toast Notification
-      function showToast(message, type = 'success') {
+      // Toast Notification (supports optional action button such as Undo or Edit Existing)
+      function showToast(message, type = 'success', action = null) {
         const container = document.getElementById('toast-container');
         const toast = document.createElement('div');
         const bgClass = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-slate-800' : 'bg-emerald-600';
-        toast.className = `${bgClass} text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 pointer-events-auto transition-all duration-300`;
-        toast.textContent = message;
+        toast.className = `${bgClass} text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2.5 pointer-events-auto transition-all duration-300`;
+        const span = document.createElement('span');
+        span.textContent = message;
+        toast.appendChild(span);
+        let dismissed = false;
+        if (action && typeof action.onClick === 'function') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-2 py-0.5 rounded-md bg-white/20 hover:bg-white/30 text-white text-xs font-bold underline-offset-2 shrink-0 transition';
+          btn.textContent = action.label || 'Undo';
+          btn.addEventListener('click', () => {
+            if (dismissed) return;
+            dismissed = true;
+            action.onClick();
+            toast.remove();
+          });
+          toast.appendChild(btn);
+        }
         container.appendChild(toast);
         setTimeout(() => {
+          if (dismissed) return;
           toast.style.opacity = '0';
           toast.style.transform = 'translateY(6px)';
           setTimeout(() => toast.remove(), 300);
-        }, 2600);
+        }, action ? 4600 : 2600);
       }
 
       // Realistic Audio (Human Dictionary MP3 first, Natural Voice fallback)
@@ -2473,9 +2653,26 @@
         return filtered;
       }
 
+      const bookBulkBar = document.getElementById('book-bulk-bar');
+      const bulkSelectedCount = document.getElementById('bulk-selected-count');
+      const bulkMoveCatSelect = document.getElementById('bulk-move-cat');
+
+      function updateBulkBarUi() {
+        if (!bookBulkBar) return;
+        bookBulkBar.classList.toggle('hidden', !bulkSelectMode);
+        if (bulkSelectedCount) {
+          bulkSelectedCount.textContent = `${selectedBookIds.size} selected`;
+        }
+        if (bulkMoveCatSelect && bulkMoveCatSelect.options.length === 0) {
+          const cats = getAllCategories();
+          bulkMoveCatSelect.innerHTML = cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        }
+      }
+
       function renderBook() {
         const items = getFilteredBook();
         bookCountLabel.textContent = `${items.length} ${items.length === 1 ? 'entry' : 'entries'}`;
+        updateBulkBarUi();
 
         if (items.length === 0) {
           vocabListEl.innerHTML = '';
@@ -2511,8 +2708,9 @@
           return `
             <article class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs hover:border-indigo-200 transition" data-id="${escapeHtml(item.id)}">
               <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
-                <div class="space-y-1 min-w-0">
+                <div class="space-y-1 min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-1.5">
+                    ${bulkSelectMode ? `<input type="checkbox" class="book-select-cb w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mr-1 cursor-pointer" ${selectedBookIds.has(item.id) ? 'checked' : ''} aria-label="Select ${escapeHtml(item.word)}" />` : ''}
                     <h3 class="text-base sm:text-lg font-bold text-slate-900 break-words mr-1">${escapeHtml(item.word)}</h3>
                     ${typeBadge}
                     ${posBadge}
@@ -2556,7 +2754,11 @@
         const item = vocabList.find((v) => v.id === id);
         if (!item) return;
 
-        if (e.target.closest('.book-speak-btn')) {
+        if (e.target.closest('.book-select-cb')) {
+          if (e.target.checked) selectedBookIds.add(id);
+          else selectedBookIds.delete(id);
+          updateBulkBarUi();
+        } else if (e.target.closest('.book-speak-btn')) {
           speakRealistic(item.word);
         } else if (e.target.closest('.book-star-btn')) {
           item.starred = !item.starred;
@@ -2567,11 +2769,24 @@
         } else if (e.target.closest('.book-edit-btn')) {
           openEditModal(item);
         } else if (e.target.closest('.book-delete-btn')) {
+          const idx = vocabList.findIndex((v) => v.id === id);
+          const removedItem = item;
           vocabList = vocabList.filter((v) => v.id !== id);
+          selectedBookIds.delete(id);
           saveVocab();
           refreshCategoryDropdowns();
           renderBook();
-          showToast(`Removed "${item.word}"`, 'info');
+          showToast(`Removed "${item.word}"`, 'info', {
+            label: 'Undo',
+            onClick: () => {
+              if (!vocabList.some((v) => v.id === removedItem.id)) {
+                vocabList.splice(Math.max(0, idx), 0, removedItem);
+                saveVocab();
+                refreshCategoryDropdowns();
+                renderBook();
+              }
+            }
+          });
         }
       });
 
@@ -2580,6 +2795,7 @@
         const btn = e.target.closest('.book-filter-btn');
         if (!btn) return;
         bookFilter = btn.getAttribute('data-filter');
+        saveUiPrefs();
         document.querySelectorAll('.book-filter-btn').forEach((b) => {
           b.className = b === btn
             ? 'book-filter-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap transition'
@@ -2590,7 +2806,68 @@
 
       bookCategorySelect.addEventListener('change', (e) => {
         bookCategory = e.target.value;
+        saveUiPrefs();
         renderBook();
+      });
+
+      document.getElementById('toggle-bulk-mode-btn').addEventListener('click', () => {
+        bulkSelectMode = !bulkSelectMode;
+        if (!bulkSelectMode) selectedBookIds.clear();
+        if (typeof bookToolsMenu !== 'undefined' && bookToolsMenu) bookToolsMenu.classList.add('hidden');
+        if (bulkMoveCatSelect) {
+          const cats = getAllCategories();
+          bulkMoveCatSelect.innerHTML = cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        }
+        renderBook();
+      });
+      document.getElementById('bulk-done-btn').addEventListener('click', () => {
+        bulkSelectMode = false;
+        selectedBookIds.clear();
+        renderBook();
+      });
+      document.getElementById('bulk-select-all-btn').addEventListener('click', () => {
+        getFilteredBook().forEach((v) => selectedBookIds.add(v.id));
+        renderBook();
+      });
+      document.getElementById('bulk-clear-sel-btn').addEventListener('click', () => {
+        selectedBookIds.clear();
+        renderBook();
+      });
+      document.getElementById('bulk-star-btn').addEventListener('click', () => {
+        if (!selectedBookIds.size) return showToast('Select at least one entry first.', 'info');
+        vocabList.forEach((v) => { if (selectedBookIds.has(v.id)) v.starred = true; });
+        saveVocab();
+        renderBook();
+        showToast(`Starred ${selectedBookIds.size} entries!`);
+      });
+      document.getElementById('bulk-move-btn').addEventListener('click', () => {
+        if (!selectedBookIds.size) return showToast('Select at least one entry first.', 'info');
+        const targetCat = bulkMoveCatSelect.value;
+        if (!targetCat) return;
+        vocabList.forEach((v) => { if (selectedBookIds.has(v.id)) v.category = targetCat; });
+        saveVocab();
+        refreshCategoryDropdowns();
+        renderBook();
+        showToast(`Moved ${selectedBookIds.size} entries to ${targetCat}!`);
+      });
+      document.getElementById('bulk-delete-btn').addEventListener('click', () => {
+        if (!selectedBookIds.size) return showToast('Select at least one entry first.', 'info');
+        const snapshot = [...vocabList];
+        const count = selectedBookIds.size;
+        vocabList = vocabList.filter((v) => !selectedBookIds.has(v.id));
+        selectedBookIds.clear();
+        saveVocab();
+        refreshCategoryDropdowns();
+        renderBook();
+        showToast(`Deleted ${count} entries`, 'info', {
+          label: 'Undo',
+          onClick: () => {
+            vocabList = snapshot;
+            saveVocab();
+            refreshCategoryDropdowns();
+            renderBook();
+          }
+        });
       });
 
       // Search Input
@@ -2711,13 +2988,25 @@
 
         const typeLabel = card.type ? card.type.charAt(0).toUpperCase() + card.type.slice(1) : 'Word';
         const showCardPos = card.pos && card.pos.toLowerCase() !== (card.type || '').toLowerCase();
-        fcFrontBadge.textContent = showCardPos ? `${typeLabel} • ${card.pos}` : typeLabel;
-        fcFrontWord.textContent = card.word;
-        fcFrontCategory.textContent = card.isSecondary ? `2nd Meaning • ${card.category || 'Exam Meaning'}` : (card.category ? `Topic: ${card.category}` : '');
+        if (fcReverseMode) {
+          fcFrontBadge.textContent = (showCardPos ? `${typeLabel} • ${card.pos}` : typeLabel) + ' • Reverse';
+          fcFrontWord.textContent = card.definition;
+          fcFrontWord.className = 'text-base sm:text-xl font-semibold text-slate-800 leading-relaxed break-words whitespace-pre-line';
+          fcFrontCategory.textContent = card.isSecondary ? `2nd Meaning • ${card.category || 'Exam Meaning'}` : (card.category ? `Topic: ${card.category}` : '');
 
-        fcBackWord.textContent = card.word;
-        fcBackBadge.textContent = card.pos || typeLabel;
-        fcBackDef.textContent = card.definition;
+          fcBackWord.textContent = card.word;
+          fcBackBadge.textContent = card.pos || typeLabel;
+          fcBackDef.textContent = card.word;
+        } else {
+          fcFrontBadge.textContent = showCardPos ? `${typeLabel} • ${card.pos}` : typeLabel;
+          fcFrontWord.textContent = card.word;
+          fcFrontWord.className = 'text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight break-words';
+          fcFrontCategory.textContent = card.isSecondary ? `2nd Meaning • ${card.category || 'Exam Meaning'}` : (card.category ? `Topic: ${card.category}` : '');
+
+          fcBackWord.textContent = card.word;
+          fcBackBadge.textContent = card.pos || typeLabel;
+          fcBackDef.textContent = card.definition;
+        }
 
         const examples = card.examples && card.examples.length > 0 ? card.examples : ['No example sentence added yet.'];
         fcBackExamples.innerHTML = examples
@@ -2776,6 +3065,48 @@
       fcFlipBtn.addEventListener('click', toggleFlip);
       fcNextBtn.addEventListener('click', nextCard);
       fcPrevBtn.addEventListener('click', prevCard);
+
+      const fcReverseBtn = document.getElementById('fc-reverse-btn');
+      const fcEditFrontBtn = document.getElementById('fc-edit-front-btn');
+      const fcEditBackBtn = document.getElementById('fc-edit-back-btn');
+
+      if (fcReverseBtn) {
+        fcReverseBtn.addEventListener('click', () => {
+          fcReverseMode = !fcReverseMode;
+          fcFlipped = false;
+          fcReverseBtn.className = fcReverseMode
+            ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition shrink-0'
+            : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition shrink-0';
+          renderFlashcard();
+          showToast(fcReverseMode ? 'Reverse mode: Definition first' : 'Standard mode: Word first', 'info');
+        });
+      }
+
+      [fcEditFrontBtn, fcEditBackBtn].forEach((btn) => {
+        if (!btn) return;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (fcDeck[fcIndex]) openEditModal(fcDeck[fcIndex]);
+        });
+      });
+
+      // Touch swipe navigation on Flashcard
+      let fcTouchStartX = 0;
+      let fcTouchStartY = 0;
+      fcCardContainer.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        fcTouchStartX = e.touches[0].clientX;
+        fcTouchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      fcCardContainer.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - fcTouchStartX;
+        const dy = e.changedTouches[0].clientY - fcTouchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) nextCard();
+          else prevCard();
+        }
+      }, { passive: true });
 
       fcShuffleBtn.addEventListener('click', () => {
         fcIndex = 0;
@@ -2922,7 +3253,8 @@
         quoteTopicFilterSelect.value = topics.includes(quoteTopicFilter) ? quoteTopicFilter : 'all';
 
         const q = quoteSearch.trim().toLowerCase();
-        const filtered = quoteList.filter((item) => {
+        let filtered = quoteList.filter((item) => {
+          if (quoteStarOnly && !item.starred) return false;
           if (quoteTopicFilter !== 'all' && !(item.topics || []).includes(quoteTopicFilter)) return false;
           if (!q) return true;
           return (
@@ -2932,6 +3264,11 @@
             (item.topics || []).some((t) => t.toLowerCase().includes(q))
           );
         });
+        if (quoteSort === 'author') {
+          filtered = [...filtered].sort((a, b) => (a.author || '').localeCompare(b.author || ''));
+        } else if (quoteSort === 'alpha') {
+          filtered = [...filtered].sort((a, b) => (a.text || '').localeCompare(b.text || ''));
+        }
 
         quoteCountLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'quote' : 'quotes'}`;
 
@@ -2959,6 +3296,9 @@
                     </button>
                     <button type="button" class="quote-star-btn p-1.5 rounded-lg transition" title="Star quote" aria-label="Star quote">
                       <i data-lucide="star" class="w-4 h-4 ${starClass}"></i>
+                    </button>
+                    <button type="button" class="quote-edit-btn p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Edit quote" aria-label="Edit quote">
+                      <i data-lucide="pencil" class="w-4 h-4"></i>
                     </button>
                     <button type="button" class="quote-delete-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete quote" aria-label="Delete quote">
                       <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -3010,11 +3350,26 @@
           item.starred = !item.starred;
           saveQuotes();
           applyStarStyle(e.target.closest('.quote-star-btn'), item.starred, '#cbd5e1');
+        } else if (e.target.closest('.quote-edit-btn')) {
+          openQuoteModal(item);
         } else if (e.target.closest('.quote-delete-btn')) {
+          const idx = quoteList.findIndex((q) => q.id === id);
+          const removedQuote = item;
           quoteList = quoteList.filter((q) => q.id !== id);
           saveQuotes();
           renderQuotes();
-          showToast('Quote removed.', 'info');
+          renderAuthors();
+          showToast('Quote removed.', 'info', {
+            label: 'Undo',
+            onClick: () => {
+              if (!quoteList.some((q) => q.id === removedQuote.id)) {
+                quoteList.splice(Math.max(0, idx), 0, removedQuote);
+                saveQuotes();
+                renderQuotes();
+                renderAuthors();
+              }
+            }
+          });
         }
       });
 
@@ -3023,8 +3378,34 @@
         renderQuotes();
       });
 
+      const quoteStarredBtn = document.getElementById('quote-starred-btn');
+      const quoteSortSelect = document.getElementById('quote-sort-select');
+      if (quoteStarredBtn) {
+        const syncQuoteStarBtn = () => {
+          quoteStarredBtn.className = quoteStarOnly
+            ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-300 transition'
+            : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 transition';
+        };
+        syncQuoteStarBtn();
+        quoteStarredBtn.addEventListener('click', () => {
+          quoteStarOnly = !quoteStarOnly;
+          syncQuoteStarBtn();
+          saveUiPrefs();
+          renderQuotes();
+        });
+      }
+      if (quoteSortSelect) {
+        quoteSortSelect.value = quoteSort;
+        quoteSortSelect.addEventListener('change', (e) => {
+          quoteSort = e.target.value;
+          saveUiPrefs();
+          renderQuotes();
+        });
+      }
+
       quoteTopicFilterSelect.addEventListener('change', (e) => {
         quoteTopicFilter = e.target.value;
+        saveUiPrefs();
         renderQuotes();
       });
 
@@ -3032,12 +3413,38 @@
         quoteSearch = '';
         quoteSearchInput.value = '';
         quoteTopicFilter = 'all';
+        quoteStarOnly = false;
+        if (quoteStarredBtn) {
+          quoteStarredBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 transition';
+        }
+        saveUiPrefs();
         if (!quotesAuthorsPanel.classList.contains('hidden')) renderAuthors();
         else renderQuotes();
       });
 
-      // Add Quote Modal
-      openAddQuoteBtn.addEventListener('click', () => quoteModal.classList.remove('hidden'));
+      // Add / Edit Quote Modal
+      function openQuoteModal(item = null) {
+        const titleEl = document.getElementById('quote-modal-title');
+        const submitBtn = document.getElementById('save-quote-submit-btn');
+        const editIdInput = document.getElementById('q-edit-id');
+        if (item) {
+          editIdInput.value = item.id;
+          document.getElementById('q-text').value = item.text || '';
+          document.getElementById('q-author').value = item.author || '';
+          document.getElementById('q-topics').value = (item.topics || []).join(', ');
+          document.getElementById('q-tip').value = item.tip || '';
+          if (titleEl) titleEl.textContent = 'Edit Quote';
+          if (submitBtn) submitBtn.textContent = 'Save Changes';
+        } else {
+          addQuoteForm.reset();
+          editIdInput.value = '';
+          if (titleEl) titleEl.textContent = 'Add Quote to Quote Book';
+          if (submitBtn) submitBtn.textContent = 'Save Quote';
+        }
+        quoteModal.classList.remove('hidden');
+      }
+
+      openAddQuoteBtn.addEventListener('click', () => openQuoteModal(null));
       closeQuoteModalBtn.addEventListener('click', () => quoteModal.classList.add('hidden'));
       cancelQuoteBtn.addEventListener('click', () => quoteModal.classList.add('hidden'));
       quoteModal.addEventListener('click', (e) => {
@@ -3057,8 +3464,9 @@
 
       addQuoteForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        const editId = document.getElementById('q-edit-id').value.trim();
         const text = document.getElementById('q-text').value.trim();
-        if (quoteList.some((q) => q.text.trim().toLowerCase() === text.toLowerCase())) {
+        if (quoteList.some((q) => q.id !== editId && q.text.trim().toLowerCase() === text.toLowerCase())) {
           showToast('This quote is already in your Quote Book!', 'info');
           return;
         }
@@ -3066,6 +3474,22 @@
         let topics = parseCommaList(document.getElementById('q-topics').value);
         if (topics.length === 0) topics = suggestTopicsForQuote(text);
         const tip = document.getElementById('q-tip').value.trim();
+
+        const existing = editId ? quoteList.find((q) => q.id === editId) : null;
+        if (existing) {
+          existing.text = text;
+          existing.author = author;
+          existing.topics = topics;
+          existing.tip = tip;
+          saveQuotes();
+          addQuoteForm.reset();
+          document.getElementById('q-edit-id').value = '';
+          quoteModal.classList.add('hidden');
+          renderQuotes();
+          renderAuthors();
+          showToast('Quote updated!');
+          return;
+        }
 
         quoteList.unshift({
           id: generateId('q_'),
@@ -3077,6 +3501,7 @@
         });
         saveQuotes();
         addQuoteForm.reset();
+        document.getElementById('q-edit-id').value = '';
         quoteModal.classList.add('hidden');
         renderQuotes();
         renderAuthors();
@@ -3202,11 +3627,12 @@
         const cap = w.charAt(0).toUpperCase() + w.slice(1);
 
         if (type === 'collocation' || type === 'idiom' || type === 'phrase' || p.includes('collocation') || p.includes('idiom') || w.includes(' ')) {
+          const wHis = w.replace(/\btheir\b/g, 'his');
           if (/^(in|on|at|by|with|under|from|beyond|despite|against|without|through|across|after|before|amid|toward|towards|over|around|between|among|throughout|out of)\b/i.test(w)) {
             if (/\b(of|to|for|with|on|in)$/i.test(w)) {
               return pick([
-                `Short-term convenience should never come ${w} ${topicNoun}.`,
-                `As the deadline loomed, she refused to succeed ${w} her teammates’ well-being.`
+                `${cap} ${topicNoun}, long-term planning remains essential for Hong Kong.`,
+                `${cap} student well-being, schools should adopt more balanced policies.`
               ]);
             }
             return pick([
@@ -3216,18 +3642,19 @@
           }
           if (/\b(of|to|for|with|on|in|into|from)$/i.test(w) && (p.startsWith('v') || /^(turn|pave|curb|cope|deal|lead|give|put|come|fall|look|point|refer|relate|contribute|subscribe|adhere|resort|amount|bring|break|carry|cut|get|go|keep|make|take|set|stand|work|pay)\b/i.test(w))) {
             return pick([
-              `Schools and community leaders should thoughtfully ${w} ${topicNoun}.`,
+              `Schools and community leaders should ${w} ${topicNoun}.`,
               `Before jumping to conclusions, it helps to ${w} the root cause of the issue.`,
               `In the second paragraph, the writer explains how small daily habits ${w} long-term change.`
             ]);
           }
+          const firstToken = w.split(/\s+/)[0] || '';
           const hasPossessive = w !== baseW;
           if (/^(a|an|the)\b/i.test(w)) {
             if (hasPossessive) {
               return pick([
                 `Even under pressure in the final round, Chloe still had ${wHer} ready to turn the tide.`,
                 `Having ${w} gave the debating team extra confidence during the rebuttal.`,
-                `Despite the tight deadline, Marcus kept ${w.replace(/\btheir\b/g, 'his')} until the final moment.`
+                `Despite the tight deadline, Marcus kept ${wHis} until the final moment.`
               ]);
             }
             return pick([
@@ -3237,20 +3664,39 @@
               `For many young people in Hong Kong, steady preparation is ${w} before public exams.`
             ]);
           }
-          if (/^(keep|have|hold|turn|pave|curb|bridge|tackle|address|foster|strike|play|take|make|give|bear|draw|put|set|get|bring|cast|shed|raise|ease|boost)\b/i.test(w)) {
+          // Gerund verb phrases (e.g., "hedging one's bets", "keeping a low profile")
+          if (/ing$/i.test(firstToken) && firstToken.length > 4) {
             return pick([
-              `Thoughtful policies can ${w} across Hong Kong’s schools and neighbourhoods.`,
-              `During the intense group discussion, Marcus managed to ${w} without raising his voice.`
+              `By ${w}, students can stay adaptable when facing unexpected exam questions.`,
+              `In a competitive market, ${w} helps teams manage risks more effectively.`
+            ]);
+          }
+          // Past-tense verb phrases (e.g., "kept a low profile", "went the extra mile")
+          if ((/ed$/i.test(firstToken) && !/^(red|bed|fed|led|wed|shed)$/i.test(firstToken)) || /^(kept|went|made|took|had|did|came|saw|got|gave|found|thought|told|became|left|felt|brought|began|held|stood|lost|paid|met|ran|sent|built|spent|fell|spoke|wrote|grew|knew|broke|chose|drove|rose|wore|bore)$/i.test(firstToken)) {
+            return pick([
+              `During the project, the team ${w} to meet the tight deadline.`,
+              `Even after the setback, she ${wHer} and stayed focused on her goals.`
+            ]);
+          }
+          const isKnownNounHead = /^(ace|chip|feather|bee|trick|skeleton|thorn|weight|arrow|knife|pep|spring|bird|cat|dog|monkey|frog|wolf|tiger|elephant|piece|bite|slice|drop|ray|breath|sign|matter|state|point|world|change|time|man|woman|friend|enemy|voice|hand|eye|foot|heart|head|mind|word|key|step|bridge|wall|door|window|light|shadow|storm|cloud|silver|gold|double-edged|mixed|safe|wild|dark|blind|open|cold|hot|hard|soft|long|short|high|low|big|small|new|old|good|bad|first|last)\b/i.test(firstToken);
+          const isVerbPattern = p.startsWith('v')
+            || /^(keep|have|hold|turn|pave|curb|bridge|tackle|address|foster|strike|play|take|make|give|bear|draw|put|set|get|bring|cast|shed|raise|ease|boost|hedge|bite|pull|burn|lose|catch|try|do|speak|change|spread|stick|cut|count|mend|earn|find|watch|bide|stand|push|test|flex|tighten|roll|wear|let|eat|run|walk|talk|think|feel|look|see|hear|say|tell|ask|use|work|call|need|leave|move|live|show|lead|begin|follow|stop|create|allow|add|spend|grow|open|win|offer|remember|consider|appear|buy|wait|serve|send|expect|build|stay|fall|reach|remain|suggest|pass|sell|require|report|decide|break|pick|seize|grab|dodge|face|meet|embrace|reject|avoid|ignore|weigh|balance|shift|flip|tip|rock|stir|mend|heal|shape|carve|steer|navigate|weather|ride|sail|swim|sink|float|climb|jump|leap|cross|tread|walk|run)\b/i.test(firstToken)
+            || (hasPossessive && !isKnownNounHead && /^\S+\s+(?:up|out|in|on|off|down|away|back)?\s*their\b/i.test(w));
+          if (isVerbPattern) {
+            return pick([
+              `In an uncertain environment, prudent planners often ${w} rather than risk everything on one option.`,
+              `Facing a tough question in the debate, Marcus chose to ${wHis} before taking a firm stance.`,
+              `Even under pressure, Chloe knew when to ${wHer} and handle the situation calmly.`
             ]);
           }
           // Noun / idiom phrase without leading article (e.g., "ace up my sleeve", "mixed blessing", "safe bet")
           const needsArt = !/^(no|some|any|many|few|several|this|that|these|those|their|her|his|its|our)\b/i.test(w) && !/s$/.test(w);
           const art = needsArt ? (/^[aeiou]/i.test(w) ? 'an ' : 'a ') : '';
-          if (w !== baseW) {
+          if (hasPossessive) {
             return pick([
               `Even under pressure in the final round, Chloe still had ${art}${wHer} ready to turn the tide.`,
-              `Having ${art}${w} gives speakers extra confidence when handling tough questions.`,
-              `Despite the setback, Daniel still kept ${art}${w.replace(/\btheir\b/g, 'his')} for the final round.`
+              `Having ${art}${w} gave the debating team an unexpected advantage.`,
+              `Despite the setback, Daniel still kept ${art}${wHis} in reserve for the final round.`
             ]);
           }
           return pick([
@@ -3343,6 +3789,19 @@
         return /\b(?:film|movie|song|album|single|ep|band|novel|television|tv series|video game|surname|given name|directed by|starring|released in|soundtrack|discography|box office|city in|town in|village in|municipality in|county in)\b/i.test(s);
       }
 
+      function isBadExampleSentence(exStr) {
+        const s = (exStr || '').replace(/\s+/g, ' ').trim();
+        if (!s || s.length < 25 || s.length > 220) return true;
+        if (s.split(/\s+/).length < 5) return true;
+        if (!/^[A-Z“"']/.test(s) || !/[.!?]["'”]?$/.test(s)) return true;
+        // Filter fairy-tale, fantasy, folklore, archaic, citation, and inappropriate examples
+        if (/\b(?:hansel|gretel|witch|witches|witch's|witch’s|gingerbread|wizard|wizards|dragon|dragons|goblin|goblins|fairy|fairies|elf|elves|dwarf|dwarves|unicorn|mermaid|vampire|werewolf|zombie|sorcerer|cauldron|broomstick|cinderella|snow white|rapunzel|hogwarts|voldemort|frodo|gandalf|hobbit|narnia|camelot|big bad wolf)\b/i.test(s)) return true;
+        if (/\b(?:thou|thee|thy|thine|hath|doth|shalt|wilt|wherefore|methinks|forsooth|verily|unto|'tis|’tis|'twas|’twas|o'er|e'er|ne'er)\b/i.test(s)) return true;
+        if (/\b(?:kill|killed|murder|murdered|slay|slain|corpse|bloody|hell|damn|sex|sexual|naked|nude|drunk|whiskey|vodka|cocaine|heroin|stabbed|torture|suicide)\b/i.test(s)) return true;
+        if (/[\[\]§¶†*]|\b(?:1[5-8]\d\d|19[0-4]\d)\b|\b(?:cf\.|vol\.|pp\.)/i.test(s)) return true;
+        return false;
+      }
+
       function simplifyDefinitionText(raw) {
         let s = (raw || '').replace(/\s+/g, ' ').trim();
         if (!s) return '';
@@ -3407,11 +3866,11 @@
                 if (isJunkMediaDefinition(text, rawPos)) continue;
                 if (!firstPos) firstPos = rawPos;
                 if (!firstEx) {
-                  if (Array.isArray(d.examples) && d.examples[0]) {
-                    firstEx = stripHtmlTags(d.examples[0]);
-                  } else if (Array.isArray(d.parsedExamples) && d.parsedExamples[0] && d.parsedExamples[0].example) {
-                    firstEx = stripHtmlTags(d.parsedExamples[0].example);
-                  }
+                  const candList = [];
+                  if (Array.isArray(d.examples)) d.examples.forEach((x) => candList.push(stripHtmlTags(x)));
+                  if (Array.isArray(d.parsedExamples)) d.parsedExamples.forEach((x) => { if (x && x.example) candList.push(stripHtmlTags(x.example)); });
+                  const cleanEx = candList.find((x) => x && !isBadExampleSentence(x));
+                  if (cleanEx) firstEx = cleanEx;
                 }
                 collected.push(text);
                 if (collected.length >= 3) break;
@@ -3458,7 +3917,10 @@
                     if (!text || /^(?:alternative form|alternative spelling|misspelling|plural of|past tense of|see )/i.test(text)) continue;
                     if (isJunkMediaDefinition(text, rawPos)) continue;
                     if (!firstPos) firstPos = rawPos;
-                    if (!firstEx && Array.isArray(d.examples) && d.examples[0]) firstEx = stripHtmlTags(d.examples[0]);
+                    if (!firstEx && Array.isArray(d.examples)) {
+                      const cleanEx = d.examples.map((x) => stripHtmlTags(x)).find((x) => x && !isBadExampleSentence(x));
+                      if (cleanEx) firstEx = cleanEx;
+                    }
                     collected.push(text);
                     if (collected.length >= 2) break;
                   }
@@ -3536,7 +3998,7 @@
                   }
                   definition = formatMeaningsList(rawDefs);
                   for (const m of data[0].meanings) {
-                    const exDef = (m.definitions || []).find((d) => d.example && d.example.trim());
+                    const exDef = (m.definitions || []).find((d) => d.example && !isBadExampleSentence(d.example));
                     if (exDef && exDef.example) {
                       examples.push(exDef.example.trim());
                       break;
@@ -3883,8 +4345,15 @@
         e.preventDefault();
         const word = document.getElementById('add-word').value.trim();
         if (!word) return;
-        if (vocabList.some((v) => v.word.trim().toLowerCase() === word.toLowerCase())) {
-          showToast(`"${word}" is already in your Vocab Book!`, 'info');
+        const dupEntry = vocabList.find((v) => v.word.trim().toLowerCase() === word.toLowerCase());
+        if (dupEntry) {
+          showToast(`"${word}" is already in your Vocab Book!`, 'info', {
+            label: 'Edit Existing',
+            onClick: () => {
+              switchTab('book');
+              openEditModal(dupEntry);
+            }
+          });
           return;
         }
 
@@ -3947,7 +4416,38 @@
       });
 
       // ==================== EDIT MODAL ====================
+      let editingPendingForms = null;
+      const editAutofillBtn = document.getElementById('edit-autofill-btn');
+      if (editAutofillBtn) {
+        editAutofillBtn.addEventListener('click', async () => {
+          const word = document.getElementById('edit-word').value.trim();
+          if (!word) return;
+          editAutofillBtn.disabled = true;
+          editAutofillBtn.textContent = '...';
+          const details = await lookupWordDetails(word, document.getElementById('edit-category').value);
+          if (details.pos) document.getElementById('edit-pos').value = details.pos;
+          if (details.definition && !details.definition.startsWith('(Click Edit')) {
+            document.getElementById('edit-def').value = details.definition;
+          }
+          if (details.examples && details.examples.length) {
+            document.getElementById('edit-examples').value = details.examples.join('\n');
+          }
+          if (details.synonyms) {
+            document.getElementById('edit-syn-strong').value = (details.synonyms.strongest || []).join(', ');
+            document.getElementById('edit-syn-mod').value = (details.synonyms.moderate || []).join(', ');
+            document.getElementById('edit-syn-weak').value = (details.synonyms.weaker || []).join(', ');
+          }
+          if (Array.isArray(details.forms) && details.forms.length) {
+            editingPendingForms = details.forms;
+          }
+          editAutofillBtn.disabled = false;
+          editAutofillBtn.textContent = 'Auto-Fill';
+          showToast(details.autoFilled ? `Refreshed "${word}"!` : 'Could not fetch live definition.', details.autoFilled ? 'success' : 'info');
+        });
+      }
+
       function openEditModal(item) {
+        editingPendingForms = null;
         refreshCategoryDropdowns();
         document.getElementById('edit-id').value = item.id;
         document.getElementById('edit-word').value = item.word;
@@ -4000,11 +4500,16 @@
           moderate: parseCommaList(document.getElementById('edit-syn-mod').value),
           weaker: parseCommaList(document.getElementById('edit-syn-weak').value)
         };
+        if (Array.isArray(editingPendingForms)) {
+          item.forms = editingPendingForms;
+          editingPendingForms = null;
+        }
 
         saveVocab();
         closeEditModal();
         refreshCategoryDropdowns();
         renderBook();
+        if (activeTab === 'flashcards') renderFlashcard();
         showToast('Entry updated!');
       });
 
@@ -4064,6 +4569,9 @@
                   </button>
                   <button type="button" class="struct-star-btn p-1.5 rounded-lg transition" title="Star structure" aria-label="Star structure">
                     <i data-lucide="star" class="w-4 h-4 ${starClass}"></i>
+                  </button>
+                  <button type="button" class="struct-edit-btn p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Edit structure" aria-label="Edit structure">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
                   </button>
                   <button type="button" class="struct-delete-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete structure" aria-label="Delete structure">
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -4125,15 +4633,49 @@
           item.starred = !item.starred;
           saveStructures();
           applyStarStyle(e.target.closest('.struct-star-btn'), item.starred, '#cbd5e1');
+        } else if (e.target.closest('.struct-edit-btn')) {
+          openStructModal(item);
         } else if (e.target.closest('.struct-delete-btn')) {
+          const idx = structList.findIndex((st) => st.id === id);
+          const removedStruct = item;
           structList = structList.filter((st) => st.id !== id);
           saveStructures();
           renderStructures();
-          showToast('Structure removed.', 'info');
+          showToast('Structure removed.', 'info', {
+            label: 'Undo',
+            onClick: () => {
+              if (!structList.some((st) => st.id === removedStruct.id)) {
+                structList.splice(Math.max(0, idx), 0, removedStruct);
+                saveStructures();
+                renderStructures();
+              }
+            }
+          });
         }
       });
 
-      openAddStructBtn.addEventListener('click', () => structModal.classList.remove('hidden'));
+      function openStructModal(item = null) {
+        const titleEl = document.getElementById('struct-modal-title');
+        const submitBtn = document.getElementById('save-struct-submit-btn');
+        const editIdInput = document.getElementById('st-edit-id');
+        if (item) {
+          editIdInput.value = item.id;
+          document.getElementById('st-section').value = item.section || 'Introduction';
+          document.getElementById('st-template').value = item.template || '';
+          document.getElementById('st-example').value = item.example || '';
+          document.getElementById('st-note').value = item.note || '';
+          if (titleEl) titleEl.textContent = 'Edit Essay Structure';
+          if (submitBtn) submitBtn.textContent = 'Save Changes';
+        } else {
+          addStructForm.reset();
+          editIdInput.value = '';
+          if (titleEl) titleEl.textContent = 'Add Structural Sentence / Phrase';
+          if (submitBtn) submitBtn.textContent = 'Save Structure';
+        }
+        structModal.classList.remove('hidden');
+      }
+
+      openAddStructBtn.addEventListener('click', () => openStructModal(null));
       closeStructModalBtn.addEventListener('click', () => structModal.classList.add('hidden'));
       cancelStructBtn.addEventListener('click', () => structModal.classList.add('hidden'));
       structModal.addEventListener('click', (e) => {
@@ -4142,13 +4684,29 @@
 
       addStructForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        const editId = document.getElementById('st-edit-id').value.trim();
         const section = document.getElementById('st-section').value;
         const template = document.getElementById('st-template').value.trim();
         const example = document.getElementById('st-example').value.trim();
         const note = document.getElementById('st-note').value.trim();
         if (!template) return;
-        if (structList.some((st) => st.template.trim().toLowerCase() === template.toLowerCase())) {
+        if (structList.some((st) => st.id !== editId && st.template.trim().toLowerCase() === template.toLowerCase())) {
           showToast('This essay structure already exists!', 'info');
+          return;
+        }
+
+        const existing = editId ? structList.find((st) => st.id === editId) : null;
+        if (existing) {
+          existing.section = section;
+          existing.template = template;
+          existing.example = example;
+          existing.note = note;
+          saveStructures();
+          addStructForm.reset();
+          document.getElementById('st-edit-id').value = '';
+          structModal.classList.add('hidden');
+          renderStructures();
+          showToast('Structure updated!');
           return;
         }
 
@@ -4162,6 +4720,7 @@
         });
         saveStructures();
         addStructForm.reset();
+        document.getElementById('st-edit-id').value = '';
         structModal.classList.add('hidden');
         renderStructures();
         showToast('Structure added!');
@@ -5128,7 +5687,7 @@
           role: 'South African anti-apartheid leader & first Black President of South Africa (1918–2013)',
           intro: 'As anti-apartheid leader Nelson Mandela once stated, ...'
         },
-        'Marlee Matlin (often attributed as a proverb)': {
+        'Marlee Matlin': {
           role: 'Academy Award-winning American actress & deaf rights advocate',
           intro: 'As deaf rights advocate Marlee Matlin popularized, ...'
         },
@@ -5168,7 +5727,7 @@
       function getUniqueAuthors() {
         const map = new Map();
         quoteList.forEach((q) => {
-          const name = (q.author || '').trim();
+          const name = (q.author || '').replace(/\s*\(often attributed as a proverb\)/i, '').trim();
           if (!name) return;
           if (!map.has(name)) map.set(name, []);
           map.get(name).push(q);
@@ -5971,21 +6530,44 @@
       const mistakeCountLabel = document.getElementById('mistake-count-label');
       const addMistakeForm = document.getElementById('add-mistake-form');
 
+      let editingMistakeId = null;
+
       function renderMistakes() {
         mistakeCountLabel.textContent = `${mistakeList.length} ${mistakeList.length === 1 ? 'entry' : 'entries'}`;
         if (!mistakeList.length) {
           mistakeListEl.innerHTML = '<p class="text-xs text-slate-400 italic">No mistakes logged yet.</p>';
           return;
         }
-        mistakeListEl.innerHTML = mistakeList.map((m) => `
-          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-start justify-between gap-2 text-xs" data-mid="${escapeHtml(m.id)}">
-            <div class="space-y-0.5">
-              <div><span class="line-through text-rose-600 font-medium">${escapeHtml(m.wrong)}</span> &rarr; <span class="text-emerald-700 font-semibold">${escapeHtml(m.right)}</span></div>
-              ${m.note ? `<p class="text-slate-500">${escapeHtml(m.note)}</p>` : ''}
+        mistakeListEl.innerHTML = mistakeList.map((m) => {
+          if (editingMistakeId === m.id) {
+            return `
+              <form class="mistake-edit-form bg-indigo-50/60 border border-indigo-200 rounded-xl p-3 space-y-2 text-xs" data-mid="${escapeHtml(m.id)}">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input type="text" required class="m-ed-wrong w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg" placeholder="Wrong" value="${escapeHtml(m.wrong)}" />
+                  <input type="text" required class="m-ed-right w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg" placeholder="Right" value="${escapeHtml(m.right)}" />
+                </div>
+                <input type="text" class="m-ed-note w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg" placeholder="Note (optional)" value="${escapeHtml(m.note || '')}" />
+                <div class="flex justify-end gap-1.5">
+                  <button type="button" class="m-ed-cancel px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">Cancel</button>
+                  <button type="submit" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700">Save</button>
+                </div>
+              </form>
+            `;
+          }
+          return `
+            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-start justify-between gap-2 text-xs" data-mid="${escapeHtml(m.id)}">
+              <div class="space-y-0.5">
+                <div><span class="line-through text-rose-600 font-medium">${escapeHtml(m.wrong)}</span> &rarr; <span class="text-emerald-700 font-semibold">${escapeHtml(m.right)}</span></div>
+                ${m.note ? `<p class="text-slate-500">${escapeHtml(m.note)}</p>` : ''}
+              </div>
+              <div class="flex items-center gap-0.5 shrink-0">
+                <button type="button" class="mistake-edit-btn text-slate-400 hover:text-indigo-600 p-1" title="Edit mistake" aria-label="Edit mistake"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button type="button" class="mistake-del-btn text-slate-400 hover:text-rose-600 p-1" title="Delete mistake" aria-label="Delete mistake">&times;</button>
+              </div>
             </div>
-            <button type="button" class="mistake-del-btn text-slate-400 hover:text-rose-600 p-1 shrink-0" aria-label="Delete mistake">&times;</button>
-          </div>
-        `).join('');
+          `;
+        }).join('');
+        lucide.createIcons();
       }
 
       addMistakeForm.addEventListener('submit', (e) => {
@@ -6006,12 +6588,60 @@
       });
 
       mistakeListEl.addEventListener('click', (e) => {
-        const btn = e.target.closest('.mistake-del-btn');
-        if (!btn) return;
-        const id = btn.closest('[data-mid]').getAttribute('data-mid');
-        mistakeList = mistakeList.filter((m) => m.id !== id);
-        saveMistakes();
+        if (e.target.closest('.m-ed-cancel')) {
+          editingMistakeId = null;
+          renderMistakes();
+          return;
+        }
+        const row = e.target.closest('[data-mid]');
+        if (!row) return;
+        const id = row.getAttribute('data-mid');
+        if (e.target.closest('.mistake-edit-btn')) {
+          editingMistakeId = id;
+          renderMistakes();
+          return;
+        }
+        if (e.target.closest('.mistake-del-btn')) {
+          const idx = mistakeList.findIndex((m) => m.id === id);
+          const removedM = mistakeList[idx];
+          mistakeList = mistakeList.filter((m) => m.id !== id);
+          saveMistakes();
+          renderMistakes();
+          if (removedM) {
+            showToast('Mistake removed.', 'info', {
+              label: 'Undo',
+              onClick: () => {
+                if (!mistakeList.some((m) => m.id === removedM.id)) {
+                  mistakeList.splice(Math.max(0, idx), 0, removedM);
+                  saveMistakes();
+                  renderMistakes();
+                }
+              }
+            });
+          }
+        }
+      });
+
+      mistakeListEl.addEventListener('submit', (e) => {
+        const form = e.target.closest('.mistake-edit-form');
+        if (!form) return;
+        e.preventDefault();
+        const id = form.getAttribute('data-mid');
+        const wrong = form.querySelector('.m-ed-wrong').value.trim();
+        const right = form.querySelector('.m-ed-right').value.trim();
+        const note = form.querySelector('.m-ed-note').value.trim();
+        if (wrong && right) {
+          const target = mistakeList.find((m) => m.id === id);
+          if (target) {
+            target.wrong = wrong;
+            target.right = right;
+            target.note = note;
+            saveMistakes();
+          }
+        }
+        editingMistakeId = null;
         renderMistakes();
+        showToast('Mistake updated!');
       });
 
       renderMistakes();
@@ -6294,9 +6924,23 @@
         if (!card) return;
         const id = card.getAttribute('data-p4id');
         if (e.target.closest('.p4-del-btn')) {
+          const idx = paper4List.findIndex((i) => i.id === id);
+          const removedP4 = paper4List[idx];
           paper4List = paper4List.filter((i) => i.id !== id);
           savePaper4();
           renderPaper4();
+          if (removedP4) {
+            showToast('Paper 4 item removed.', 'info', {
+              label: 'Undo',
+              onClick: () => {
+                if (!paper4List.some((i) => i.id === removedP4.id)) {
+                  paper4List.splice(Math.max(0, idx), 0, removedP4);
+                  savePaper4();
+                  renderPaper4();
+                }
+              }
+            });
+          }
         } else if (e.target.closest('.p4-edit-btn')) {
           editingP4Id = id;
           renderPaper4();
@@ -6382,10 +7026,33 @@
       printModeStudyBtn.addEventListener('click', () => setPrintMode('study'));
       printModeQuizBtn.addEventListener('click', () => setPrintMode('quiz'));
 
+      const printScopeSelect = document.getElementById('print-scope-select');
+      const printModeWrap = document.getElementById('print-mode-wrap');
+
+      function updatePrintScopeUi() {
+        const scope = printScopeSelect ? printScopeSelect.value : 'vocab';
+        const isVocab = scope === 'vocab';
+        if (printModeWrap) printModeWrap.classList.toggle('hidden', !isVocab);
+        if (printAnswerKeyWrap) printAnswerKeyWrap.classList.toggle('hidden', !isVocab || printMode !== 'quiz');
+        if (scope === 'quotes') {
+          const qCount = quoteList.filter((item) => (!quoteStarOnly || item.starred) && (quoteTopicFilter === 'all' || (item.topics || []).includes(quoteTopicFilter))).length;
+          printScopeInfo.textContent = `Includes ${qCount} filtered ${qCount === 1 ? 'quote' : 'quotes'}.`;
+        } else if (scope === 'structures') {
+          const sCount = structList.filter((item) => structFilter === 'all' || item.section === structFilter).length;
+          printScopeInfo.textContent = `Includes ${sCount} filtered ${sCount === 1 ? 'structure' : 'structures'}.`;
+        } else {
+          const items = getFilteredBook();
+          const catLabel = bookCategory === 'all' ? 'All Topics' : bookCategory;
+          printScopeInfo.textContent = `Includes ${items.length} filtered ${items.length === 1 ? 'word' : 'words'} (${catLabel}).`;
+        }
+      }
+      if (printScopeSelect) printScopeSelect.addEventListener('change', updatePrintScopeUi);
+
       function openPrintModal() {
-        const items = getFilteredBook();
-        const catLabel = bookCategory === 'all' ? 'All Topics' : bookCategory;
-        printScopeInfo.textContent = `Includes ${items.length} filtered ${items.length === 1 ? 'word' : 'words'} (${catLabel}).`;
+        if (printScopeSelect) {
+          printScopeSelect.value = activeTab === 'quotes' ? 'quotes' : activeTab === 'structures' ? 'structures' : 'vocab';
+        }
+        updatePrintScopeUi();
         printModal.classList.remove('hidden');
         lucide.createIcons();
       }
@@ -6399,12 +7066,67 @@
       cancelPrintBtn.addEventListener('click', closePrintModal);
 
       confirmPrintBtn.addEventListener('click', () => {
+        const scope = printScopeSelect ? printScopeSelect.value : 'vocab';
+        const dateStr = new Date().toLocaleDateString('en-HK', { year: 'numeric', month: 'short', day: 'numeric' });
+        if (scope === 'quotes') {
+          const qItems = quoteList.filter((item) => (!quoteStarOnly || item.starred) && (quoteTopicFilter === 'all' || (item.topics || []).includes(quoteTopicFilter)));
+          if (!qItems.length) { showToast('No quotes match your current filter.', 'error'); return; }
+          printSheetArea.innerHTML = `
+            <div style="font-family: Inter, system-ui, sans-serif; padding: 24px;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:16px;">
+                <h1 style="font-size:18px; font-weight:700; margin:0;">HKDSE Quote Bank</h1>
+                <span style="font-size:11px; color:#475569;">${qItems.length} quotes &bull; ${escapeHtml(dateStr)}</span>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px;">
+                ${qItems.map((q) => `
+                  <div class="print-avoid-break" style="border:1px solid #cbd5e1; border-radius:8px; padding:10px; font-size:11px; line-height:1.45;">
+                    <div style="font-weight:600; color:#0f172a;">&ldquo;${escapeHtml(q.text)}&rdquo;</div>
+                    <div style="margin-top:4px; color:#4338ca; font-weight:600;">&mdash; ${escapeHtml(q.author)}</div>
+                    ${q.tip ? `<div style="margin-top:4px; color:#475569;"><strong>Tip:</strong> ${escapeHtml(q.tip)}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          lastSheetHtml = printSheetArea.innerHTML;
+          lastSheetFilename = 'hkdse_quotes_sheet.html';
+          lastSheetText = 'HKDSE Quote Bank\n' + qItems.map((q, i) => `${i + 1}. "${q.text}" — ${q.author}${q.tip ? ' (' + q.tip + ')' : ''}`).join('\n');
+          closePrintModal();
+          openPrintPreview();
+          return;
+        }
+        if (scope === 'structures') {
+          const sItems = structList.filter((item) => structFilter === 'all' || item.section === structFilter);
+          if (!sItems.length) { showToast('No structures match your current filter.', 'error'); return; }
+          printSheetArea.innerHTML = `
+            <div style="font-family: Inter, system-ui, sans-serif; padding: 24px;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:16px;">
+                <h1 style="font-size:18px; font-weight:700; margin:0;">HKDSE Essay Structures</h1>
+                <span style="font-size:11px; color:#475569;">${sItems.length} frames &bull; ${escapeHtml(dateStr)}</span>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px;">
+                ${sItems.map((s) => `
+                  <div class="print-avoid-break" style="border:1px solid #cbd5e1; border-radius:8px; padding:10px; font-size:11px; line-height:1.45;">
+                    <div style="font-size:10px; font-weight:700; color:#4338ca; text-transform:uppercase;">${escapeHtml(s.section)}</div>
+                    <div style="margin-top:3px; font-weight:600; color:#0f172a;">${escapeHtml(s.template)}</div>
+                    ${s.example ? `<div style="margin-top:4px; color:#475569; font-style:italic;">Ex: ${escapeHtml(s.example)}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          lastSheetHtml = printSheetArea.innerHTML;
+          lastSheetFilename = 'hkdse_structures_sheet.html';
+          lastSheetText = 'HKDSE Essay Structures\n' + sItems.map((s, i) => `${i + 1}. [${s.section}] ${s.template}${s.example ? ' | Ex: ' + s.example : ''}`).join('\n');
+          closePrintModal();
+          openPrintPreview();
+          return;
+        }
         const items = getFilteredBook();
         if (!items.length) {
           showToast('No words match your current filter.', 'error');
           return;
         }
-        const dateStr = new Date().toLocaleDateString('en-HK', { year: 'numeric', month: 'short', day: 'numeric' });
         const catLabel = bookCategory === 'all' ? 'All Topics' : bookCategory;
 
         if (printMode === 'study') {
@@ -7161,6 +7883,21 @@
 
       // Initial Render
       refreshCategoryDropdowns();
+      if (bookCategorySelect && [...bookCategorySelect.options].some((o) => o.value === bookCategory)) {
+        bookCategorySelect.value = bookCategory;
+      } else {
+        bookCategory = 'all';
+      }
+      if (bookSortSelect) {
+        bookSortSelect.value = bookSort;
+        bookSortSelect.addEventListener('change', saveUiPrefs);
+      }
+      document.querySelectorAll('.book-filter-btn').forEach((b) => {
+        const active = b.getAttribute('data-filter') === bookFilter;
+        b.className = active
+          ? 'book-filter-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap transition'
+          : 'book-filter-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 whitespace-nowrap transition';
+      });
       loadPrepPrompt();
       renderVotd();
       renderBook();
